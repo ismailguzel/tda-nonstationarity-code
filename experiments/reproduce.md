@@ -1,6 +1,6 @@
 # Reproducing the study
 
-Run commands from the repository root. Use Python 3.11 on Linux for the full pipeline. Use the instructions included with your [code version](https://doi.org/10.5281/zenodo.23535918).
+Run commands from the repository root. Use Python 3.11 on Linux for the full analysis. The [archived code](https://doi.org/10.5281/zenodo.25497753) includes the scripts and saved results.
 
 ## Inspect saved results
 
@@ -10,7 +10,9 @@ Run commands from the repository root. Use Python 3.11 on Linux for the full pip
 | [42](../results/d42sp/) | Second development sample, classical tests and training for position and transfer checks |
 | [726041](../results/d726041sp/) | Separate simulation replication under the [frozen protocol](protocol.md) |
 
-The development comparisons are exploratory. The label “primary” in the historical H1–H15 and H12′–H15′ outputs identifies focal comparisons within groups. Only the replication uses the confirmatory family of six contrasts under two classifiers. The [replication CSV](../results/d726041sp/tables/replication.csv) gives Holm adjustments over 12 primary and four secondary tests, plus a sensitivity analysis over all 16. [Figure 5](../results/d2027sp/tables/fig5_per_detector_holm32.csv) uses a separate family of 32 per classifier.
+The development comparisons are exploratory. In H1–H15 and H12′–H15′, “primary” marks the focal comparison within a group.
+
+The [replication results](../results/d726041sp/tables/replication.csv) report six confirmatory contrasts under two classifiers. Holm corrections cover 12 primary tests and four secondary tests separately, with a sensitivity analysis across all 16. [Figure 5](../results/d2027sp/tables/fig5_per_detector_holm32.csv) uses a separate family of 32 tests per classifier.
 
 ```sh
 python -m pip install scipy==1.17.1
@@ -18,11 +20,11 @@ python verify_tables.py
 python experiments/fixed_c/summarize.py
 ```
 
-These checks use stored summaries. The [column diagnostic](../results/preprocessing/columns.txt) concerns the original sample. The revised models use TSFresh-771. The block ablation uses WS-24, while C3 and C4 use WS-48.
+These checks use stored summaries. The models use [771 TSFresh features](../configs/tsfresh771_columns.txt). The [column diagnostic](../results/preprocessing/columns.txt) uses a separate sample. The block ablation uses WS-24. C3 and C4 use WS-48.
 
 ## Use the data
 
-The corresponding author can supply the eight archives listed in [archives.sha256](../configs/archives.sha256). In a fresh copy, replace the example path with the directory containing the TAR files. The installer verifies checksums and maps the archived paths to [DATA.tsv](../DATA.tsv).
+Download all eight TAR files from the [Zenodo dataset (10.5281/zenodo.25496345)](https://doi.org/10.5281/zenodo.25496345) into one folder. Leave them packed. In a fresh copy of the repository, replace `/path/to/archives` with that folder. The installer verifies the [checksums](../configs/archives.sha256) and places the 291 files at the paths in [DATA.tsv](../DATA.tsv).
 
 ```sh
 python -m pip install -r configs/requirements.txt
@@ -47,4 +49,4 @@ For seeds 42 and 726041 use the base configurations in `configs/` with `--seed 4
 
 1. Supply the four tab-separated fields in [development tasks](../configs/tasks_sp.tsv) or [replication tasks](../configs/tasks_validation.tsv) to `src/unit.py` as `--dataset`, `--set`, `--model`, and `--fold`. Preserve spaces in feature set names.
 2. Run `src/collect.py` then `src/stats.py` with the dataset name. For the development samples run `src/setlevel.py`. Use [calibration tasks](../configs/tasks_calib_sp.tsv) with `src/calib_inner.py` before running `src/calib.py`. Keep the per-unit metadata for fixed-C and calibration fits.
-3. For the seed-42 checks use `src/ctests.py d42sp`, `src/position.py`, `src/xgen.py` and `src/transfer.py`. The archived external series are the inputs. The [GutenTAG environment](../configs/gutentag.txt) is only for regenerating external series. Recreating the volatility arm also requires the [original stationary coefficient pool](https://doi.org/10.5281/zenodo.24283224) under `data/d42/raw/` as all72a.parquet through all72f.parquet.
+3. For the seed-42 checks use `src/ctests.py d42sp`, `src/position.py`, `src/xgen.py` and `src/transfer.py`. The archived external series are the inputs. The [GutenTAG environment](../configs/gutentag.txt) is only for regenerating external series. To regenerate the volatility simulations, download the [stationary coefficient pool](https://doi.org/10.5281/zenodo.24283224). Save `raw_all72a.parquet` through `raw_all72f.parquet` in `data/d42/raw/` and remove the `raw_` prefix from each filename.

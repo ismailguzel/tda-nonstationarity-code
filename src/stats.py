@@ -1,12 +1,11 @@
 """
-Revision pipeline (addendum v8), step 5: every registered test of one dataset, from
-results/<dataset>/folds.csv (src/collect.py). Writes stats.txt and tables/*.csv there.
+Compute tests from results/<dataset>/folds.csv and write stats.txt and tables/*.csv.
 
-Mean of the eight detectors per level and fold; Nadeau-Bengio corrected SE and two-sided p
-(t, k - 1 df, variance inflated by 1/k + n_test/n_train). Balanced accuracy primary, AUC
-secondary. Per-detector tests are reported unadjusted (as registered) and Holm-adjusted
-within each table and classifier. The confirmatory tests C1-C6 (section 6 of the addendum)
-are Holm-adjusted over their twelve tests.
+Average the eight detectors within each level and fold. Use Nadeau–Bengio corrected
+standard errors and two-sided t tests with k - 1 degrees of freedom and variance
+factor 1/k + n_test/n_train. Balanced accuracy is primary and AUC is secondary.
+Report raw and Holm-adjusted per-detector tests within each table and classifier.
+Holm correction covers the twelve tests of contrasts C1–C6 across two classifiers.
 
     python src/stats.py d42sp
 """
@@ -149,8 +148,7 @@ if len(sh):
     lines += ["\nH11  share of TDA-90 features in each detector's union top-100 (mean over folds)", H11.round(2).to_string()]
 
 # ---- block ablation (descriptive) ---------------------------------------------------------
-# Every base and model for which units exist: addendum v13 runs base TSFresh-771 + WS-24 under
-# HGB and LR (the pilot ran TSFresh-771 + WS-48 under HGB).
+# Report available comparisons. The study uses TSFresh-771 + WS-24 for both classifiers.
 for ws in ("WS-24", "WS-48"):
     base, full = f"{TS}+{ws}", f"{TS}+{ws}+{TDA}"
     for m in MODELS:

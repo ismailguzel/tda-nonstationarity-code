@@ -1,4 +1,4 @@
-"""Independently reconstruct v13 replication scores from saved outer probabilities.
+"""Reconstruct replication scores from saved outer-fold probabilities.
 
 Run with the stored predictions and labels for the 80 replication tasks.
 No fitting or model selection is performed.

@@ -1,7 +1,7 @@
 """
-Addendum v11, part E, step 2: training-fold calibration and matched-recall thresholds
-(reviewer item 4), from the outer out-of-fold probabilities (results/<ds>/oof.parquet) and
-the inner out-of-fold probabilities of src/calib_inner.py. Nothing is refitted here.
+Evaluate training-fold calibration and matched-recall thresholds using outer
+probabilities from results/<ds>/oof.parquet and inner predictions from src/calib_inner.py.
+The base classifiers are not refitted.
 
 Rules per detector (fitted on the inner probabilities of the outer training fold only):
   R0      p > 0.5

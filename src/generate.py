@@ -30,7 +30,7 @@ def main() -> None:
     ap.add_argument("--seeds", choices=["study", "unique"], default="study")
     ap.add_argument("--seed", type=int, default=None, help="replaces the config's random_seed")
     ap.add_argument("--location", choices=["beginning", "middle", "end"], default=None)
-    ap.add_argument("--point-spike", action="store_true", help="addendum v12: is_spike true on every point_anomaly")
+    ap.add_argument("--point-spike", action="store_true", help="Enable spike mode for every point anomaly.")
     args = ap.parse_args()
     path = Path(args.config)
     part = path.name.removesuffix("-config.json")

@@ -87,8 +87,8 @@ def main() -> None:
 
 
 def rescore(n_train=36000, t0=None) -> None:
-    """Report on arms A and C with the labels of the submitted check after its label correction
-    (results/xgen_reference/labels_used.csv: a trend reversal is R, not T) and its classical tests."""
+    """Score arms A and C with the reference labels and classical tests.
+    The reference labels assign trend reversals to R."""
     labels = pd.read_csv(REPO / "results/xgen_reference/labels_used.csv")
     tests = pd.read_csv(REPO / "results/xgen_reference/tests.csv")
     assert list(tests["id"]) == list(labels["id"])

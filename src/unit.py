@@ -1,5 +1,5 @@
 """
-Revision pipeline (addendum v8), step 3: ONE unit = dataset x feature set x model x fold.
+Fit one combination of dataset, feature set, classifier and outer fold.
 The eight detectors of the unit run in parallel. A unit writes, in
 results/<dataset>/units/<set>__<model>__f<fold>/:
     oof.parquet   part, series_id, class, level, fold and the eight out-of-fold scores
@@ -9,11 +9,11 @@ results/<dataset>/units/<set>__<model>__f<fold>/:
                   selected features (budget sets); coefficients for lr
     DONE          written last; a unit with DONE is skipped (restartable)
 
-Budget sets ("TSFresh top-100", "union top-100"): for each detector, mutual information
-between every feature of the pool TSFresh-771 + TDA-90 and the label, on the training fold
-(scikit-learn mutual_info_classif, seed 42), on the representation of the submitted
-pipeline (TSFresh imputed, TDA-90 signed-log); the k = 100 highest-ranked features of the
-pool, or of TSFresh-771 only. The classifier then gets those columns on their stored scale.
+For each detector, rank features by mutual information with its label on the training
+fold (scikit-learn mutual_info_classif, seed 42). Use imputed TSFresh features and
+signed-log TDA features for ranking. Select the top 100 from TSFresh-771 alone
+or from the union of TSFresh-771 and TDA-90.
+The classifier receives the selected columns on their stored scale.
 
     python src/unit.py --dataset d42sp --set TSFresh-771+TDA-90 --model lr --fold 0 [--smoke 10]
 """

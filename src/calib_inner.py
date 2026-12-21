@@ -1,11 +1,11 @@
 """
-Addendum v11, part E, step 1: inner out-of-fold probabilities on one outer training fold.
+Compute inner out-of-fold probabilities for one outer training fold.
 
-One unit = dataset x set x model x outer fold. The training fold of the outer split (Data.folds,
-seed 42) is split by inner_splits (3 folds, stratified by class, seed 42: the split that tunes
-C); each detector is refitted on two inner parts and predicts the third. Pipeline of addendum v8:
-fold_impute inside the inner training part; HGB as make_model; LR as make_model with the C that
-the outer unit chose for that detector (results/<ds>/units/<set>__lr__f<fold>/info.json).
+Each task specifies a dataset, feature set, classifier and outer fold. Use the same
+three stratified inner folds as for tuning C (seed 42). Each detector trains on two
+inner folds and predicts the third. Fit imputation on the two training folds.
+HGB uses make_model. LR reuses each detector’s C from the outer training fold
+(results/<ds>/units/<set>__lr__f<fold>/info.json).
 Writes results/<ds>/calib/<set>__<model>__f<fold>/{inner_oof.parquet, info.json, DONE}.
 
     python src/calib_inner.py --dataset d42sp --set TSFresh-771 --model hgb --fold 0

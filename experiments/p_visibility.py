@@ -1,10 +1,10 @@
 """
-Addendum v12 part F: visibility of the point anomalies and P-detector sensitivity by visibility.
+Measure point anomaly visibility and detector sensitivity by visibility.
 
 Per series with a point anomaly: first differences of the raw series, robust z (median and
 1.4826 x MAD of that series' differences); s = the larger |z| of the two differences next to the
-anomaly index, m = the largest |z| of all other differences; visible = s > m. Second measure
-(amendment to v12): the anomaly is the largest absolute deviation of the series from its median.
+anomaly index, m = the largest |z| of all other differences; visible = s > m. The second measure
+checks whether the anomaly has the largest absolute deviation from the series median.
 P decision: out-of-fold probability > 0.5 (= predict in unit.py). Wilson 95% intervals.
 
     python experiments/p_visibility.py d42sp d2027sp   -> results/visibility_sp/<ds>.txt and <ds>.csv
@@ -62,7 +62,7 @@ def main(ds):
     hasP = O["class"].apply(lambda c: "point_anomaly" in c.split("+"))
     M = O[hasP].merge(V, on=["part", "series_id"], how="left", validate="one_to_one")
     assert M.s.notna().all() and len(M) == len(V)
-    out = REPO / "results" / os.environ.get("VISIBILITY_RESULTS", "visibility_sp"); out.mkdir(parents=True, exist_ok=True)   # v13: visibility_sp
+    out = REPO / "results" / os.environ.get("VISIBILITY_RESULTS", "visibility_sp"); out.mkdir(parents=True, exist_ok=True)
     V.to_csv(out / f"{ds}.csv", index=False)
     L = [f"=== {ds}: visibility of point anomalies (addendum v12 F); {len(V)} series with a point anomaly",
          "    visible = anomaly's first difference (robust z) larger than every other; level = largest deviation from the median"]

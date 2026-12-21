@@ -762,8 +762,8 @@ def _stats_row(txt, model, s, char):
 
 
 def fig1() -> None:
-    """Figure 3 drawn with the plotting code of the submitted version from figures/data/fig1_data.npz,
-    which experiments/select_example.py writes from the seed-42 sample."""
+    """Draw Figure 3 from the seed-42 sample saved by experiments/select_example.py
+    in figures/data/fig1_data.npz."""
     plotting.style()
     plotting.fig1()
 

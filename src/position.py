@@ -1,10 +1,10 @@
 """
-Addendum v10, part B (exploratory): event position in BeTiSe.
+Evaluate event position in BeTiSe.
 
-Detectors are fitted once on all 36 000 series of d42sp (events in the middle) for TSFresh-771,
-TDA-90 and TSFresh-771 + TDA-90 under LR and HGB (pipeline of addendum v8: fold_impute with
-training statistics, fit_detector), and applied unchanged to possp2031/{beginning,middle,end},
-three datasets that differ only in the location of the single events (gate P0).
+Fit LR and HGB detectors once on the 36,000 series in d42sp with central events.
+Use TSFresh-771, TDA-90 and their union. Keep the fitted detectors and training
+imputation statistics fixed across the matched beginning, middle and end samples
+in possp2031. Only the location of the single events varies.
 
 Balanced accuracy per detector, level and location (series of that level, as in unit.py);
 position change Δ = BA(location) − BA(middle); differences of Δ between sets. 95% intervals:
@@ -31,13 +31,13 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import LETTERS, REPO, Data, fit_detector, fold_impute  # noqa: E402
 
-TRAIN = os.environ.get("TRAIN_SAMPLE", "d42sp")             # addendum v13: d42sp
-POS = os.environ.get("POSITION_SAMPLE", "possp2031")                # addendum v13: possp2031
+TRAIN = os.environ.get("TRAIN_SAMPLE", "d42sp")
+POS = os.environ.get("POSITION_SAMPLE", "possp2031")
 LOCS = ["beginning", "middle", "end"]
 SETS = ["TSFresh-771", "TDA-90", "TSFresh-771+TDA-90"]
 MODELS = ["lr", "hgb"]
 POSITIONAL = ["R", "M", "Q", "P", "C"]
-OUT = REPO / "results" / os.environ.get("POSITION_RESULTS", "position_sp")   # addendum v13: position_sp
+OUT = REPO / "results" / os.environ.get("POSITION_RESULTS", "position_sp")
 B, SEED = 2000, 2031
 
 

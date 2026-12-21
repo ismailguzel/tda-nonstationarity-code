@@ -1,7 +1,7 @@
 """
-Addendum v13, analysis I (single features): for each detector and each feature of TDA-90 and
-TSFresh-771, the direction-free ROC AUC (max(AUC, 1 - AUC)) of the feature alone among the series
-of level 1 and of level 4. No fitting. The ten best features per detector, set and level.
+Compute max(AUC, 1 - AUC) for each detector and each individual feature in
+TDA-90 and TSFresh-771. Rank features separately at levels 1 and 4 and report
+the ten highest scores per detector, feature set and level.
 
     python experiments/single_auc.py d42sp   -> results/interpret_sp/single_auc.{csv,txt}
 """

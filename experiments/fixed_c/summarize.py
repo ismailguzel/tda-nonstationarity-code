@@ -1,4 +1,4 @@
-"""Pair only single-log models. Use saved v13 tuned scores, with no new tuning."""
+"""Compare fixed and tuned C using stored scores and a single signed-log transform."""
 import csv, math, statistics
 from pathlib import Path
 ref=Path(__file__).resolve().parents[2]/'results'

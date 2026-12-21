@@ -1,5 +1,5 @@
 """
-Series of addendum v9 (exploratory transfer test). Output: data/external/transfer/ (git-ignored).
+Generate the external transfer samples in data/external/transfer/.
 
     python src/gen_transfer.py armV        # main env: volatility-positive arm (own generator)
     python src/gen_transfer.py paramsP     # main env: parameters of the off-centre GutenTAG arm
@@ -12,9 +12,9 @@ ar = [1, -phi], ma = [1, theta], innovations passed through distrvs, no burn-in)
 none (N(0,1)), Q (scale x or / u*s from a break in [0.41, 0.59]), SV (stochastic volatility),
 MS (two-regime Markov-switching scale, at least two switches). Seed 2028.
 
-Arm P. Arm A of addendum v7 (experiments/generate_external.py), same base settings,
-magnitude rules and labels, 100 series per cell, event position round(U[0.15, 0.85] * 500).
-Seed 2029.
+Arm P uses the base settings, magnitude rules and labels of arm A in
+experiments/generate_external.py. Generate 100 series per cell with seed 2029
+and event position round(U[0.15, 0.85] * 500).
 """
 from __future__ import annotations
 
@@ -189,7 +189,7 @@ def gutentagP() -> None:
             assert lab.sum() > 0, (p["id"], "no anomaly label")
         y = {l: 0 for l in LETTERS}
         y["S"] = int(p["base"] == "RW")
-        y["T"] = int(p["base"] == "LT" and inj != "R")      # a trend reversal is R, not T (addendum v7 correction)
+        y["T"] = int(p["base"] == "LT" and inj != "R")      # Trend reversals have label R.
         if inj in ("M", "Q", "P", "R"):
             y[inj] = 1
         if inj in ("C", "Cplat"):

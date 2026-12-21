@@ -1,5 +1,5 @@
 """
-Addendum v13, analysis F (collective anomalies): for each series with a collective anomaly,
+Measure collective anomaly visibility. For each affected series, compute
 z_C = |mean of the segment - mean of the two neighbouring windows of the same length (clipped at
 the series ends)| / sigma, sigma = 1.4826 x MAD of the series' first differences / sqrt(2).
 C sensitivity (out-of-fold probability > 0.5) per level and in bins of z_C, Wilson 95% intervals,

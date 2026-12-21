@@ -1,7 +1,6 @@
 """
-Revision pipeline (addendum v8, section 8): the set-level table (reviewer item 4),
-exploratory, from the out-of-fold probabilities in results/<dataset>/oof.parquet.
-Nothing is refitted.
+Compute exploratory set-level metrics from results/<dataset>/oof.parquet
+using the stored out-of-fold probabilities.
 
 For TSFresh-771, TDA-90 and TSFresh-771 + TDA-90 under lr and hgb, per level 0-4 and per rule
     direct        a cause is reported when its probability exceeds 0.5
@@ -11,8 +10,7 @@ the columns: exact match; Hamming accuracy (share of the eight decisions right);
 macro F1 over the eight labels (macro over labels with at least one true or reported case
 in that level); share of the series reported with at least one cause (at level 0: the
 stationary false-alarm rate); Brier score and expected calibration error (ten equal-width
-bins) of the eight probabilities, pooled. Same logic as src/diagnose.py of the submitted
-pipeline, with F1 and per-level calibration added.
+bins) of the eight probabilities, pooled.
 
     python src/setlevel.py d42sp
 """

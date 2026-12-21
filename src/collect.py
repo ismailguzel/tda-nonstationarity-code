@@ -1,5 +1,5 @@
 """
-Revision pipeline (addendum v8), step 4: merge the units of one dataset.
+Merge the completed training tasks for one dataset.
 
 Checks that every unit of the corresponding task list in configs/ for the dataset is DONE, then writes in
 results/<dataset>/:

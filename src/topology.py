@@ -10,7 +10,7 @@ TDA-90 (one series, z-scored once as a whole):
         largest consecutive change over the windows
     26  sublevel H0 of the whole series: Carlsson f1-f5, entropy, landscape L1/L2,
         8 lifetime statistics, 10-point Betti curve
-Every feature is stored on a signed-log scale, sign(v) * log1p(|v|), as in the study.
+tda90() returns the signed-log transform of tda90_raw().
 """
 from __future__ import annotations
 
@@ -403,8 +403,8 @@ PAPER_MEAN_STD = paper_columns(("mean", "std"))
 
 def tda90_raw(x: np.ndarray) -> np.ndarray:
     """The 90 features of one series on their own scale (non-finite values of this series
-    set to 0), in the order of tda90_names(). Used by the revision pipeline (addendum v8),
-    which applies signed-log once, inside the logistic-regression pipeline."""
+    set to 0), in the order of tda90_names(). Logistic regression applies the
+    signed-log transformation once during preprocessing."""
     raw = np.concatenate([paper_win(x)[PAPER_MEAN_STD], windowed_sub_h0(x), whole_sub_h0(x)])
     return np.nan_to_num(raw, nan=0.0, posinf=0.0, neginf=0.0)
 

@@ -42,8 +42,8 @@ def levels(cls: np.ndarray) -> np.ndarray:
 
 
 class Data:
-    """All six parts of one dataset, rows in the order of the submitted pipeline (parts
-    sorted, series_id order within a part), so that the 5-fold split equals the old one."""
+    """Load the six partitions in sorted order, preserving series_id order within
+    each partition for reproducible five-fold splits."""
 
     def __init__(self, features: Path):
         self.root = Path(features)
