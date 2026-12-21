@@ -1,4 +1,0 @@
-Historical export manifest for v1.2 only. Revised files are in r1/.
-
-Exported on 2026-11-16 from commit b247ae82b7722f9bbc1b2832be4f89793a59d54e (v1.2-cff) of the authors' working
-repository. This repository is generated; it is not edited directly.

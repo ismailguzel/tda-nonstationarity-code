@@ -6,3 +6,10 @@ data/
 runs/
 figures/*.png
 paper/
+
+# Local inputs and predictions from the separate data archive
+/r1/results/r1/*/oof.parquet
+/r1/results/r1/*/calib/*/inner_oof.parquet
+/r1/results/r1/position_sp/predictions.parquet
+/r1/results/r1/xgen_d42sp/features_*_raw.parquet
+/r1/figures/*.png
