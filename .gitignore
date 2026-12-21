@@ -1,15 +1,13 @@
 .DS_Store
 __pycache__/
 *.py[cod]
-data/
-!figures/data/
-runs/
-figures/*.png
-paper/
-
-# Local inputs and predictions from the separate data archive
-/r1/results/r1/*/oof.parquet
-/r1/results/r1/*/calib/*/inner_oof.parquet
-/r1/results/r1/position_sp/predictions.parquet
-/r1/results/r1/xgen_d42sp/features_*_raw.parquet
-/r1/figures/*.png
+.venv/
+/data/
+/results/*/units/
+/results/*/oof.parquet
+/results/*/calib/*/inner_oof.parquet
+/results/position_sp/predictions.parquet
+/results/xgen_d42sp/features_*_raw.parquet
+/figures/*.png
+/figures/*.pdf
+!/figures/fig_prelim.pdf

@@ -1,0 +1,22 @@
+Generation checks for the original and revised simulations
+
+Original seed-42 sample, 36,000 series
+885 series (2.46%, rounded to 2.5%) had a closest match in a different class
+with absolute correlation above 0.9. Within each series we clipped first
+differences to their median plus or minus 3 times the median absolute
+deviation scaled by 1.4826 before computing correlations.
+
+Single-cause point anomalies, seed 42, unique scenario seeds, 500 series
+Share for which the injected value had the largest absolute deviation from the median
+  Default setting, pilot before the correction   0.420
+  Explicit spike setting, revised sample         1.000
+These are visibility diagnostics. They do not measure classifier accuracy.
+
+Revised samples, each with 36,000 series
+Number with a counterpart above the same correlation threshold
+  Seed 42       17
+  Seed 2027     16
+For both samples, the share in the median-deviation check above was 1.000.
+
+These summaries transcribe the recorded twin and visibility checks. The
+pre-correction pilot is separate from the development and replication samples.
