@@ -1,6 +1,6 @@
-# Revised simulation study • v2.0.0
+# Reproduction guide for v2.0.0
 
-Run the revised scripts from this directory (`r1/`). The files one directory above describe the original submission. Do not combine original and revised feature matrices. This release contains code, simulation settings, saved summaries, the original replication protocol and the final table sources. Large simulation files are separate. `DATA.tsv` specifies paths relative to this directory and byte sizes.
+Run the revised scripts from this directory (`r1/`). Use the feature matrices listed in [DATA.tsv](DATA.tsv) for this version. This release contains code, simulation settings, saved summaries, the original replication protocol and the final table sources. Large simulation files are distributed separately. The inventory gives paths relative to this directory and file sizes in bytes.
 
 ## Design
 

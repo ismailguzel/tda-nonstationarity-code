@@ -31,6 +31,6 @@ The script checks the replication contrasts, hypothesis summaries, block ablatio
 
 The [data inventory](r1/DATA.tsv) lists the separately distributed files and their paths relative to `r1/`. The [simulation settings](r1/configs/) and [generation instructions](r1/README.md#pipeline-for-a-separate-reproduction) describe how to recreate the samples.
 
-The analysis matches [v2.0.0](https://github.com/ismailguzel/tda-nonstationarity-code/tree/v2.0.0/r1). For the original submission, use the self-contained [v1.2 snapshot](https://github.com/ismailguzel/tda-nonstationarity-code/tree/v1.2) and its own data links.
+The analysis matches [v2.0.0](https://github.com/ismailguzel/tda-nonstationarity-code/tree/v2.0.0/r1). The [original submission](https://github.com/ismailguzel/tda-nonstationarity-code/tree/original-submission) is preserved on a separate branch at tag `v1.2`, with its own code, instructions and data links.
 
 [How to cite](CITATION.cff) · [MIT license](LICENSE)
