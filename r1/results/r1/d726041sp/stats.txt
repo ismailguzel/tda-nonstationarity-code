@@ -1,0 +1,125 @@
+=== d726041sp: 5 folds; Nadeau-Bengio corrected SE; two-sided p (* < 0.05, ** < 0.01)
+
+T1  mean of the eight detectors per level (bal_acc)
+                     set model    L1   SE1    L2   SE2    L3   SE3    L4   SE4   drop  SEdrop
+         TSFresh top-100    lr 0.901 0.004 0.861 0.001 0.833 0.002 0.814 0.003 -0.087   0.004
+           union top-100    lr 0.926 0.003 0.895 0.001 0.866 0.003 0.837 0.003 -0.088   0.005
+         TSFresh top-100   hgb 0.940 0.001 0.905 0.001 0.873 0.001 0.850 0.001 -0.090   0.001
+           union top-100   hgb 0.951 0.002 0.923 0.001 0.889 0.001 0.864 0.003 -0.087   0.004
+             TSFresh-771    lr 0.919 0.003 0.885 0.002 0.858 0.001 0.835 0.003 -0.084   0.003
+      TSFresh-771+TDA-90    lr 0.935 0.002 0.908 0.001 0.885 0.001 0.860 0.003 -0.075   0.004
+       TSFresh-771+WS-24    lr 0.923 0.002 0.893 0.002 0.865 0.001 0.841 0.005 -0.082   0.004
+TSFresh-771+WS-24+TDA-90    lr 0.940 0.003 0.911 0.002 0.887 0.001 0.863 0.004 -0.077   0.004
+       TSFresh-771+WS-48    lr 0.931 0.003 0.902 0.002 0.875 0.001 0.850 0.004 -0.081   0.005
+TSFresh-771+WS-48+TDA-90    lr 0.940 0.003 0.914 0.001 0.889 0.001 0.865 0.004 -0.075   0.005
+             TSFresh-771   hgb 0.945 0.003 0.913 0.001 0.887 0.002 0.863 0.002 -0.082   0.002
+      TSFresh-771+TDA-90   hgb 0.955 0.001 0.929 0.001 0.900 0.001 0.875 0.002 -0.080   0.002
+       TSFresh-771+WS-24   hgb 0.946 0.001 0.915 0.001 0.887 0.002 0.867 0.002 -0.079   0.002
+TSFresh-771+WS-24+TDA-90   hgb 0.954 0.002 0.930 0.001 0.900 0.002 0.878 0.003 -0.076   0.003
+       TSFresh-771+WS-48   hgb 0.951 0.002 0.923 0.002 0.895 0.002 0.871 0.003 -0.080   0.002
+TSFresh-771+WS-48+TDA-90   hgb 0.958 0.002 0.932 0.001 0.903 0.002 0.878 0.001 -0.080   0.001
+
+T1  mean of the eight detectors per level (auc)
+                     set model    L1   SE1    L2   SE2    L3   SE3    L4   SE4   drop  SEdrop
+         TSFresh top-100    lr 0.958 0.005 0.925 0.001 0.900 0.002 0.874 0.002 -0.084   0.004
+           union top-100    lr 0.976 0.003 0.954 0.001 0.929 0.001 0.900 0.004 -0.076   0.006
+         TSFresh top-100   hgb 0.982 0.001 0.963 0.001 0.937 0.001 0.911 0.002 -0.070   0.002
+           union top-100   hgb 0.988 0.001 0.974 0.001 0.950 0.001 0.925 0.003 -0.063   0.004
+             TSFresh-771    lr 0.969 0.004 0.941 0.001 0.922 0.000 0.903 0.003 -0.066   0.003
+      TSFresh-771+TDA-90    lr 0.980 0.001 0.961 0.001 0.944 0.001 0.926 0.003 -0.054   0.003
+       TSFresh-771+WS-24    lr 0.973 0.003 0.949 0.001 0.928 0.000 0.908 0.003 -0.065   0.004
+TSFresh-771+WS-24+TDA-90    lr 0.982 0.001 0.963 0.000 0.946 0.001 0.928 0.003 -0.054   0.003
+       TSFresh-771+WS-48    lr 0.976 0.003 0.956 0.001 0.937 0.001 0.916 0.003 -0.060   0.004
+TSFresh-771+WS-48+TDA-90    lr 0.982 0.002 0.965 0.000 0.948 0.001 0.929 0.003 -0.052   0.004
+             TSFresh-771   hgb 0.982 0.001 0.966 0.001 0.946 0.001 0.927 0.002 -0.055   0.001
+      TSFresh-771+TDA-90   hgb 0.989 0.001 0.976 0.000 0.956 0.001 0.938 0.001 -0.051   0.002
+       TSFresh-771+WS-24   hgb 0.983 0.001 0.967 0.000 0.947 0.001 0.929 0.002 -0.054   0.001
+TSFresh-771+WS-24+TDA-90   hgb 0.989 0.001 0.977 0.000 0.957 0.001 0.940 0.001 -0.050   0.002
+       TSFresh-771+WS-48   hgb 0.986 0.001 0.974 0.001 0.953 0.001 0.934 0.002 -0.051   0.002
+TSFresh-771+WS-48+TDA-90   hgb 0.990 0.001 0.978 0.000 0.959 0.001 0.940 0.001 -0.049   0.002
+
+Registered contrasts (est = a - b; drop difference > 0 = a degrades less)
+                         hyp model  metric                                     contrast              what                   result
+                H5 (primary)    lr bal_acc             TSFresh-771+TDA-90 - TSFresh-771                L4 +0.026 (0.002) p=0.000**
+                H5 (primary)    lr     auc             TSFresh-771+TDA-90 - TSFresh-771                L4 +0.023 (0.001) p=0.000**
+                H5 (primary)   hgb bal_acc             TSFresh-771+TDA-90 - TSFresh-771                L4 +0.011 (0.002) p=0.009**
+                H5 (primary)   hgb     auc             TSFresh-771+TDA-90 - TSFresh-771                L4 +0.011 (0.001) p=0.000**
+                          H6    lr bal_acc              gain of TDA-90 over TSFresh-771 gain L4 - gain L1  +0.009 (0.002) p=0.011*
+                          H6    lr     auc              gain of TDA-90 over TSFresh-771 gain L4 - gain L1  +0.012 (0.003) p=0.014*
+                          H6   hgb bal_acc              gain of TDA-90 over TSFresh-771 gain L4 - gain L1   +0.001 (0.002) p=0.593
+                          H6   hgb     auc              gain of TDA-90 over TSFresh-771 gain L4 - gain L1  +0.004 (0.001) p=0.023*
+                H9 (primary)    lr bal_acc              union top-100 - TSFresh top-100                L4 +0.023 (0.002) p=0.000**
+                H9 (primary)    lr     auc              union top-100 - TSFresh top-100                L4 +0.026 (0.002) p=0.000**
+                H9 (primary)   hgb bal_acc              union top-100 - TSFresh top-100                L4 +0.013 (0.003) p=0.010**
+                H9 (primary)   hgb     auc              union top-100 - TSFresh top-100                L4 +0.014 (0.002) p=0.001**
+                         H10    lr bal_acc              union top-100 - TSFresh top-100        drop L4-L1   -0.001 (0.004) p=0.789
+                         H10    lr     auc              union top-100 - TSFresh top-100        drop L4-L1   +0.008 (0.006) p=0.223
+                         H10   hgb bal_acc              union top-100 - TSFresh top-100        drop L4-L1   +0.003 (0.004) p=0.541
+                         H10   hgb     auc              union top-100 - TSFresh top-100        drop L4-L1  +0.007 (0.002) p=0.029*
+H12 (primary in addendum v4)    lr bal_acc TSFresh-771+WS-24+TDA-90 - TSFresh-771+WS-24                L4 +0.022 (0.003) p=0.001**
+H12 (primary in addendum v4)    lr     auc TSFresh-771+WS-24+TDA-90 - TSFresh-771+WS-24                L4 +0.020 (0.001) p=0.000**
+H12 (primary in addendum v4)   hgb bal_acc TSFresh-771+WS-24+TDA-90 - TSFresh-771+WS-24                L4 +0.011 (0.002) p=0.002**
+H12 (primary in addendum v4)   hgb     auc TSFresh-771+WS-24+TDA-90 - TSFresh-771+WS-24                L4 +0.011 (0.001) p=0.000**
+                         H13    lr bal_acc       TSFresh-771+TDA-90 - TSFresh-771+WS-24                L4 +0.019 (0.004) p=0.006**
+                         H13    lr     auc       TSFresh-771+TDA-90 - TSFresh-771+WS-24                L4 +0.018 (0.001) p=0.000**
+                         H13   hgb bal_acc       TSFresh-771+TDA-90 - TSFresh-771+WS-24                L4 +0.008 (0.002) p=0.010**
+                         H13   hgb     auc       TSFresh-771+TDA-90 - TSFresh-771+WS-24                L4 +0.009 (0.001) p=0.001**
+              H12' (primary)    lr bal_acc TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48                L4 +0.015 (0.002) p=0.001**
+              H12' (primary)    lr     auc TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48                L4 +0.014 (0.001) p=0.000**
+              H12' (primary)   hgb bal_acc TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48                L4  +0.007 (0.002) p=0.049*
+              H12' (primary)   hgb     auc TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48                L4 +0.006 (0.001) p=0.006**
+                        H13'    lr bal_acc       TSFresh-771+TDA-90 - TSFresh-771+WS-48                L4  +0.010 (0.002) p=0.012*
+                        H13'    lr     auc       TSFresh-771+TDA-90 - TSFresh-771+WS-48                L4 +0.010 (0.001) p=0.000**
+                        H13'   hgb bal_acc       TSFresh-771+TDA-90 - TSFresh-771+WS-48                L4   +0.004 (0.002) p=0.073
+                        H13'   hgb     auc       TSFresh-771+TDA-90 - TSFresh-771+WS-48                L4 +0.004 (0.001) p=0.002**
+
+H8  per detector, level 4, balanced accuracy, lr (n tests in Holm family = 8)
+char                                                      S                             V                           T                          R                              M                             Q                          P                          C
+contrast                                                                                                                                                                                                                                                           
+TSFresh-771+TDA-90 - TSFresh-771  +0.005 p=0.426 holm=0.852  +0.084 p=0.002** holm=0.013*  +0.017 p=0.044* holm=0.221  +0.021 p=0.061 holm=0.243  +0.040 p=0.001** holm=0.009**  +0.029 p=0.006** holm=0.034*  +0.001 p=0.700 holm=0.852  +0.010 p=0.081 holm=0.244
+
+H8  per detector, level 4, balanced accuracy, hgb (n tests in Holm family = 8)
+char                                                      S                           V                          T                          R                             M                          Q                          P                          C
+contrast                                                                                                                                                                                                                                                    
+TSFresh-771+TDA-90 - TSFresh-771  -0.001 p=0.911 holm=1.000  +0.043 p=0.017* holm=0.116  +0.000 p=0.959 holm=1.000  +0.019 p=0.101 holm=0.607  +0.028 p=0.001** holm=0.010*  +0.007 p=0.155 holm=0.775  -0.001 p=0.576 holm=1.000  -0.005 p=0.535 holm=1.000
+
+H15  per detector, level 4, balanced accuracy, lr (n tests in Holm family = 8)
+char                                                                  S                              V                          T                          R                             M                             Q                          P                           C
+contrast                                                                                                                                                                                                                                                                       
+TSFresh-771+WS-24+TDA-90 - TSFresh-771+WS-24  +0.003 p=0.715 holm=0.807  +0.067 p=0.001** holm=0.004**  +0.012 p=0.101 holm=0.403  +0.012 p=0.403 holm=0.807  +0.038 p=0.002** holm=0.017*  +0.023 p=0.004** holm=0.022*  +0.002 p=0.205 holm=0.616  +0.016 p=0.012* holm=0.060
+
+H15  per detector, level 4, balanced accuracy, hgb (n tests in Holm family = 8)
+char                                                                  S                            V                          T                          R                              M                          Q                          P                          C
+contrast                                                                                                                                                                                                                                                                  
+TSFresh-771+WS-24+TDA-90 - TSFresh-771+WS-24  +0.000 p=0.987 holm=1.000  +0.042 p=0.008** holm=0.055  +0.002 p=0.686 holm=1.000  +0.010 p=0.211 holm=1.000  +0.028 p=0.001** holm=0.005**  +0.005 p=0.082 holm=0.490  -0.002 p=0.286 holm=1.000  +0.004 p=0.529 holm=1.000
+
+H15'  per detector, level 4, balanced accuracy, lr (n tests in Holm family = 8)
+char                                                                  S                             V                           T                          R                              M                           Q                          P                          C
+contrast                                                                                                                                                                                                                                                                     
+TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48  -0.000 p=0.974 holm=0.974  +0.041 p=0.004** holm=0.027*  +0.012 p=0.013* holm=0.077  +0.015 p=0.180 holm=0.539  +0.029 p=0.001** holm=0.010**  +0.008 p=0.039* holm=0.195  +0.001 p=0.405 holm=0.809  +0.010 p=0.108 holm=0.433
+
+H15'  per detector, level 4, balanced accuracy, hgb (n tests in Holm family = 8)
+char                                                                  S                          V                          T                          R                            M                          Q                          P                          C
+contrast                                                                                                                                                                                                                                                              
+TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48  +0.000 p=0.963 holm=1.000  +0.019 p=0.063 holm=0.443  +0.003 p=0.583 holm=1.000  +0.006 p=0.607 holm=1.000  +0.022 p=0.009** holm=0.070  +0.000 p=0.374 holm=1.000  -0.001 p=0.509 holm=1.000  +0.005 p=0.494 holm=1.000
+
+H11  share of TDA-90 features in each detector's union top-100 (mean over folds)
+          S    V     T     R     M     Q     P     C
+model                                               
+hgb    0.37  0.3  0.19  0.03  0.22  0.28  0.31  0.24
+lr     0.37  0.3  0.19  0.03  0.22  0.28  0.31  0.24
+
+Confirmatory tests C1-C6, level 4, balanced accuracy (Holm over 12; confirmatory only on the dataset that the plan names)
+     test model                                     contrast                                       r
+  C1 = H5    lr             TSFresh-771+TDA-90 - TSFresh-771 +0.026 (0.002) p=0.0001** holm=0.0014**
+  C2 = H9    lr              union top-100 - TSFresh top-100 +0.023 (0.002) p=0.0002** holm=0.0018**
+C3 = H12'    lr TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48  +0.015 (0.002) p=0.0010** holm=0.0105*
+C4 = H13'    lr       TSFresh-771+TDA-90 - TSFresh-771+WS-48    +0.010 (0.002) p=0.0116* holm=0.0539
+   C5 (V)    lr         TSFresh-771+TDA-90 - TSFresh-771 [V]  +0.084 (0.011) p=0.0018** holm=0.0127*
+   C6 (M)    lr         TSFresh-771+TDA-90 - TSFresh-771 [M]  +0.040 (0.005) p=0.0012** holm=0.0105*
+  C1 = H5   hgb             TSFresh-771+TDA-90 - TSFresh-771   +0.011 (0.002) p=0.0090** holm=0.0539
+  C2 = H9   hgb              union top-100 - TSFresh top-100   +0.013 (0.003) p=0.0096** holm=0.0539
+C3 = H12'   hgb TSFresh-771+WS-48+TDA-90 - TSFresh-771+WS-48    +0.007 (0.002) p=0.0488* holm=0.0976
+C4 = H13'   hgb       TSFresh-771+TDA-90 - TSFresh-771+WS-48     +0.004 (0.002) p=0.0731 holm=0.0976
+   C5 (V)   hgb         TSFresh-771+TDA-90 - TSFresh-771 [V]    +0.043 (0.011) p=0.0165* holm=0.0539
+   C6 (M)   hgb         TSFresh-771+TDA-90 - TSFresh-771 [M]  +0.028 (0.004) p=0.0013** holm=0.0105*

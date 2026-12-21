@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Generator settings (BeTiSe~0.6.0; series of length 500; point anomalies in BeTiSe's spike mode, the other causes at the defaults). Each scenario of each class has its own seed, derived from the sample's master seed and the class and scenario names, so that no two classes share a seed. Rule: how each cause is drawn. Realised: 5th--95th percentiles across the series of the main sample that have the cause, from the series metadata. Positions are fractions of the series length. $u$ and $s$ are independent uniform draws; sd is a standard deviation of the series at the stage the overlay is applied.}
+\label{tab:generator}
+\begin{tabular}{l >{\raggedright\arraybackslash}p{0.52\linewidth} >{\raggedright\arraybackslash}p{0.30\linewidth}}
+\toprule
+Cause & Rule & Realised \\
+\midrule
+Base & AR($p$) or ARMA($p,q$), $p,q \in \{1,\dots,5\}$, coefficients drawn from $[-0.9, 0.9]$ and redrawn until the process is stationary (ARMA: also invertible) & AR coefficients $-0.74$ to $0.68$; $p=1$ in 36\,\% \\
+S & random walk ($\sigma = 1$) or ARI($p$,1), $p$ and coefficients as for the base & 9\,000 random walk, 9\,000 ARI \\
+V & GARCH(1,1): $\omega \in [0.3, 0.6]$, $\alpha \in [0.4, 0.6]$, $\beta \in [0.2, 0.5]$, redrawn until $\alpha + \beta < 1$; EGARCH(1,1): $\omega \in [0.1, 0.3]$, $\alpha \in [0.2, 0.4]$, $\gamma \in [-0.3, 0.3]$, $\beta \in [0.75, 0.9]$ & 7\,500 GARCH, 7\,500 EGARCH \\
+T & slope $|b| \in [0.01, 0.1]$ with random sign, intercept in $[-1, 1]$ & $|b|$ $0.015$ to $0.096$; upward 50\,\% \\
+R & the slope of the linear trend reverses sign at one break & break at $0.41$ to $0.59$ of the length \\
+M & one break; jump $= u \cdot s \cdot \mathrm{sd}$(segment before the break), $u \in [1.5, 3]$, $s \in [1, 3]$, random sign & break at $0.41$ to $0.59$ of the length \\
+Q & one break; the residual after it is multiplied or divided by $u \cdot s$, $u \in [1.5, 3]$, $s \in [2, 5]$ & break at $0.41$ to $0.59$ of the length \\
+P & spike mode: one value set to the series mean $\pm\, u \cdot s \cdot \max_t |x_t - \bar x|$, $u \in [1.1, 1.3]$, $s \in [1, 2]$, sign random & at $0.41$ to $0.59$ of the length \\
+C & rectangular offset of length 5--9\,\% of the series, level $\pm\, u \cdot s \cdot$ local sd, $u \in [1, 1.75]$, $s \in [1, 2]$ & length 26 to 44 points; start at $0.41$ to $0.59$ \\
+\bottomrule
+\end{tabular}
+\end{table}

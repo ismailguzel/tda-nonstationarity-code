@@ -1,0 +1,6 @@
+candidates: volatility GARCH-AR 125  stationary AR 250
+chosen volatility series 1800: feature 7.893 (q90 9.255), max|z| 4.32, base ["ar", "garch"]
+chosen stationary series 3381: feature 2.029 (median 2.031), max|z| 3.39, base ["ar"]
+percentile of the stationary series' feature among volatility series: 0.05 ; of the volatility series among stationary series: 1.0
+volatility series, window H0 W1: [20.02, 19.41, 28.46, 30.38, 37.79, 28.56, 11.65, 14.6, 20.25] calm window 7 turbulent window 5
+stationary series, window H0 W1: [26.36, 27.81, 29.14, 28.83, 25.94, 24.66, 25.81, 31.71, 27.21]

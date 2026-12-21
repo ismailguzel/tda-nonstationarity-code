@@ -1,0 +1,5 @@
+d42sp: TSFresh-771 (36000, 771); non-finite values 0 in 0 columns []
+d2027sp: TSFresh-771 (36000, 771); non-finite values 0 in 0 columns []
+possp2031/beginning: TSFresh-771 (36000, 771); non-finite values 0 in 0 columns []
+possp2031/middle: TSFresh-771 (36000, 771); non-finite values 0 in 0 columns []
+possp2031/end: TSFresh-771 (36000, 771); non-finite values 0 in 0 columns []

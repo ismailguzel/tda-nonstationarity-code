@@ -1,0 +1,35 @@
+=== Addendum v11 D (reviewer minor 2), d42: TSFresh column effects; balanced accuracy, mean of eight
+    old = submitted analysis; new = revision pipeline (fold imputation; LR with tuned C, signed-log once).
+    Under HGB only the TSFresh columns and their imputation change between rows; under LR the old row also
+    differs by the LR changes (P2, P3), so for LR compare the new rows with each other.
+
+hgb: mean of eight (alone | with TDA-90) and registered contrasts
+  old TSFresh-774    L1 0.9250 L4 0.8455 | +TDA L1 0.9346 L4 0.8587   (submitted: 774 columns, batch imputation)
+      H1 drop TDA-90 - TSFresh +0.0129 (0.0043) p=0.041*   H5 L4 gain +0.0131 (0.0023) p=0.005**   H6 gain L4 - L1 +0.0036 (0.0041) p=0.426
+  new TSFresh-774fi  L1 0.9239 L4 0.8467 | +TDA L1 0.9342 L4 0.8598   (774 columns, fold imputation (leakage removed))
+      H1 drop TDA-90 - TSFresh +0.0093 (0.0049) p=0.129   H5 L4 gain +0.0131 (0.0019) p=0.002**   H6 gain L4 - L1 +0.0028 (0.0042) p=0.549
+  new TSFresh-773fi  L1 0.9239 L4 0.8467 | +TDA L1 0.9342 L4 0.8598   (minus the phase column)
+      H1 drop TDA-90 - TSFresh +0.0093 (0.0049) p=0.129   H5 L4 gain +0.0131 (0.0019) p=0.002**   H6 gain L4 - L1 +0.0028 (0.0042) p=0.549
+  new TSFresh-772fi  L1 0.9232 L4 0.8476 | +TDA L1 0.9339 L4 0.8601   (minus the two imputed columns)
+      H1 drop TDA-90 - TSFresh +0.0077 (0.0044) p=0.156   H5 L4 gain +0.0125 (0.0014) p=0.001**   H6 gain L4 - L1 +0.0018 (0.0038) p=0.655
+  new TSFresh-771    L1 0.9232 L4 0.8476 | +TDA L1 0.9339 L4 0.8601   (minus all three (revision pipeline))
+      H1 drop TDA-90 - TSFresh +0.0077 (0.0044) p=0.156   H5 L4 gain +0.0125 (0.0014) p=0.001**   H6 gain L4 - L1 +0.0018 (0.0038) p=0.655
+  step 774fi -> TSFresh-773fi  L4 alone +0.0000 (0.0000) p=nan   with TDA-90 +0.0000 (0.0000) p=nan
+  step 774fi -> TSFresh-772fi  L4 alone +0.0009 (0.0010) p=0.402   with TDA-90 +0.0004 (0.0008) p=0.669
+  step 774fi -> TSFresh-771    L4 alone +0.0009 (0.0010) p=0.402   with TDA-90 +0.0004 (0.0008) p=0.669
+  step old 774 -> 774fi (leakage) L4 alone +0.0011 (0.0009) p=0.260   with TDA-90 +0.0011 (0.0020) p=0.617
+
+lr: mean of eight (alone | with TDA-90) and registered contrasts
+  old TSFresh-774    L1 0.8938 L4 0.8162 | +TDA L1 0.9158 L4 0.8483   (submitted: 774 columns, batch imputation)
+      H1 drop TDA-90 - TSFresh +0.0482 (0.0021) p=0.000**   H5 L4 gain +0.0321 (0.0024) p=0.000**   H6 gain L4 - L1 +0.0101 (0.0020) p=0.007**
+  new TSFresh-774fi  L1 0.8918 L4 0.8173 | +TDA L1 0.9137 L4 0.8491   (774 columns, fold imputation (leakage removed))
+      H1 drop TDA-90 - TSFresh +0.0423 (0.0050) p=0.001**   H5 L4 gain +0.0319 (0.0035) p=0.001**   H6 gain L4 - L1 +0.0100 (0.0046) p=0.095
+  new TSFresh-773fi  L1 0.8918 L4 0.8175 | +TDA L1 0.9138 L4 0.8491   (minus the phase column)
+      H1 drop TDA-90 - TSFresh +0.0421 (0.0042) p=0.001**   H5 L4 gain +0.0316 (0.0030) p=0.000**   H6 gain L4 - L1 +0.0097 (0.0044) p=0.091
+  new TSFresh-772fi  L1 0.8920 L4 0.8171 | +TDA L1 0.9137 L4 0.8489   (minus the two imputed columns)
+      H1 drop TDA-90 - TSFresh +0.0426 (0.0053) p=0.001**   H5 L4 gain +0.0318 (0.0033) p=0.001**   H6 gain L4 - L1 +0.0100 (0.0046) p=0.097
+  new TSFresh-771    L1 0.8920 L4 0.8175 | +TDA L1 0.9141 L4 0.8488   (minus all three (revision pipeline))
+      H1 drop TDA-90 - TSFresh +0.0423 (0.0048) p=0.001**   H5 L4 gain +0.0313 (0.0029) p=0.000**   H6 gain L4 - L1 +0.0092 (0.0037) p=0.069
+  step 774fi -> TSFresh-773fi  L4 alone +0.0002 (0.0005) p=0.702   with TDA-90 -0.0000 (0.0001) p=0.870
+  step 774fi -> TSFresh-772fi  L4 alone -0.0001 (0.0003) p=0.666   with TDA-90 -0.0002 (0.0001) p=0.137
+  step 774fi -> TSFresh-771    L4 alone +0.0002 (0.0005) p=0.666   with TDA-90 -0.0003 (0.0003) p=0.391

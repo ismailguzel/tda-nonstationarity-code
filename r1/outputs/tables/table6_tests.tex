@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Exploratory. Classical tests (one fixed specification per cause, 5\,\% level) and learned detectors (gradient boosting) on the seed-42 sample: balanced accuracy with one cause (L1) and with four (L4), mean over five folds. Last rows: mean of the seven causes with a test, in balanced accuracy and in AUC (tests ranked by their statistic). Stationary series flagged by none of the seven tests: 0.714. Tests: Section~\ref{sec:protocol-tests} and Table~\ref{tab:tests-def}.}
+\label{tab:tests}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l l cc cc cc cc}
+\toprule
+& & \multicolumn{2}{c}{Tests} & \multicolumn{2}{c}{TDA-90} & \multicolumn{2}{c}{TSFresh-771} & \multicolumn{2}{c}{\shortstack{TSFresh-771\\+ TDA-90}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(l){9-10}
+Cause & Test & L1 & L4 & L1 & L4 & L1 & L4 & L1 & L4 \\
+\midrule
+S stochastic trend & ADF & 0.748 & 0.495 & 0.972 & 0.909 & 0.986 & 0.950 & 0.987 & 0.953 \\
+V volatility & ARCH-LM & 0.759 & 0.545 & 0.857 & 0.802 & 0.778 & 0.761 & 0.861 & 0.803 \\
+T linear trend & slope & 0.794 & 0.503 & 0.942 & 0.686 & 0.985 & 0.715 & 0.987 & 0.716 \\
+R trend shift & sup-LM & 0.794 & 0.497 & 0.880 & 0.730 & 0.963 & 0.712 & 0.963 & 0.726 \\
+M mean shift & CS$_M$ & 0.738 & 0.502 & 0.957 & 0.902 & 0.990 & 0.899 & 0.990 & 0.923 \\
+Q variance shift & CS$_Q$ & 0.977 & 0.656 & 1.000 & 0.992 & 0.996 & 0.987 & 0.999 & 0.996 \\
+P point anomaly & Grubbs & 0.796 & 0.531 & 0.942 & 0.937 & 0.978 & 0.988 & 0.978 & 0.988 \\
+C collective anomaly & --- & --- & --- & 0.751 & 0.847 & 0.858 & 0.869 & 0.887 & 0.876 \\
+\midrule
+\multicolumn{2}{l}{Mean of seven, balanced accuracy} & 0.801 & 0.533 & 0.936 & 0.851 & 0.954 & 0.859 & 0.966 & 0.872 \\
+\multicolumn{2}{l}{Mean of seven, AUC} & 0.909 & 0.646 & 0.982 & 0.919 & 0.982 & 0.924 & 0.990 & 0.936 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

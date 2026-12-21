@@ -1,0 +1,41 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Detectors applied without refitting to series from other generators (Section~\ref{sec:res-xgen}). (a)~760 GutenTAG series with causes injected in the middle fifth: balanced accuracy, and for volatility, which no series contains, the specificity. (b)~800 series with volatility from stochastic volatility (SV) or Markov-switching variance (MS), with no-change and variance-break controls: sensitivity or specificity of the V detector, and its balanced accuracy. (c)~1\,900 GutenTAG series with events placed uniformly in [0.15, 0.85] of the length: balanced accuracy for the event detectors and specificity for V. In (a) and (c), R is evaluated only on linear-trend bases (280 and 700 series). Test: the classical test of Table~\ref{tab:tests-def} for the cause, one fixed specification at the 5\,\% level (ARCH-LM for V); no test was applied to the trend shifts of these series, and collective anomalies have no standard test.}
+\label{tab:xgen}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l r ccccc}
+\toprule
+& & \multicolumn{2}{c}{TSFresh-771 + TDA-90} & \multicolumn{2}{c}{TSFresh-771} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Cause & With/without & HGB & LR & HGB & LR & Test \\
+\midrule
+\multicolumn{7}{l}{\emph{(a) GutenTAG, middle fifth}} \\
+S stochastic trend & 240/520 & 0.979 & 0.976 & 0.983 & 0.972 & 0.675 \\
+T linear trend & 240/520 & 0.882 & 0.888 & 0.872 & 0.885 & 0.709 \\
+R trend shift & 40/240 & 1.000 & 1.000 & 1.000 & 0.998 & --- \\
+M mean shift & 120/640 & 0.970 & 0.958 & 0.979 & 0.939 & 0.627 \\
+Q variance shift & 120/640 & 0.900 & 0.871 & 0.767 & 0.833 & 0.988 \\
+P point anomaly & 120/640 & 0.964 & 0.964 & 0.952 & 0.921 & 0.741 \\
+C collective anomaly & 240/520 & 0.861 & 0.780 & 0.833 & 0.751 & --- \\
+V volatility (specificity) & 0/760 & 0.904 & 0.857 & 0.829 & 0.730 & 0.626 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{(b) Volatility-positive transfer, V detector}} \\
+Sensitivity, SV & 200 & 0.920 & 0.950 & 0.930 & 0.855 & 0.900 \\
+Sensitivity, MS & 200 & 0.920 & 0.955 & 0.920 & 0.905 & 0.970 \\
+Specificity, no change & 200 & 0.915 & 0.885 & 0.905 & 0.810 & 0.940 \\
+Specificity, variance break & 200 & 1.000 & 1.000 & 0.995 & 0.990 & 0.000 \\
+Balanced accuracy & 400/400 & 0.939 & 0.948 & 0.938 & 0.890 & 0.703 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{(c) GutenTAG, events in [0.15, 0.85]}} \\
+R trend shift & 100/600 & 0.883 & 0.866 & 0.861 & 0.884 & --- \\
+M mean shift & 300/1600 & 0.880 & 0.884 & 0.781 & 0.797 & 0.619 \\
+Q variance shift & 300/1600 & 0.828 & 0.838 & 0.723 & 0.805 & 0.983 \\
+P point anomaly & 300/1600 & 0.915 & 0.956 & 0.848 & 0.917 & 0.747 \\
+C collective anomaly & 600/1300 & 0.832 & 0.778 & 0.811 & 0.750 & --- \\
+V volatility (specificity) & 0/1900 & 0.857 & 0.840 & 0.744 & 0.686 & 0.646 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

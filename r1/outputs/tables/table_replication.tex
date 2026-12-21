@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Independent replication at level~4. Differences in balanced accuracy average eight detectors except for C5 (V) and C6 (M). Intervals are marginal 95\% intervals with corrected standard errors and four degrees of freedom. Holm adjustment covers C1--C6 across both classifiers (12 tests) and H12/H13 separately (4 tests). The last column gives the main-sample difference for comparison. TS denotes TSFresh-771 and TDA denotes TDA-90.}
+\label{tab:replication}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Test & Comparison & $\Delta$ & 95\% interval & Raw $p$ & Holm $p$ & Main $\Delta$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Logistic regression}} \\
+C1 & TS + TDA vs TS & +0.026 & [+0.021, +0.030] & $<$0.001 & 0.001 & +0.029 \\
+C2 & Union vs TS, top 100 & +0.023 & [+0.019, +0.028] & $<$0.001 & 0.002 & +0.024 \\
+C3 & Add TDA to TS + WS-48 & +0.015 & [+0.010, +0.019] & 0.001 & 0.010 & +0.016 \\
+C4 & TS + TDA vs TS + WS-48 & +0.010 & [+0.004, +0.016] & 0.012 & 0.054 & +0.011 \\
+C5 & C1 for volatility & +0.084 & [+0.052, +0.116] & 0.002 & 0.013 & +0.095 \\
+C6 & C1 for mean shift & +0.040 & [+0.026, +0.053] & 0.001 & 0.010 & +0.043 \\
+\addlinespace[2pt]
+H12 & Add TDA to TS + WS-24 & +0.022 & [+0.014, +0.029] & 0.001 & 0.005 & +0.024 \\
+H13 & TS + TDA vs TS + WS-24 & +0.019 & [+0.009, +0.029] & 0.006 & 0.011 & +0.021 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Gradient boosting}} \\
+C1 & TS + TDA vs TS & +0.011 & [+0.005, +0.018] & 0.009 & 0.054 & +0.012 \\
+C2 & Union vs TS, top 100 & +0.013 & [+0.005, +0.021] & 0.010 & 0.054 & +0.012 \\
+C3 & Add TDA to TS + WS-48 & +0.007 & [+0.00006, +0.014] & 0.049 & 0.098 & +0.008 \\
+C4 & TS + TDA vs TS + WS-48 & +0.004 & [$-$0.001, +0.008] & 0.073 & 0.098 & +0.004 \\
+C5 & C1 for volatility & +0.043 & [+0.013, +0.073] & 0.017 & 0.054 & +0.049 \\
+C6 & C1 for mean shift & +0.028 & [+0.019, +0.038] & 0.001 & 0.010 & +0.026 \\
+\addlinespace[2pt]
+H12 & Add TDA to TS + WS-24 & +0.011 & [+0.006, +0.015] & 0.002 & 0.007 & +0.012 \\
+H13 & TS + TDA vs TS + WS-24 & +0.008 & [+0.003, +0.012] & 0.010 & 0.011 & +0.010 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

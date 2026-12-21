@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Set-level diagnosis with TSFresh-771 + TDA-90 (exploratory). Direct rule: a cause is reported when its probability exceeds 0.5. Constrained rule: the highest-scoring admissible combination (eq.~\ref{eq:decode}). Exact: share of series whose whole set of causes is right; Hamming: share of the eight decisions that are right; micro-F1 over the eight labels; at level~0, the stationary false-alarm rate (share of stationary series reported with at least one cause). Brier score and expected calibration error (ECE, ten bins) of the eight probabilities, which are the same for both rules. All: levels 0--5. TSFresh-771 and TDA-90 alone: Table~\ref{tab:setlevel-full}.}
+\label{tab:setlevel}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{ll cc cc cc}
+\toprule
+& & \multicolumn{2}{c}{Exact} & \multicolumn{2}{c}{Hamming} & \multicolumn{2}{c}{Micro-F1} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(l){7-8}
+Classifier & Level & Direct & Constr. & Direct & Constr. & Direct & Constr. \\
+\midrule
+HGB & 1 & 0.672 & 0.673 & 0.948 & 0.949 & 0.823 & 0.825 \\
+ & 2 & 0.532 & 0.541 & 0.922 & 0.924 & 0.858 & 0.860 \\
+ & 3 & 0.467 & 0.487 & 0.902 & 0.905 & 0.874 & 0.876 \\
+ & 4 & 0.400 & 0.433 & 0.891 & 0.893 & 0.888 & 0.889 \\
+ & All & 0.500 & 0.517 & 0.912 & 0.914 & 0.873 & 0.874 \\
+ & \multicolumn{7}{l}{Stationary false alarm: direct 0.236, constrained 0.236; Brier 0.059, ECE 0.030} \\
+\addlinespace
+LR & 1 & 0.533 & 0.535 & 0.920 & 0.922 & 0.748 & 0.754 \\
+ & 2 & 0.440 & 0.447 & 0.899 & 0.903 & 0.821 & 0.825 \\
+ & 3 & 0.397 & 0.420 & 0.884 & 0.888 & 0.853 & 0.856 \\
+ & 4 & 0.353 & 0.390 & 0.876 & 0.881 & 0.874 & 0.877 \\
+ & All & 0.420 & 0.438 & 0.892 & 0.896 & 0.846 & 0.850 \\
+ & \multicolumn{7}{l}{Stationary false alarm: direct 0.302, constrained 0.302; Brier 0.073, ECE 0.038} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

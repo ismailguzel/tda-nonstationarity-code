@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Mean balanced accuracy at an equal budget of 100 features per detector, selected by mutual information on the training folds, with the full sets for reference. $\Delta$: union top-100 minus TSFresh top-100, corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds. Corrected standard errors of the set means are at most 0.004. All levels and AUC: Table~\ref{tab:budget-full}.}
+\label{tab:budget}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l cc cc}
+\toprule
+& \multicolumn{2}{c}{Logistic regression} & \multicolumn{2}{c}{Gradient boosting} \\
+\cmidrule(lr){2-3} \cmidrule(l){4-5}
+Features & L1 & L4 & L1 & L4 \\
+\midrule
+TSFresh-771 (771) & 0.919 & 0.835 & 0.947 & 0.862 \\
+TSFresh-771 + TDA-90 (861) & 0.933 & 0.863 & 0.955 & 0.874 \\
+TSFresh top-100 & 0.902 & 0.814 & 0.943 & 0.852 \\
+Union top-100 & 0.925 & 0.838 & 0.950 & 0.864 \\
+\midrule
+$\Delta$ (H9) & +0.023 (0.003)$^{**}$ & +0.024 (0.002)$^{**}$ & +0.007 (0.002)$^{*}$ & +0.012 (0.002)$^{**}$ \\
+$\Delta$ L4 $-$ L1 (H10) &  & +0.001 (0.003) &  & +0.005 (0.002) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

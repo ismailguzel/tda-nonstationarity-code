@@ -1,0 +1,97 @@
+=== GutenTAG transfer, revision pipeline; 1000 series; detectors fitted on 36000 D42SP series
+    decision: probability > 0.5 (tests: single fixed specification at the 5% level); Wilson 95% intervals
+
+X1  Arm A (defined labels): 760 series; R on LT base only
+  S  positives 240, negatives 520
+    TSFresh-771|lr             sensitivity 231/240 = 0.963 [0.930, 0.980]   specificity 510/520 = 0.981 [0.965, 0.990]   BA 0.972
+    TSFresh-771|hgb            sensitivity 233/240 = 0.971 [0.941, 0.986]   specificity 517/520 = 0.994 [0.983, 0.998]   BA 0.983
+    TSFresh-771+TDA-90|lr      sensitivity 233/240 = 0.971 [0.941, 0.986]   specificity 510/520 = 0.981 [0.965, 0.990]   BA 0.976
+    TSFresh-771+TDA-90|hgb     sensitivity 230/240 = 0.958 [0.925, 0.977]   specificity 520/520 = 1.000 [0.993, 1.000]   BA 0.979
+    test                       sensitivity 231/240 = 0.963 [0.930, 0.980]   specificity 201/520 = 0.387 [0.346, 0.429]   BA 0.675
+  V  positives 0, negatives 760
+    TSFresh-771|lr             sensitivity   0/  0   specificity 555/760 = 0.730 [0.698, 0.761]   BA nan
+    TSFresh-771|hgb            sensitivity   0/  0   specificity 630/760 = 0.829 [0.801, 0.854]   BA nan
+    TSFresh-771+TDA-90|lr      sensitivity   0/  0   specificity 651/760 = 0.857 [0.830, 0.880]   BA nan
+    TSFresh-771+TDA-90|hgb     sensitivity   0/  0   specificity 687/760 = 0.904 [0.881, 0.923]   BA nan
+    test                       sensitivity   0/  0   specificity 476/760 = 0.626 [0.591, 0.660]   BA nan
+  T  positives 240, negatives 520
+    TSFresh-771|lr             sensitivity 237/240 = 0.988 [0.964, 0.996]   specificity 407/520 = 0.783 [0.745, 0.816]   BA 0.885
+    TSFresh-771|hgb            sensitivity 240/240 = 1.000 [0.984, 1.000]   specificity 387/520 = 0.744 [0.705, 0.780]   BA 0.872
+    TSFresh-771+TDA-90|lr      sensitivity 237/240 = 0.988 [0.964, 0.996]   specificity 410/520 = 0.788 [0.751, 0.821]   BA 0.888
+    TSFresh-771+TDA-90|hgb     sensitivity 240/240 = 1.000 [0.984, 1.000]   specificity 397/520 = 0.763 [0.725, 0.798]   BA 0.882
+    test                       sensitivity 235/240 = 0.979 [0.952, 0.991]   specificity 228/520 = 0.438 [0.396, 0.481]   BA 0.709
+  R  positives 40, negatives 240
+    TSFresh-771|lr             sensitivity  40/ 40 = 1.000 [0.912, 1.000]   specificity 239/240 = 0.996 [0.977, 0.999]   BA 0.998
+    TSFresh-771|hgb            sensitivity  40/ 40 = 1.000 [0.912, 1.000]   specificity 240/240 = 1.000 [0.984, 1.000]   BA 1.000
+    TSFresh-771+TDA-90|lr      sensitivity  40/ 40 = 1.000 [0.912, 1.000]   specificity 240/240 = 1.000 [0.984, 1.000]   BA 1.000
+    TSFresh-771+TDA-90|hgb     sensitivity  40/ 40 = 1.000 [0.912, 1.000]   specificity 240/240 = 1.000 [0.984, 1.000]   BA 1.000
+  M  positives 120, negatives 640
+    TSFresh-771|lr             sensitivity 115/120 = 0.958 [0.906, 0.982]   specificity 589/640 = 0.920 [0.897, 0.939]   BA 0.939
+    TSFresh-771|hgb            sensitivity 120/120 = 1.000 [0.969, 1.000]   specificity 613/640 = 0.958 [0.939, 0.971]   BA 0.979
+    TSFresh-771+TDA-90|lr      sensitivity 120/120 = 1.000 [0.969, 1.000]   specificity 586/640 = 0.916 [0.892, 0.935]   BA 0.958
+    TSFresh-771+TDA-90|hgb     sensitivity 120/120 = 1.000 [0.969, 1.000]   specificity 601/640 = 0.939 [0.918, 0.955]   BA 0.970
+    test                       sensitivity 120/120 = 1.000 [0.969, 1.000]   specificity 163/640 = 0.255 [0.222, 0.290]   BA 0.627
+  Q  positives 120, negatives 640
+    TSFresh-771|lr             sensitivity  80/120 = 0.667 [0.578, 0.745]   specificity 640/640 = 1.000 [0.994, 1.000]   BA 0.833
+    TSFresh-771|hgb            sensitivity  64/120 = 0.533 [0.444, 0.620]   specificity 640/640 = 1.000 [0.994, 1.000]   BA 0.767
+    TSFresh-771+TDA-90|lr      sensitivity  89/120 = 0.742 [0.657, 0.812]   specificity 640/640 = 1.000 [0.994, 1.000]   BA 0.871
+    TSFresh-771+TDA-90|hgb     sensitivity  96/120 = 0.800 [0.720, 0.862]   specificity 640/640 = 1.000 [0.994, 1.000]   BA 0.900
+    test                       sensitivity 120/120 = 1.000 [0.969, 1.000]   specificity 624/640 = 0.975 [0.960, 0.985]   BA 0.988
+  P  positives 120, negatives 640
+    TSFresh-771|lr             sensitivity 103/120 = 0.858 [0.785, 0.910]   specificity 629/640 = 0.983 [0.969, 0.990]   BA 0.921
+    TSFresh-771|hgb            sensitivity 109/120 = 0.908 [0.843, 0.948]   specificity 637/640 = 0.995 [0.986, 0.998]   BA 0.952
+    TSFresh-771+TDA-90|lr      sensitivity 113/120 = 0.942 [0.884, 0.971]   specificity 631/640 = 0.986 [0.973, 0.993]   BA 0.964
+    TSFresh-771+TDA-90|hgb     sensitivity 112/120 = 0.933 [0.874, 0.966]   specificity 637/640 = 0.995 [0.986, 0.998]   BA 0.964
+    test                       sensitivity 120/120 = 1.000 [0.969, 1.000]   specificity 309/640 = 0.483 [0.444, 0.522]   BA 0.741
+  C  positives 240, negatives 520
+    TSFresh-771|lr             sensitivity 219/240 = 0.912 [0.870, 0.942]   specificity 307/520 = 0.590 [0.548, 0.632]   BA 0.751
+    TSFresh-771|hgb            sensitivity 228/240 = 0.950 [0.915, 0.971]   specificity 372/520 = 0.715 [0.675, 0.752]   BA 0.833
+    TSFresh-771+TDA-90|lr      sensitivity 214/240 = 0.892 [0.846, 0.925]   specificity 348/520 = 0.669 [0.628, 0.708]   BA 0.780
+    TSFresh-771+TDA-90|hgb     sensitivity 227/240 = 0.946 [0.910, 0.968]   specificity 404/520 = 0.777 [0.739, 0.811]   BA 0.861
+
+X2  Arm A: share flagged per base and injection (TSFresh-771+TDA-90 | hgb; test row below)
+    cell             n       S      V      T      R      M      Q      P      C
+    WN none           40  0.00   0.03   0.00   0.00   0.00   0.00   0.03   0.00
+      test                0.00   0.07   0.03      -   0.03   0.05   0.10      -
+    WN M              40  0.00   0.03   0.00   0.00   1.00   0.00   0.00   0.07
+      test                1.00   0.60   1.00      -   1.00   0.00   0.62      -
+    WN Q              40  0.00   0.00   0.00   0.00   0.00   1.00   0.05   0.20
+      test                0.00   1.00   0.05      -   0.20   1.00   0.80      -
+    WN P              40  0.00   0.12   0.00   0.00   0.00   0.00   1.00   0.00
+      test                0.00   0.05   0.10      -   0.07   0.00   1.00      -
+    WN C              40  0.00   0.05   0.00   0.03   0.00   0.00   0.00   0.97
+      test                0.03   0.23   0.07      -   0.38   0.07   0.07      -
+    WN Cplat          40  0.00   0.03   0.00   0.03   0.00   0.00   0.00   0.93
+      test                0.00   0.07   0.10      -   0.28   0.07   0.07      -
+    RW none           40  1.00   0.07   0.20   0.93   0.00   0.00   0.00   0.42
+      test                0.95   0.00   0.90      -   1.00   0.05   0.05      -
+    RW M              40  1.00   0.10   0.88   0.03   1.00   0.00   0.00   0.70
+      test                0.97   0.00   0.95      -   1.00   0.00   1.00      -
+    RW Q              40  0.75   0.28   0.40   0.33   0.05   0.42   0.00   0.65
+      test                0.90   1.00   0.90      -   1.00   1.00   0.45      -
+    RW P              40  1.00   0.28   0.47   0.57   0.07   0.00   0.85   0.00
+      test                1.00   0.72   0.88      -   0.97   0.00   1.00      -
+    RW C              40  1.00   0.40   0.50   0.57   0.35   0.00   0.00   0.90
+      test                0.97   0.07   0.85      -   1.00   0.03   0.93      -
+    RW Cplat          40  1.00   0.33   0.62   0.60   0.38   0.00   0.00   0.90
+      test                0.97   0.07   0.82      -   1.00   0.00   0.90      -
+    LT none           40  0.00   0.05   1.00   0.00   0.00   0.00   0.00   0.00
+      test                1.00   0.00   1.00      -   1.00   0.03   0.03      -
+    LT M              40  0.00   0.00   1.00   0.00   1.00   0.00   0.00   0.35
+      test                1.00   0.72   0.88      -   1.00   0.00   1.00      -
+    LT Q              40  0.00   0.03   1.00   0.00   0.00   0.97   0.00   0.05
+      test                0.95   1.00   1.00      -   1.00   1.00   0.72      -
+    LT P              40  0.00   0.00   1.00   0.00   0.00   0.00   0.95   0.00
+      test                1.00   0.03   1.00      -   1.00   0.00   1.00      -
+    LT C              40  0.00   0.00   1.00   0.00   0.03   0.00   0.00   0.97
+      test                1.00   0.70   1.00      -   1.00   0.03   0.75      -
+    LT Cplat          40  0.00   0.03   1.00   0.00   0.10   0.00   0.00   1.00
+      test                1.00   0.68   1.00      -   1.00   0.00   0.70      -
+    LT R              40  0.00   0.03   0.00   1.00   0.00   0.00   0.00   0.45
+      test                1.00   0.07   0.65      -   1.00   0.07   0.07      -
+
+X3  Arm A: balanced accuracy, TSFresh-771+TDA-90 minus TSFresh-771 (descriptive, no test)
+  lr: S +0.004  V   n/a  T +0.003  R +0.002  M +0.018  Q +0.038  P +0.043  C +0.029
+  hgb: S -0.003  V   n/a  T +0.010  R +0.000  M -0.009  Q +0.133  P +0.012  C +0.029
+
+total time 1019s

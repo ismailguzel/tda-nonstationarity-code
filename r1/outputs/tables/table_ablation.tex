@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Where the topological gain comes from: block ablation of TDA-90 on the base TSFresh-771 + WS-24. Add: base + block minus base. Leave out: base + TDA-90 without the block minus base + TDA-90. Mean balanced accuracy of the eight detectors at levels 1 and 4, and the volatility (V) and mean-shift (M) detectors at level~4. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds, unadjusted (descriptive). Every detector and the second sample: Table~\ref{tab:ablation-full}.}
+\label{tab:ablation}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{ll cccc cccc}
+\toprule
+& & \multicolumn{4}{c}{Logistic regression} & \multicolumn{4}{c}{Gradient boosting} \\
+\cmidrule(lr){3-6} \cmidrule(l){7-10}
+Block & & Mean L1 & Mean L4 & V L4 & M L4 & Mean L1 & Mean L4 & V L4 & M L4 \\
+\midrule
+B1 Rips H0 amplitude summaries (10) & Add & +0.008 (0.003)$^{*}$ & +0.017 (0.001)$^{**}$ & +0.062 (0.009)$^{**}$ & +0.025 (0.007)$^{*}$ & +0.006 (0.001)$^{*}$ & +0.006 (0.002) & +0.007 (0.006) & +0.024 (0.004)$^{**}$ \\
+ & Leave out & $-$0.003 (0.001) & $-$0.008 (0.002)$^{*}$ & $-$0.020 (0.004)$^{**}$ & $-$0.021 (0.005)$^{*}$ & $-$0.003 (0.002) & $-$0.003 (0.002) & +0.004 (0.007) & $-$0.015 (0.010) \\
+\addlinespace
+B2 Rips H0 entropy (2) & Add & +0.005 (0.003) & +0.008 (0.001)$^{**}$ & +0.034 (0.004)$^{**}$ & +0.005 (0.003) & +0.007 (0.001)$^{**}$ & +0.003 (0.002) & +0.021 (0.009) & +0.008 (0.002)$^{*}$ \\
+ & Leave out & 0.000 (0.001) & $-$0.001 (0.001) & $-$0.004 (0.007) & $-$0.001 (0.002) & $-$0.004 (0.001) & $-$0.002 (0.002) & $-$0.011 (0.004)$^{*}$ & +0.003 (0.002) \\
+\addlinespace
+B3 Rips H1 (16) & Add & +0.004 (0.002) & +0.010 (0.002)$^{**}$ & +0.044 (0.008)$^{**}$ & +0.010 (0.001)$^{**}$ & 0.000 (0.002) & +0.004 (0.002) & +0.026 (0.010) & +0.006 (0.004) \\
+ & Leave out & $-$0.001 (0.001) & $-$0.001 (0.001) & $-$0.006 (0.004) & 0.000 (0.002) & $-$0.002 (0.001)$^{*}$ & 0.000 (0.002) & +0.001 (0.006) & +0.001 (0.004) \\
+\addlinespace
+B4 windowed sublevel H0 (36) & Add & +0.002 (0.002) & +0.008 (0.002)$^{**}$ & +0.031 (0.003)$^{**}$ & +0.011 (0.004)$^{*}$ & +0.001 (0.001) & +0.002 (0.001) & +0.024 (0.002)$^{**}$ & +0.002 (0.005) \\
+ & Leave out & $-$0.001 (0.002) & $-$0.002 (0.001) & $-$0.011 (0.005) & $-$0.004 (0.002) & $-$0.001 (0.001) & $-$0.001 (0.002) & $-$0.013 (0.007) & +0.001 (0.004) \\
+\addlinespace
+B5 whole-series sublevel H0 (26) & Add & 0.000 (0.002) & +0.001 (0.001) & +0.001 (0.002) & +0.005 (0.002)$^{*}$ & 0.000 (0.001) & 0.000 (0.002) & +0.002 (0.005) & +0.003 (0.002) \\
+ & Leave out & 0.000 (0.001) & 0.000 (0.001) & $-$0.002 (0.005) & 0.000 (0.003) & $-$0.002 (0.002) & 0.000 (0.001) & +0.003 (0.006) & +0.002 (0.002) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

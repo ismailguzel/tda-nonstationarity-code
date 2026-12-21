@@ -1,0 +1,4 @@
+TSFresh-771 (36000, 771) non-finite 0
+TDA-90 (36000, 90) non-finite 0
+WS-48 (36000, 48) non-finite 0
+PASS features and split

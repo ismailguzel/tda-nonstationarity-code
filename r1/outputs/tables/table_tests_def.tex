@@ -1,0 +1,28 @@
+% Definitions of the classical tests (Section 4.4). Static table; the implementation is
+% experiments/exploratory/stat_tests.py, cross-checked in R (experiments/exploratory/stat_tests.R).
+\begin{table}[!htb]
+\centering
+\footnotesize
+\caption{Classical tests used as an exploratory reference, one per cause. Each is applied to the
+standardized series in one fixed specification, and the cause is flagged at the 5\,\% level.
+AR(5) residuals: residuals of a least-squares autoregression of order~5 with a constant;
+AIC: Akaike information criterion; LM: Lagrange multiplier; NW: Newey--West long-run
+variance with five lags. Collective anomalies have no standard
+single test.}
+\label{tab:tests-def}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l >{\raggedright\arraybackslash}p{0.40\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth}}
+\toprule
+Cause & Test & Null hypothesis & Cause flagged when & Null distribution \\
+\midrule
+S & augmented Dickey--Fuller (ADF), constant, lags by AIC \citep{dickey1979distribution,said1984testing} & unit root & null not rejected & Dickey--Fuller \\
+V & ARCH-LM, 5 lags, on AR(5) residuals \citep{engle1982autoregressive} & no ARCH effect & null rejected & $\chi^2_5$ \\
+T & slope of $\mathbf{z}$ on $t$, NW Wald test \citep{newey1987simple} & zero slope & null rejected & $\chi^2_1$ \\
+R & sup-LM statistic~\eqref{eq:suplm} \citep{andrews1993tests} & no change of slope & null rejected & simulated \\
+M & cumulative sum $\mathrm{CS}_M$~\eqref{eq:cusum} \citep{ploberger1992cusum} & constant mean & null rejected & Kolmogorov \\
+Q & cumulative sum of squares $\mathrm{CS}_Q$~\eqref{eq:cusum} \citep{inclan1994use} & constant variance & null rejected & Kolmogorov \\
+P & Grubbs, on AR(5) residuals \citep{grubbs1950sample} & no outlier & null rejected & Bonferroni $t$ \\
+C & --- & & & \\
+\bottomrule
+\end{tabular}
+\end{table}

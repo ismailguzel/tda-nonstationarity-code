@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Exploratory. Visibility of anomalies in the main sample and the sensitivity of the TSFresh-771 + TDA-90 detectors under gradient boosting. Point anomalies: visible when the anomaly's first difference (robust $z$) is larger than every other; level-dominant when the anomaly is the largest deviation from the median. Collective anomalies: $z_C$ = difference between the segment mean and the mean of the two neighbouring windows of the same length, divided by a robust noise scale ($1.4826\,$MAD of the first differences$/\sqrt2$). Specificity: on the series of the level without the cause.}
+\label{tab:visibility}
+\begin{tabular}{l cccc}
+\toprule
+& L1 & L2 & L3 & L4 \\
+\midrule
+\multicolumn{5}{l}{\emph{Point anomaly (P)}} \\
+Share visible & 0.870 & 0.925 & 0.938 & 0.929 \\
+Share level-dominant & 1.000 & 0.991 & 0.961 & 0.946 \\
+Sensitivity, visible & 0.966 & 0.985 & 0.994 & 0.991 \\
+Sensitivity, not visible & 0.815 & 0.906 & 0.883 & 0.920 \\
+Specificity & 0.987 & 0.990 & 0.994 & 0.995 \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Collective anomaly (C)}} \\
+Median $z_C$ & 2.01 & 2.68 & 4.51 & 7.15 \\
+Sensitivity & 0.962 & 0.880 & 0.854 & 0.860 \\
+Sensitivity, $z_C < 2$ & 0.955 & 0.773 & 0.741 & 0.739 \\
+Specificity & 0.808 & 0.686 & 0.732 & 0.880 \\
+\bottomrule
+\end{tabular}
+\end{table}

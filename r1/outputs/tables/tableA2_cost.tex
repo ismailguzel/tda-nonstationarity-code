@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Computational cost of the main sample (36\,000 series of length 500) on a university high-performance computing cluster. Extraction: wall time of feature extraction per feature family, summed over the six generation parts, each part on 32 cores of an AMD EPYC 7763 node; WS-24 is a subset of WS-48 and is extracted with it. Detectors: wall time of fitting and scoring the eight detectors, summed over the five folds, each fold on 16 cores of an AMD EPYC 7H12 node (231 of the 235 fold units; the other 4 ran on EPYC 7763 nodes). Logistic regression includes the inner search over $C$; the top-100 sets include the mutual-information selection. The combined sets reuse the extracted features.}
+\label{tab:cost}
+\begin{tabular}{l l r r}
+\toprule
+Feature set & Classifier & Extraction (min) & Detectors (min) \\
+\midrule
+TDA-90 & LR & 1.5 & 1.5 \\
+TDA-90 & HGB &  & 1.1 \\
+TSFresh-771 & LR & 11.6 & 24.6 \\
+TSFresh-771 & HGB &  & 9.4 \\
+catch22 & LR & 0.5 & 0.5 \\
+catch22 & HGB &  & 0.4 \\
+MiniRocket & ridge &  & 325.7 \\
+WS-24 & LR &  & 0.5 \\
+WS-24 & HGB &  & 0.5 \\
+WS-48 & LR & 0.1 & 0.8 \\
+WS-48 & HGB &  & 0.8 \\
+TSFresh-771 + TDA-90 & LR &  & 27.9 \\
+TSFresh-771 + TDA-90 & HGB &  & 10.7 \\
+TSFresh-771 + WS-24 + TDA-90 & LR &  & 30.1 \\
+TSFresh-771 + WS-24 + TDA-90 & HGB &  & 10.5 \\
+TSFresh-771 + WS-48 + TDA-90 & LR &  & 27.6 \\
+TSFresh-771 + WS-48 + TDA-90 & HGB &  & 11.2 \\
+union top-100 & LR &  & 6.9 \\
+union top-100 & HGB &  & 15.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

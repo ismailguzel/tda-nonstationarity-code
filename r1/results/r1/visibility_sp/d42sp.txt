@@ -1,0 +1,84 @@
+=== d42sp: visibility of point anomalies (addendum v12 F); 12000 series with a point anomaly
+    visible = anomaly's first difference (robust z) larger than every other; level = largest deviation from the median
+
+level 1: 500 series with P; visible 0.858; level-dominant 1.000; median s 4.5, median m 3.1
+  TSFresh-771          lr  sensitivity: visible  410/ 429 = 0.956 [0.932, 0.971] | hidden   58/  71 = 0.817 [0.712, 0.890] | s in [0,4)  162/ 182 = 0.890 [0.836, 0.928] | s in [4,8)  254/ 264 = 0.962 [0.932, 0.979] | s in [8,inf)   52/  54 = 0.963 [0.875, 0.990]
+                           specificity on series without P: 3373/3500 = 0.964 [0.957, 0.969]
+  TSFresh-771          hgb sensitivity: visible  419/ 429 = 0.977 [0.958, 0.987] | hidden   64/  71 = 0.901 [0.810, 0.951] | s in [0,4)  171/ 182 = 0.940 [0.895, 0.966] | s in [4,8)  258/ 264 = 0.977 [0.951, 0.990] | s in [8,inf)   54/  54 = 1.000 [0.934, 1.000]
+                           specificity on series without P: 3463/3500 = 0.989 [0.985, 0.992]
+  TDA-90               lr  sensitivity: visible  391/ 429 = 0.911 [0.881, 0.935] | hidden   51/  71 = 0.718 [0.605, 0.810] | s in [0,4)  143/ 182 = 0.786 [0.721, 0.839] | s in [4,8)  246/ 264 = 0.932 [0.895, 0.956] | s in [8,inf)   53/  54 = 0.981 [0.902, 0.997]
+                           specificity on series without P: 3298/3500 = 0.942 [0.934, 0.950]
+  TDA-90               hgb sensitivity: visible  402/ 429 = 0.937 [0.910, 0.956] | hidden   57/  71 = 0.803 [0.696, 0.879] | s in [0,4)  153/ 182 = 0.841 [0.781, 0.887] | s in [4,8)  252/ 264 = 0.955 [0.922, 0.974] | s in [8,inf)   54/  54 = 1.000 [0.934, 1.000]
+                           specificity on series without P: 3384/3500 = 0.967 [0.960, 0.972]
+  TSFresh-771+TDA-90   lr  sensitivity: visible  414/ 429 = 0.965 [0.943, 0.979] | hidden   62/  71 = 0.873 [0.776, 0.932] | s in [0,4)  168/ 182 = 0.923 [0.875, 0.954] | s in [4,8)  255/ 264 = 0.966 [0.936, 0.982] | s in [8,inf)   53/  54 = 0.981 [0.902, 0.997]
+                           specificity on series without P: 3405/3500 = 0.973 [0.967, 0.978]
+  TSFresh-771+TDA-90   hgb sensitivity: visible  418/ 429 = 0.974 [0.955, 0.986] | hidden   65/  71 = 0.915 [0.828, 0.961] | s in [0,4)  171/ 182 = 0.940 [0.895, 0.966] | s in [4,8)  258/ 264 = 0.977 [0.951, 0.990] | s in [8,inf)   54/  54 = 1.000 [0.934, 1.000]
+                           specificity on series without P: 3462/3500 = 0.989 [0.985, 0.992]
+
+level 2: 3000 series with P; visible 0.924; level-dominant 0.992; median s 11.2, median m 3.5
+  TSFresh-771          lr  sensitivity: visible 2663/2771 = 0.961 [0.953, 0.968] | hidden  178/ 229 = 0.777 [0.719, 0.826] | s in [0,4)  140/ 173 = 0.809 [0.744, 0.861] | s in [4,8)  723/ 801 = 0.903 [0.880, 0.921] | s in [8,inf) 1978/2026 = 0.976 [0.969, 0.982]
+                           specificity on series without P: 7759/8000 = 0.970 [0.966, 0.973]
+  TSFresh-771          hgb sensitivity: visible 2727/2771 = 0.984 [0.979, 0.988] | hidden  209/ 229 = 0.913 [0.869, 0.943] | s in [0,4)  154/ 173 = 0.890 [0.835, 0.929] | s in [4,8)  769/ 801 = 0.960 [0.944, 0.972] | s in [8,inf) 2013/2026 = 0.994 [0.989, 0.996]
+                           specificity on series without P: 7888/8000 = 0.986 [0.983, 0.988]
+  TDA-90               lr  sensitivity: visible 2564/2771 = 0.925 [0.915, 0.935] | hidden  160/ 229 = 0.699 [0.636, 0.754] | s in [0,4)  108/ 173 = 0.624 [0.550, 0.693] | s in [4,8)  683/ 801 = 0.853 [0.826, 0.876] | s in [8,inf) 1933/2026 = 0.954 [0.944, 0.962]
+                           specificity on series without P: 7410/8000 = 0.926 [0.920, 0.932]
+  TDA-90               hgb sensitivity: visible 2623/2771 = 0.947 [0.938, 0.954] | hidden  172/ 229 = 0.751 [0.691, 0.803] | s in [0,4)  115/ 173 = 0.665 [0.591, 0.731] | s in [4,8)  712/ 801 = 0.889 [0.865, 0.909] | s in [8,inf) 1968/2026 = 0.971 [0.963, 0.978]
+                           specificity on series without P: 7682/8000 = 0.960 [0.956, 0.964]
+  TSFresh-771+TDA-90   lr  sensitivity: visible 2690/2771 = 0.971 [0.964, 0.976] | hidden  185/ 229 = 0.808 [0.752, 0.854] | s in [0,4)  137/ 173 = 0.792 [0.725, 0.846] | s in [4,8)  750/ 801 = 0.936 [0.917, 0.951] | s in [8,inf) 1988/2026 = 0.981 [0.974, 0.986]
+                           specificity on series without P: 7817/8000 = 0.977 [0.974, 0.980]
+  TSFresh-771+TDA-90   hgb sensitivity: visible 2731/2771 = 0.986 [0.980, 0.989] | hidden  202/ 229 = 0.882 [0.834, 0.918] | s in [0,4)  150/ 173 = 0.867 [0.808, 0.910] | s in [4,8)  773/ 801 = 0.965 [0.950, 0.976] | s in [8,inf) 2010/2026 = 0.992 [0.987, 0.995]
+                           specificity on series without P: 7924/8000 = 0.991 [0.988, 0.992]
+
+level 3: 5000 series with P; visible 0.936; level-dominant 0.965; median s 22.4, median m 5.6
+  TSFresh-771          lr  sensitivity: visible 4569/4681 = 0.976 [0.971, 0.980] | hidden  269/ 319 = 0.843 [0.799, 0.879] | s in [0,4)   52/  76 = 0.684 [0.573, 0.778] | s in [4,8)  541/ 600 = 0.902 [0.875, 0.923] | s in [8,inf) 4245/4324 = 0.982 [0.977, 0.985]
+                           specificity on series without P: 7830/8000 = 0.979 [0.975, 0.982]
+  TSFresh-771          hgb sensitivity: visible 4634/4681 = 0.990 [0.987, 0.992] | hidden  280/ 319 = 0.878 [0.837, 0.909] | s in [0,4)   61/  76 = 0.803 [0.700, 0.877] | s in [4,8)  571/ 600 = 0.952 [0.931, 0.966] | s in [8,inf) 4282/4324 = 0.990 [0.987, 0.993]
+                           specificity on series without P: 7932/8000 = 0.992 [0.989, 0.993]
+  TDA-90               lr  sensitivity: visible 4347/4681 = 0.929 [0.921, 0.936] | hidden  199/ 319 = 0.624 [0.569, 0.675] | s in [0,4)   46/  76 = 0.605 [0.493, 0.708] | s in [4,8)  471/ 600 = 0.785 [0.750, 0.816] | s in [8,inf) 4029/4324 = 0.932 [0.924, 0.939]
+                           specificity on series without P: 7321/8000 = 0.915 [0.909, 0.921]
+  TDA-90               hgb sensitivity: visible 4430/4681 = 0.946 [0.940, 0.952] | hidden  218/ 319 = 0.683 [0.630, 0.732] | s in [0,4)   51/  76 = 0.671 [0.559, 0.766] | s in [4,8)  490/ 600 = 0.817 [0.784, 0.846] | s in [8,inf) 4107/4324 = 0.950 [0.943, 0.956]
+                           specificity on series without P: 7609/8000 = 0.951 [0.946, 0.956]
+  TSFresh-771+TDA-90   lr  sensitivity: visible 4607/4681 = 0.984 [0.980, 0.987] | hidden  267/ 319 = 0.837 [0.792, 0.873] | s in [0,4)   53/  76 = 0.697 [0.587, 0.789] | s in [4,8)  547/ 600 = 0.912 [0.886, 0.932] | s in [8,inf) 4274/4324 = 0.988 [0.985, 0.991]
+                           specificity on series without P: 7891/8000 = 0.986 [0.984, 0.989]
+  TSFresh-771+TDA-90   hgb sensitivity: visible 4634/4681 = 0.990 [0.987, 0.992] | hidden  286/ 319 = 0.897 [0.858, 0.925] | s in [0,4)   62/  76 = 0.816 [0.714, 0.887] | s in [4,8)  569/ 600 = 0.948 [0.928, 0.963] | s in [8,inf) 4289/4324 = 0.992 [0.989, 0.994]
+                           specificity on series without P: 7926/8000 = 0.991 [0.988, 0.993]
+
+level 4: 3000 series with P; visible 0.926; level-dominant 0.951; median s 33.7, median m 9.0
+  TSFresh-771          lr  sensitivity: visible 2734/2777 = 0.985 [0.979, 0.988] | hidden  191/ 223 = 0.857 [0.804, 0.896] | s in [0,4)   18/  30 = 0.600 [0.423, 0.754] | s in [4,8)   91/ 111 = 0.820 [0.738, 0.880] | s in [8,inf) 2816/2859 = 0.985 [0.980, 0.989]
+                           specificity on series without P: 3447/3500 = 0.985 [0.980, 0.988]
+  TSFresh-771          hgb sensitivity: visible 2757/2777 = 0.993 [0.989, 0.995] | hidden  192/ 223 = 0.861 [0.809, 0.900] | s in [0,4)   23/  30 = 0.767 [0.591, 0.882] | s in [4,8)   97/ 111 = 0.874 [0.799, 0.923] | s in [8,inf) 2829/2859 = 0.990 [0.985, 0.993]
+                           specificity on series without P: 3472/3500 = 0.992 [0.988, 0.994]
+  TDA-90               lr  sensitivity: visible 2578/2777 = 0.928 [0.918, 0.937] | hidden  123/ 223 = 0.552 [0.486, 0.615] | s in [0,4)   12/  30 = 0.400 [0.246, 0.577] | s in [4,8)   68/ 111 = 0.613 [0.520, 0.698] | s in [8,inf) 2621/2859 = 0.917 [0.906, 0.926]
+                           specificity on series without P: 3188/3500 = 0.911 [0.901, 0.920]
+  TDA-90               hgb sensitivity: visible 2646/2777 = 0.953 [0.944, 0.960] | hidden  160/ 223 = 0.717 [0.655, 0.773] | s in [0,4)   14/  30 = 0.467 [0.302, 0.639] | s in [4,8)   83/ 111 = 0.748 [0.660, 0.819] | s in [8,inf) 2709/2859 = 0.948 [0.939, 0.955]
+                           specificity on series without P: 3285/3500 = 0.939 [0.930, 0.946]
+  TSFresh-771+TDA-90   lr  sensitivity: visible 2743/2777 = 0.988 [0.983, 0.991] | hidden  195/ 223 = 0.874 [0.825, 0.912] | s in [0,4)   19/  30 = 0.633 [0.455, 0.781] | s in [4,8)   96/ 111 = 0.865 [0.789, 0.916] | s in [8,inf) 2823/2859 = 0.987 [0.983, 0.991]
+                           specificity on series without P: 3473/3500 = 0.992 [0.989, 0.995]
+  TSFresh-771+TDA-90   hgb sensitivity: visible 2760/2777 = 0.994 [0.990, 0.996] | hidden  194/ 223 = 0.870 [0.819, 0.908] | s in [0,4)   19/  30 = 0.633 [0.455, 0.781] | s in [4,8)   99/ 111 = 0.892 [0.820, 0.937] | s in [8,inf) 2836/2859 = 0.992 [0.988, 0.995]
+                           specificity on series without P: 3470/3500 = 0.991 [0.988, 0.994]
+
+By class (all levels): share visible, share level-dominant, median s
+  mean_shift+point_anomaly                             n= 500  visible 0.950  level-dominant 0.956  median s 7.2
+  point_anomaly                                        n= 500  visible 0.858  level-dominant 1.000  median s 4.5
+  stochastic_trend+mean_shift+point_anomaly            n= 500  visible 0.878  level-dominant 0.946  median s 43.5
+  stochastic_trend+point_anomaly                       n= 500  visible 1.000  level-dominant 0.994  median s 32.5
+  stochastic_trend+trend+mean_shift+point_anomaly      n= 500  visible 0.886  level-dominant 0.928  median s 34.5
+  stochastic_trend+trend+point_anomaly                 n= 500  visible 1.000  level-dominant 0.988  median s 27.5
+  stochastic_trend+trend+variance_shift+point_anomaly  n= 500  visible 0.938  level-dominant 0.918  median s 80.4
+  stochastic_trend+trend_shift+point_anomaly           n= 500  visible 1.000  level-dominant 0.990  median s 23.0
+  stochastic_trend+variance_shift+point_anomaly        n= 500  visible 0.950  level-dominant 0.928  median s 84.3
+  stochastic_trend+volatility+mean_shift+point_anomaly n= 500  visible 0.872  level-dominant 0.934  median s 47.7
+  stochastic_trend+volatility+point_anomaly            n= 500  visible 1.000  level-dominant 0.984  median s 35.6
+  stochastic_trend+volatility+trend+mean_shift+point_anomaly n= 500  visible 0.878  level-dominant 0.920  median s 42.8
+  stochastic_trend+volatility+trend+point_anomaly      n= 500  visible 0.998  level-dominant 0.986  median s 33.5
+  stochastic_trend+volatility+trend_shift+point_anomaly n= 500  visible 0.996  level-dominant 0.988  median s 27.3
+  trend+mean_shift+point_anomaly                       n= 500  visible 0.858  level-dominant 0.932  median s 14.9
+  trend+point_anomaly                                  n= 500  visible 0.998  level-dominant 1.000  median s 13.9
+  trend+variance_shift+point_anomaly                   n= 500  visible 0.916  level-dominant 0.906  median s 40.0
+  trend_shift+point_anomaly                            n= 500  visible 0.976  level-dominant 1.000  median s 9.0
+  variance_shift+point_anomaly                         n= 500  visible 0.812  level-dominant 1.000  median s 13.8
+  volatility+mean_shift+point_anomaly                  n= 500  visible 0.908  level-dominant 0.974  median s 10.0
+  volatility+point_anomaly                             n= 500  visible 0.806  level-dominant 1.000  median s 7.2
+  volatility+trend+mean_shift+point_anomaly            n= 500  visible 0.864  level-dominant 0.950  median s 12.7
+  volatility+trend+point_anomaly                       n= 500  visible 0.954  level-dominant 0.998  median s 12.1
+  volatility+trend_shift+point_anomaly                 n= 500  visible 0.898  level-dominant 1.000  median s 8.4

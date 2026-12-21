@@ -1,0 +1,1 @@
+d2027sp: GARCH series 7500; largest alpha + beta 0.99986; share with alpha + beta >= 1: 0.0000

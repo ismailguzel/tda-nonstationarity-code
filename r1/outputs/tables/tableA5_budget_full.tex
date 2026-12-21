@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Full version of Table~\ref{tab:budget}: mean of the eight detectors at each level at an equal budget of 100 features, and the difference union top-100 minus TSFresh top-100. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds.}
+\label{tab:budget-full}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{ll ccccc}
+\toprule
+Features & Clf. & L1 & L2 & L3 & L4 & L4 $-$ L1 \\
+\midrule
+\multicolumn{7}{l}{\emph{Balanced accuracy}} \\
+TSFresh top-100 & LR & 0.902 (0.002) & 0.861 (0.004) & 0.835 (0.002) & 0.814 (0.003) &  \\
+Union top-100 & LR & 0.925 (0.002) & 0.897 (0.002) & 0.868 (0.002) & 0.838 (0.004) &  \\
+$\Delta$ & LR & +0.023 (0.003)$^{**}$ & +0.036 (0.003)$^{**}$ & +0.032 (0.001)$^{**}$ & +0.024 (0.002)$^{**}$ & +0.001 (0.003) \\
+TSFresh top-100 & HGB & 0.943 (0.003) & 0.905 (0.001) & 0.875 (0.001) & 0.852 (0.002) &  \\
+Union top-100 & HGB & 0.950 (0.002) & 0.922 ($<$0.001) & 0.891 (0.001) & 0.864 (0.001) &  \\
+$\Delta$ & HGB & +0.007 (0.002)$^{*}$ & +0.017 (0.001)$^{**}$ & +0.015 (0.001)$^{**}$ & +0.012 (0.002)$^{**}$ & +0.005 (0.002) \\
+\midrule
+\multicolumn{7}{l}{\emph{ROC AUC}} \\
+TSFresh top-100 & LR & 0.961 (0.003) & 0.923 (0.003) & 0.900 (0.001) & 0.878 (0.003) &  \\
+Union top-100 & LR & 0.977 (0.001) & 0.954 (0.001) & 0.929 (0.001) & 0.903 (0.002) &  \\
+$\Delta$ & LR & +0.015 (0.001)$^{**}$ & +0.031 (0.002)$^{**}$ & +0.029 (0.001)$^{**}$ & +0.025 (0.001)$^{**}$ & +0.010 (0.002)$^{**}$ \\
+TSFresh top-100 & HGB & 0.984 (0.003) & 0.964 (0.001) & 0.938 (0.001) & 0.914 (0.002) &  \\
+Union top-100 & HGB & 0.989 (0.001) & 0.974 (0.001) & 0.950 (0.001) & 0.927 (0.002) &  \\
+$\Delta$ & HGB & +0.006 (0.002)$^{*}$ & +0.010 (0.001)$^{**}$ & +0.012 (0.001)$^{**}$ & +0.013 (0.001)$^{**}$ & +0.007 (0.002)$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

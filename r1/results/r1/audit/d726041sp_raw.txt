@@ -1,0 +1,13 @@
+G1 (36000, 500) 72 classes, 500 each, finite, twin share 0.00047222222222222224 max 0.9310485
+G2 500 P-only, dominant fraction 1.0
+d42sp 36000 prior series, exact matches 0
+d2027sp 36000 prior series, exact matches 0
+possp2031/beginning 36000 prior series, exact matches 0
+possp2031/middle 36000 prior series, exact matches 0
+possp2031/end 36000 prior series, exact matches 0
+d42 36000 prior series, exact matches 0
+d2027 36000 prior series, exact matches 0
+d42u 36000 prior series, exact matches 0
+d2027u 36000 prior series, exact matches 0
+d42s 36000 prior series, exact matches 0
+PASS raw

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Exploratory. The single most separating feature of TDA-90 and of TSFresh-771 for each detector, by direction-free ROC AUC ($\max(\mathrm{AUC}, 1 - \mathrm{AUC})$) among the series of level~4 of the seed-42 sample; no model is fitted. SD and mean summarize windows. SE denotes standard error. The best single feature is not an estimate of a detector's accuracy.}
+\label{tab:single-auc}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l l c l c}
+\toprule
+Detector & Best TDA-90 feature & AUC & Best TSFresh-771 feature & AUC \\
+\midrule
+S & Whole-series sublevel entropy & 0.887 & Peaks (5) & 0.924 \\
+V & Rips $H_0$ entropy, SD & 0.715 & Lempel--Ziv complexity (100 bins) & 0.722 \\
+T & Rips $H_1$ entropy, mean & 0.705 & Peaks (1) & 0.685 \\
+R & Rips $H_0$ Carlsson $f_4$, SD & 0.674 & Benford correlation & 0.708 \\
+M & Sublevel lifetime 0.9-quantile, SD & 0.670 & Fraction beyond 1.5 SD & 0.717 \\
+Q & Rips $H_0$ Wasserstein-1, SD & 0.843 & Lempel--Ziv complexity (100 bins) & 0.857 \\
+P & Rips $H_0$ bottleneck, SD & 0.924 & Absolute maximum & 0.910 \\
+C & Rips $H_0$ bottleneck, SD & 0.889 & Slope SE of 5-point block variances & 0.831 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

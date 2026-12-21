@@ -1,0 +1,40 @@
+=== d42sp: classical tests (addendum v13 T), one fixed specification per cause, 5% level; 36000 series
+    sup-LM 5% critical value 5.679; total time 24s
+
+Balanced accuracy, mean over folds (rows: cause; columns: level)
+level      1      2      3      4      5
+char                                    
+M      0.738  0.594  0.503  0.502    NaN
+P      0.796  0.667  0.585  0.531  0.503
+Q      0.977  0.859  0.691  0.656    NaN
+R      0.794  0.644  0.533  0.497    NaN
+S      0.748  0.612  0.503  0.495    NaN
+T      0.794  0.646  0.522  0.503    NaN
+V      0.759  0.686  0.632  0.545    NaN
+
+ADF with constant and trend (S):
+level      1     2      3      4
+char                            
+S      0.807  0.69  0.578  0.507
+
+AUC, mean over folds
+level      1      2      3      4      5
+char                                    
+M      0.991  0.899  0.758  0.716    NaN
+P      0.922  0.841  0.804  0.778  0.653
+Q      1.000  0.922  0.791  0.777    NaN
+R      0.986  0.930  0.790  0.626    NaN
+S      0.672  0.532  0.445  0.469    NaN
+T      0.995  0.856  0.677  0.575    NaN
+V      0.801  0.727  0.684  0.580    NaN
+
+Stationary series (level 0, n = 500): flagged by none of the seven tests 0.714
+Share flagged by each test, by level: 
+       S_dec  V_dec  T_dec  R_dec  M_dec  Q_dec  P_dec
+level                                                 
+0      0.020  0.070  0.098  0.110  0.098  0.044  0.038
+1      0.507  0.491  0.485  0.485  0.583  0.164  0.469
+2      0.800  0.592  0.730  0.758  0.855  0.178  0.754
+3      0.949  0.591  0.876  0.931  0.995  0.109  0.894
+4      0.954  0.550  0.907  0.976  0.994  0.068  0.966
+5      0.963  0.454  0.952  0.976  0.996  0.002  0.997

@@ -1,0 +1,15 @@
+No within-sample duplicates at absolute tolerance 1e-12 positive control 5/5
+d42sp 36000 prior series, matching pairs 0
+d2027sp 36000 prior series, matching pairs 0
+possp2031/beginning 36000 prior series, matching pairs 0
+possp2031/middle 36000 prior series, matching pairs 0
+possp2031/end 36000 prior series, matching pairs 0
+d42 36000 prior series, matching pairs 0
+d2027 36000 prior series, matching pairs 0
+d42u 36000 prior series, matching pairs 0
+d2027u 36000 prior series, matching pairs 0
+d42s 36000 prior series, matching pairs 0
+pos2031/beginning 36000 prior series, matching pairs 0
+pos2031/middle 36000 prior series, matching pairs 0
+pos2031/end 36000 prior series, matching pairs 0
+PASS

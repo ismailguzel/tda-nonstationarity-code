@@ -1,0 +1,5 @@
+d2027sp all72f host acm commit ac648db start 2026-12-19 15:48:47
+  tda90_raw   90 (17s)
+  ws48        48 (1s)
+  catch22     22 (6s)
+  tsfresh_raw  774 (146s); non-finite cells 9507

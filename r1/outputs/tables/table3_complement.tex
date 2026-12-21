@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Gain in mean balanced accuracy from adding TDA-90, or catch22 as a control, to TSFresh-771, with one cause (L1) and four (L4), and the change of the gain (L4 $-$ L1). Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds. All levels and AUC: Fig.~\ref{fig:levels} and Table~\ref{tab:complement-full}.}
+\label{tab:complement}
+\begin{tabular}{ll ccc}
+\toprule
+Classifier & Added to TSFresh-771 & L1 & L4 & L4 $-$ L1 \\
+\midrule
+LR & TDA-90 (H5, H6) & +0.014 (0.004)$^{*}$ & +0.029 (0.002)$^{**}$ & +0.014 (0.005)$^{*}$ \\
+ & catch22 & +0.002 (0.002) & +0.002 (0.001) & 0.000 (0.001) \\
+ & TDA-90 $-$ catch22 (H7) & +0.012 (0.003)$^{*}$ & +0.026 (0.001)$^{**}$ &  \\
+\addlinespace
+HGB & TDA-90 (H5, H6) & +0.008 (0.004) & +0.012 (0.002)$^{**}$ & +0.004 (0.004) \\
+ & catch22 & +0.002 (0.002) & +0.004 (0.003) & +0.002 (0.004) \\
+ & TDA-90 $-$ catch22 (H7) & +0.006 (0.002) & +0.009 (0.001)$^{**}$ &  \\
+\bottomrule
+\end{tabular}
+\end{table}

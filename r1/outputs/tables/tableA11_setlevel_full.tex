@@ -1,0 +1,54 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Exploratory. Set-level diagnosis and calibration for three feature sets under both classifiers in the main sample. Upper part: exact match and micro-F1 at level~4, stationary false alarm (level~0), Brier and ECE (all levels), direct and constrained rule. Lower part: false alarm, micro-recall (levels 1--4) and exact match (levels 1--4) for the two individual sets. Table~\ref{tab:calib} gives the combined set.}
+\label{tab:setlevel-full}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{ll cc cc cc cc}
+\toprule
+& & \multicolumn{2}{c}{Exact L4} & \multicolumn{2}{c}{Micro-F1 L4} & \multicolumn{2}{c}{False alarm} & & \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+Set & Clf. & Direct & Constr. & Direct & Constr. & Direct & Constr. & Brier & ECE \\
+\midrule
+TSFresh-771 & LR & 0.281 & 0.318 & 0.847 & 0.850 & 0.416 & 0.416 & 0.089 & 0.047 \\
+ & HGB & 0.373 & 0.405 & 0.877 & 0.879 & 0.248 & 0.248 & 0.067 & 0.033 \\
+TDA-90 & LR & 0.270 & 0.323 & 0.839 & 0.843 & 0.696 & 0.696 & 0.103 & 0.062 \\
+ & HGB & 0.308 & 0.347 & 0.857 & 0.857 & 0.356 & 0.356 & 0.083 & 0.047 \\
+TSFresh-771 + TDA-90 & LR & 0.353 & 0.390 & 0.874 & 0.877 & 0.302 & 0.302 & 0.073 & 0.038 \\
+ & HGB & 0.400 & 0.433 & 0.888 & 0.889 & 0.236 & 0.236 & 0.059 & 0.030 \\
+\midrule
+Set & Clf. & \multicolumn{2}{c}{Rule} & \multicolumn{2}{c}{False alarm} & \multicolumn{2}{c}{Recall L1--4} & \multicolumn{2}{c}{Exact L1--4} \\
+\midrule
+TSFresh-771 & LR & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.416} & \multicolumn{2}{c}{0.872} & \multicolumn{2}{c}{0.335} \\
+ &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.238} & \multicolumn{2}{c}{0.782} & \multicolumn{2}{c}{0.369} \\
+ &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.238} & \multicolumn{2}{c}{0.785} & \multicolumn{2}{c}{0.368} \\
+ &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.708} & \multicolumn{2}{c}{0.869} & \multicolumn{2}{c}{0.213} \\
+ &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.396} & \multicolumn{2}{c}{0.766} & \multicolumn{2}{c}{0.331} \\
+ &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.252} & \multicolumn{2}{c}{0.696} & \multicolumn{2}{c}{0.343} \\
+ &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.040} & \multicolumn{2}{c}{0.555} & \multicolumn{2}{c}{0.268} \\
+ & HGB & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.248} & \multicolumn{2}{c}{0.900} & \multicolumn{2}{c}{0.445} \\
+ &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.186} & \multicolumn{2}{c}{0.832} & \multicolumn{2}{c}{0.480} \\
+ &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.206} & \multicolumn{2}{c}{0.851} & \multicolumn{2}{c}{0.478} \\
+ &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.522} & \multicolumn{2}{c}{0.899} & \multicolumn{2}{c}{0.281} \\
+ &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.370} & \multicolumn{2}{c}{0.837} & \multicolumn{2}{c}{0.388} \\
+ &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.198} & \multicolumn{2}{c}{0.777} & \multicolumn{2}{c}{0.438} \\
+ &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.056} & \multicolumn{2}{c}{0.662} & \multicolumn{2}{c}{0.378} \\
+TDA-90 & LR & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.696} & \multicolumn{2}{c}{0.857} & \multicolumn{2}{c}{0.264} \\
+ &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.306} & \multicolumn{2}{c}{0.751} & \multicolumn{2}{c}{0.321} \\
+ &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.286} & \multicolumn{2}{c}{0.754} & \multicolumn{2}{c}{0.321} \\
+ &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.640} & \multicolumn{2}{c}{0.857} & \multicolumn{2}{c}{0.183} \\
+ &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.320} & \multicolumn{2}{c}{0.752} & \multicolumn{2}{c}{0.284} \\
+ &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.172} & \multicolumn{2}{c}{0.666} & \multicolumn{2}{c}{0.286} \\
+ &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.030} & \multicolumn{2}{c}{0.491} & \multicolumn{2}{c}{0.197} \\
+ & HGB & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.356} & \multicolumn{2}{c}{0.871} & \multicolumn{2}{c}{0.365} \\
+ &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.222} & \multicolumn{2}{c}{0.792} & \multicolumn{2}{c}{0.407} \\
+ &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.248} & \multicolumn{2}{c}{0.808} & \multicolumn{2}{c}{0.407} \\
+ &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.488} & \multicolumn{2}{c}{0.869} & \multicolumn{2}{c}{0.242} \\
+ &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.256} & \multicolumn{2}{c}{0.808} & \multicolumn{2}{c}{0.351} \\
+ &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.156} & \multicolumn{2}{c}{0.735} & \multicolumn{2}{c}{0.374} \\
+ &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.052} & \multicolumn{2}{c}{0.583} & \multicolumn{2}{c}{0.282} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

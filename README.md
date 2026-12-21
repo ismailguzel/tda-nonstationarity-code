@@ -1,3 +1,11 @@
+# Revised simulation study (v2.0.0)
+
+**Start with [r1/README.md](r1/README.md)** for the revised methods, results, verification scripts and [data inventory](r1/DATA.tsv). The [replication protocol](r1/experiments/R1_VALIDATION.md) distinguishes the development samples from the separate replication. The code and results for this version are self-contained under r1/. Large data files are distributed separately.
+
+## Original submission (v1.2)
+
+The following documentation, including dataset links, refers to the original submission. To reproduce it use the [v1.2 snapshot](https://github.com/ismailguzel/tda-nonstationarity-code/tree/v1.2).
+
 # Detecting co-occurring causes of non-stationarity with statistical and topological features
 
 Code, data pipeline, run logs and results of the paper
