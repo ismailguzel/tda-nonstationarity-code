@@ -1,6 +1,6 @@
 # Reproducing the study
 
-Run commands from the repository root. Use Python 3.11 on Linux for the full pipeline. The [archived release](https://doi.org/10.5281/zenodo.25495799) has the same numerical results in its original directory layout. Use the instructions in the copy you downloaded.
+Run commands from the repository root. Use Python 3.11 on Linux for the full pipeline. Use the instructions included with your [code version](https://doi.org/10.5281/zenodo.23535918).
 
 ## Inspect saved results
 

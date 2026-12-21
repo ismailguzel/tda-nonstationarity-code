@@ -14,4 +14,4 @@ With Python 3.11 and SciPy, run the following from the repository root. No train
 python verify_tables.py
 ```
 
-[Archived code](https://doi.org/10.5281/zenodo.25495799) · [Original submission](https://github.com/ismailguzel/tda-nonstationarity-code/tree/original-submission) · [Citation](CITATION.cff) · [MIT license](LICENSE)
+[Zenodo](https://doi.org/10.5281/zenodo.23535918) · [Original submission](https://github.com/ismailguzel/tda-nonstationarity-code/tree/original-submission) · [Citation](CITATION.cff) · [MIT license](LICENSE)
