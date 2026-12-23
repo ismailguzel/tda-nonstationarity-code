@@ -1,8 +1,7 @@
-% src/topology.py computes TDA-90. BLOCKS in src/common.py defines the five ablation blocks.
 \begin{table}[!htb]
 \centering
 \footnotesize
-\caption{The \rev{five} blocks of TDA-90. $W_1$ and the bottleneck distance are taken to the empty
+\caption{The five blocks of TDA-90. $W_1$ and the bottleneck distance are taken to the empty
 diagram; $f_1$--$f_4$ are the coordinates of~\eqref{eq:carlsson}, $f_5 = \max_i \ell_i$; the landscape
 norms use the persistence landscape. SD: standard deviation.}
 \label{tab:tda90}
@@ -11,20 +10,20 @@ norms use the persistence landscape. SD: standard deviation.}
 \toprule
 Block & Filtration and input & Summaries of each diagram & Aggregation & Features \\
 \midrule
-\rev{B1} & Vietoris--Rips of the delay embedding of each of nine windows; $H_0$ &
-\rev{$W_1$, bottleneck distance, $f_2$, $f_4$, $L^1$ norm of the first landscape (5)} &
-mean and SD over windows & \rev{10} \\
-\rev{B2} & \rev{as B1} &
-\rev{persistent entropy (1)} &
-\rev{mean and SD over windows} & \rev{2} \\
-\rev{B3} & \rev{as B1, $H_1$} &
-\rev{$W_1$, bottleneck distance, $f_1$--$f_4$, persistent entropy, $L^1$ norm of the first landscape (8)} &
-\rev{mean and SD over windows} & \rev{16} \\
-\rev{B4} & sublevel, $H_0$, each of nine windows &
+{}B1 & Vietoris--Rips of the delay embedding of each of nine windows; $H_0$ &
+$W_1$, bottleneck distance, $f_2$, $f_4$, $L^1$ norm of the first landscape (5) &
+mean and SD over windows & 10 \\
+B2 & as B1 &
+persistent entropy (1) &
+mean and SD over windows & 2 \\
+B3 & as B1, $H_1$ &
+$W_1$, bottleneck distance, $f_1$--$f_4$, persistent entropy, $L^1$ norm of the first landscape (8) &
+mean and SD over windows & 16 \\
+B4 & sublevel, $H_0$, each of nine windows &
 number of bars; total, mean, SD, skewness, and 0.9-quantile of the lifetimes; second largest lifetime and its ratio to the largest; $f_1$ (9) &
 mean, SD, range, and largest absolute change between consecutive windows & 36 \\
-\rev{B5} & sublevel, $H_0$, whole series &
-$f_1$--$f_5$; persistent entropy; \rev{$\lVert\cdot\rVert_1$ and $\lVert\cdot\rVert_2$ norms} of the mean of the first five landscapes; the eight statistics of \rev{B4} other than $f_1$; Betti curve at ten points (26) &
+B5 & sublevel, $H_0$, whole series &
+$f_1$--$f_5$; persistent entropy; $\lVert\cdot\rVert_1$ and $\lVert\cdot\rVert_2$ norms of the mean of the first five landscapes; the eight statistics of B4 other than $f_1$; Betti curve at ten points (26) &
 none & 26 \\
 \bottomrule
 \end{tabular}

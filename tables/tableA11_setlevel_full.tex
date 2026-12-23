@@ -2,11 +2,18 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Exploratory. Set-level diagnosis and calibration for three feature sets under both classifiers in the main sample. Upper part: exact match and micro-F1 at level~4, stationary false alarm (level~0), Brier and ECE (all levels), direct and constrained rule. Lower part: false alarm, micro-recall (levels 1--4) and exact match (levels 1--4) for the two individual sets. Table~\ref{tab:calib} gives the combined set.}
+\caption{Set-level results in the main sample (exploratory). Panel (a) compares the
+direct and constrained rules at level~4, with stationary false alarms and overall Brier
+scores and ECE. Panel (b) gives Hamming accuracy for TSFresh + TDA, the fraction of
+correct decisions across eight labels. All covers levels 0--5. Panels (c) and (d) use
+the direct rule. Alarms refer to level~0, micro-recall and exact match to levels~1--4.
+Specificity targets apply to individual detectors. In (d), changes are relative to the raw
+0.5 rule in Table~\ref{tab:calib}. Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$.}
 \label{tab:setlevel-full}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{ll cc cc cc cc}
 \toprule
+\multicolumn{10}{l}{\emph{(a) Set-level performance and calibration}} \\
 & & \multicolumn{2}{c}{Exact L4} & \multicolumn{2}{c}{Micro-F1 L4} & \multicolumn{2}{c}{False alarm} & & \\
 \cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
 Set & Clf. & Direct & Constr. & Direct & Constr. & Direct & Constr. & Brier & ECE \\
@@ -17,37 +24,65 @@ TDA-90 & LR & 0.270 & 0.323 & 0.839 & 0.843 & 0.696 & 0.696 & 0.103 & 0.062 \\
  & HGB & 0.308 & 0.347 & 0.857 & 0.857 & 0.356 & 0.356 & 0.083 & 0.047 \\
 TSFresh-771 + TDA-90 & LR & 0.353 & 0.390 & 0.874 & 0.877 & 0.302 & 0.302 & 0.073 & 0.038 \\
  & HGB & 0.400 & 0.433 & 0.888 & 0.889 & 0.236 & 0.236 & 0.059 & 0.030 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}\par\medskip
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{l}{\emph{(b) Hamming accuracy, TSFresh + TDA}} \\
+& \multicolumn{2}{c}{HGB} & \multicolumn{2}{c}{LR} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Level & Direct & Constrained & Direct & Constrained \\
 \midrule
-Set & Clf. & \multicolumn{2}{c}{Rule} & \multicolumn{2}{c}{False alarm} & \multicolumn{2}{c}{Recall L1--4} & \multicolumn{2}{c}{Exact L1--4} \\
+1 & 0.948 & 0.949 & 0.920 & 0.922 \\
+2 & 0.922 & 0.924 & 0.899 & 0.903 \\
+3 & 0.902 & 0.905 & 0.884 & 0.888 \\
+4 & 0.891 & 0.893 & 0.876 & 0.881 \\
+All & 0.912 & 0.914 & 0.892 & 0.896 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}\par\medskip
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multicolumn{8}{l}{\emph{(c) Individual feature sets}} \\
+& & \multicolumn{3}{c}{LR} & \multicolumn{3}{c}{HGB} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Set & Rule & Alarm & Recall & Exact & Alarm & Recall & Exact \\
 \midrule
-TSFresh-771 & LR & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.416} & \multicolumn{2}{c}{0.872} & \multicolumn{2}{c}{0.335} \\
- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.238} & \multicolumn{2}{c}{0.782} & \multicolumn{2}{c}{0.369} \\
- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.238} & \multicolumn{2}{c}{0.785} & \multicolumn{2}{c}{0.368} \\
- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.708} & \multicolumn{2}{c}{0.869} & \multicolumn{2}{c}{0.213} \\
- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.396} & \multicolumn{2}{c}{0.766} & \multicolumn{2}{c}{0.331} \\
- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.252} & \multicolumn{2}{c}{0.696} & \multicolumn{2}{c}{0.343} \\
- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.040} & \multicolumn{2}{c}{0.555} & \multicolumn{2}{c}{0.268} \\
- & HGB & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.248} & \multicolumn{2}{c}{0.900} & \multicolumn{2}{c}{0.445} \\
- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.186} & \multicolumn{2}{c}{0.832} & \multicolumn{2}{c}{0.480} \\
- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.206} & \multicolumn{2}{c}{0.851} & \multicolumn{2}{c}{0.478} \\
- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.522} & \multicolumn{2}{c}{0.899} & \multicolumn{2}{c}{0.281} \\
- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.370} & \multicolumn{2}{c}{0.837} & \multicolumn{2}{c}{0.388} \\
- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.198} & \multicolumn{2}{c}{0.777} & \multicolumn{2}{c}{0.438} \\
- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.056} & \multicolumn{2}{c}{0.662} & \multicolumn{2}{c}{0.378} \\
-TDA-90 & LR & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.696} & \multicolumn{2}{c}{0.857} & \multicolumn{2}{c}{0.264} \\
- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.306} & \multicolumn{2}{c}{0.751} & \multicolumn{2}{c}{0.321} \\
- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.286} & \multicolumn{2}{c}{0.754} & \multicolumn{2}{c}{0.321} \\
- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.640} & \multicolumn{2}{c}{0.857} & \multicolumn{2}{c}{0.183} \\
- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.320} & \multicolumn{2}{c}{0.752} & \multicolumn{2}{c}{0.284} \\
- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.172} & \multicolumn{2}{c}{0.666} & \multicolumn{2}{c}{0.286} \\
- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.030} & \multicolumn{2}{c}{0.491} & \multicolumn{2}{c}{0.197} \\
- & HGB & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.356} & \multicolumn{2}{c}{0.871} & \multicolumn{2}{c}{0.365} \\
- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.222} & \multicolumn{2}{c}{0.792} & \multicolumn{2}{c}{0.407} \\
- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.248} & \multicolumn{2}{c}{0.808} & \multicolumn{2}{c}{0.407} \\
- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.488} & \multicolumn{2}{c}{0.869} & \multicolumn{2}{c}{0.242} \\
- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.256} & \multicolumn{2}{c}{0.808} & \multicolumn{2}{c}{0.351} \\
- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.156} & \multicolumn{2}{c}{0.735} & \multicolumn{2}{c}{0.374} \\
- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.052} & \multicolumn{2}{c}{0.583} & \multicolumn{2}{c}{0.282} \\
+TSFresh-771 & Raw, 0.5 & 0.416 & 0.872 & 0.335 & 0.248 & 0.900 & 0.445 \\
+ & Isotonic, 0.5 & 0.238 & 0.782 & 0.369 & 0.186 & 0.832 & 0.480 \\
+ & Platt, 0.5 & 0.238 & 0.785 & 0.368 & 0.206 & 0.851 & 0.478 \\
+ & Recall matched & 0.708 & 0.869 & 0.213 & 0.522 & 0.899 & 0.281 \\
+ & Spec. 0.90 & 0.396 & 0.766 & 0.331 & 0.370 & 0.837 & 0.388 \\
+ & Spec. 0.95 & 0.252 & 0.696 & 0.343 & 0.198 & 0.777 & 0.438 \\
+ & Spec. 0.99 & 0.040 & 0.555 & 0.268 & 0.056 & 0.662 & 0.378 \\
+\midrule
+TDA-90 & Raw, 0.5 & 0.696 & 0.857 & 0.264 & 0.356 & 0.871 & 0.365 \\
+ & Isotonic, 0.5 & 0.306 & 0.751 & 0.321 & 0.222 & 0.792 & 0.407 \\
+ & Platt, 0.5 & 0.286 & 0.754 & 0.321 & 0.248 & 0.808 & 0.407 \\
+ & Recall matched & 0.640 & 0.857 & 0.183 & 0.488 & 0.869 & 0.242 \\
+ & Spec. 0.90 & 0.320 & 0.752 & 0.284 & 0.256 & 0.808 & 0.351 \\
+ & Spec. 0.95 & 0.172 & 0.666 & 0.286 & 0.156 & 0.735 & 0.374 \\
+ & Spec. 0.99 & 0.030 & 0.491 & 0.197 & 0.052 & 0.583 & 0.282 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}\par\medskip
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multicolumn{8}{l}{\emph{(d) Fixed specificity targets, TSFresh + TDA}} \\
+& & \multicolumn{3}{c}{Value} & \multicolumn{3}{c}{Change from raw, 0.5} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Clf. & Target & Alarm & Recall & Exact & Alarm & Recall & Exact \\
+\midrule
+HGB & 0.90 & 0.316 & 0.878 & 0.421 & +0.080 (0.022)$^{*}$ & $-$0.028 (0.001)$^{**}$ & $-$0.078 (0.008)$^{**}$ \\
+ & 0.95 & 0.190 & 0.825 & 0.490 & $-$0.046 (0.039) & $-$0.081 (0.001)$^{**}$ & $-$0.009 (0.006) \\
+ & 0.99 & 0.048 & 0.711 & 0.432 & $-$0.188 (0.043)$^{*}$ & $-$0.195 (0.001)$^{**}$ & $-$0.067 (0.004)$^{**}$ \\
+LR & 0.90 & 0.430 & 0.838 & 0.396 & +0.128 (0.038)$^{*}$ & $-$0.055 (0.001)$^{**}$ & $-$0.022 (0.003)$^{**}$ \\
+ & 0.95 & 0.228 & 0.772 & 0.422 & $-$0.074 (0.028) & $-$0.121 (0.002)$^{**}$ & +0.004 (0.003) \\
+ & 0.99 & 0.070 & 0.633 & 0.339 & $-$0.232 (0.015)$^{**}$ & $-$0.260 (0.001)$^{**}$ & $-$0.079 (0.002)$^{**}$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

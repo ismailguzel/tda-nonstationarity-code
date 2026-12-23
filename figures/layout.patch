@@ -1,14 +1,171 @@
---- a/tables/tableA11_setlevel_full.tex
-+++ b/tables/tableA11_setlevel_full.tex
+--- a/tables/table3_complement.tex
++++ b/tables/table3_complement.tex
+@@ -2,19 +2,27 @@
+ \centering
+ \footnotesize
+ \setlength{\tabcolsep}{4pt}
+-\caption{Gain in mean balanced accuracy from adding TDA-90, or catch22 as a control, to TSFresh-771, with one cause (L1) and four (L4), and the change of the gain (L4 $-$ L1). Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds. All levels and AUC: Fig.~\ref{fig:levels} and Table~\ref{tab:complement-full}.}
++\caption{Gains in mean balanced accuracy over TSFresh with one (L1) and four (L4) causes.
++H7 compares the two additions. At a fixed budget of 100 features per detector, H9 compares
++selection from the union with selection from TSFresh alone. H6 and H10 test the change in gain.
++Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$. See Fig.~\ref{fig:levels}c,d for trends and Tables~\ref{tab:complement-full}
++and~\ref{tab:budget-full} for detector and budget results.}
+ \label{tab:complement}
+-\begin{tabular}{ll ccc}
++\begin{adjustbox}{max width=\textwidth}
++\begin{tabular}{@{}llccc@{}}
+ \toprule
+-Classifier & Added to TSFresh-771 & L1 & L4 & L4 $-$ L1 \\
++Classifier & Contrast & L1 & L4 & L4 $-$ L1 \\
+ \midrule
+-LR & TDA-90 (H5, H6) & +0.014 (0.004)$^{*}$ & +0.029 (0.002)$^{**}$ & +0.014 (0.005)$^{*}$ \\
+- & catch22 & +0.002 (0.002) & +0.002 (0.001) & 0.000 (0.001) \\
+- & TDA-90 $-$ catch22 (H7) & +0.012 (0.003)$^{*}$ & +0.026 (0.001)$^{**}$ &  \\
+-\addlinespace
+-HGB & TDA-90 (H5, H6) & +0.008 (0.004) & +0.012 (0.002)$^{**}$ & +0.004 (0.004) \\
+- & catch22 & +0.002 (0.002) & +0.004 (0.003) & +0.002 (0.004) \\
+- & TDA-90 $-$ catch22 (H7) & +0.006 (0.002) & +0.009 (0.001)$^{**}$ &  \\
++LR & Add TDA (H5, H6) & +0.014 (0.004)$^{*}$ & +0.029 (0.002)$^{**}$ & +0.014 (0.005)$^{*}$ \\
++ & Add catch22 & +0.002 (0.002) & +0.002 (0.001) & 0.000 (0.001) \\
++ & TDA vs. catch22 (H7) & +0.012 (0.003)$^{*}$ & +0.026 (0.001)$^{**}$ & --- \\
++ & Top 100 (H9, H10) & +0.023 (0.003)$^{**}$ & +0.024 (0.002)$^{**}$ & +0.001 (0.003) \\
++\midrule
++HGB & Add TDA (H5, H6) & +0.008 (0.004) & +0.012 (0.002)$^{**}$ & +0.004 (0.004) \\
++ & Add catch22 & +0.002 (0.002) & +0.004 (0.003) & +0.002 (0.004) \\
++ & TDA vs. catch22 (H7) & +0.006 (0.002) & +0.009 (0.001)$^{**}$ & --- \\
++ & Top 100 (H9, H10) & +0.007 (0.002)$^{*}$ & +0.012 (0.002)$^{**}$ & +0.005 (0.002) \\
+ \bottomrule
+ \end{tabular}
++\end{adjustbox}
+ \end{table}
+--- a/tables/tableA10_visibility.tex
++++ b/tables/tableA10_visibility.tex
 @@ -2,7 +2,7 @@
  \centering
  \scriptsize
  \setlength{\tabcolsep}{3pt}
+-\caption{Exploratory. Visibility of anomalies in the main sample and the sensitivity of the TSFresh-771 + TDA-90 detectors under gradient boosting. Point anomalies: visible when the anomaly's first difference (robust $z$) is larger than every other; level-dominant when the anomaly is the largest deviation from the median. Collective anomalies: $z_C$ = difference between the segment mean and the mean of the two neighbouring windows of the same length, divided by a robust noise scale ($1.4826\,$MAD of the first differences$/\sqrt2$). Specificity: on the series of the level without the cause.}
++\caption{Exploratory. Visibility of anomalies in the main sample and the sensitivity of the TSFresh-771 + TDA-90 detectors under gradient boosting. Point anomalies: visible when the anomaly's first difference (robust $z$) is larger than every other; level-dominant when the anomaly is the largest deviation from the median. Collective anomalies: $z_C$ = difference between the segment mean and the mean of the two neighboring windows of the same length, divided by a robust noise scale ($1.4826\,$MAD of the first differences$/\sqrt2$). Specificity: on the series of the level without the cause.}
+ \label{tab:visibility}
+ \begin{tabular}{l cccc}
+ \toprule
+--- a/tables/tableA11_setlevel_full.tex
++++ b/tables/tableA11_setlevel_full.tex
+@@ -2,11 +2,18 @@
+ \centering
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
 -\caption{Exploratory. Set-level diagnosis and calibration for every set and classifier of the main sample. Upper part: exact match and micro-F1 at level~4, stationary false alarm (level~0), Brier and ECE (all levels), direct and constrained rule. Lower part: false alarm, micro-recall (levels 1--4) and exact match (levels 1--4) under the calibration and threshold rules of Table~\ref{tab:calib}.}
-+\caption{Exploratory. Set-level diagnosis and calibration for three feature sets under both classifiers in the main sample. Upper part: exact match and micro-F1 at level~4, stationary false alarm (level~0), Brier and ECE (all levels), direct and constrained rule. Lower part: false alarm, micro-recall (levels 1--4) and exact match (levels 1--4) for the two individual sets. Table~\ref{tab:calib} gives the combined set.}
++\caption{Set-level results in the main sample (exploratory). Panel (a) compares the
++direct and constrained rules at level~4, with stationary false alarms and overall Brier
++scores and ECE. Panel (b) gives Hamming accuracy for TSFresh + TDA, the fraction of
++correct decisions across eight labels. All covers levels 0--5. Panels (c) and (d) use
++the direct rule. Alarms refer to level~0, micro-recall and exact match to levels~1--4.
++Specificity targets apply to individual detectors. In (d), changes are relative to the raw
++0.5 rule in Table~\ref{tab:calib}. Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$.}
  \label{tab:setlevel-full}
  \begin{adjustbox}{max width=\textwidth}
  \begin{tabular}{ll cc cc cc cc}
+ \toprule
++\multicolumn{10}{l}{\emph{(a) Set-level performance and calibration}} \\
+ & & \multicolumn{2}{c}{Exact L4} & \multicolumn{2}{c}{Micro-F1 L4} & \multicolumn{2}{c}{False alarm} & & \\
+ \cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+ Set & Clf. & Direct & Constr. & Direct & Constr. & Direct & Constr. & Brier & ECE \\
+@@ -17,37 +24,65 @@
+  & HGB & 0.308 & 0.347 & 0.857 & 0.857 & 0.356 & 0.356 & 0.083 & 0.047 \\
+ TSFresh-771 + TDA-90 & LR & 0.353 & 0.390 & 0.874 & 0.877 & 0.302 & 0.302 & 0.073 & 0.038 \\
+  & HGB & 0.400 & 0.433 & 0.888 & 0.889 & 0.236 & 0.236 & 0.059 & 0.030 \\
++\bottomrule
++\end{tabular}
++\end{adjustbox}\par\medskip
++\begin{adjustbox}{max width=\textwidth}
++\begin{tabular}{@{}lcccc@{}}
++\toprule
++\multicolumn{5}{l}{\emph{(b) Hamming accuracy, TSFresh + TDA}} \\
++& \multicolumn{2}{c}{HGB} & \multicolumn{2}{c}{LR} \\
++\cmidrule(lr){2-3}\cmidrule(l){4-5}
++Level & Direct & Constrained & Direct & Constrained \\
+ \midrule
+-Set & Clf. & \multicolumn{2}{c}{Rule} & \multicolumn{2}{c}{False alarm} & \multicolumn{2}{c}{Recall L1--4} & \multicolumn{2}{c}{Exact L1--4} \\
++1 & 0.948 & 0.949 & 0.920 & 0.922 \\
++2 & 0.922 & 0.924 & 0.899 & 0.903 \\
++3 & 0.902 & 0.905 & 0.884 & 0.888 \\
++4 & 0.891 & 0.893 & 0.876 & 0.881 \\
++All & 0.912 & 0.914 & 0.892 & 0.896 \\
++\bottomrule
++\end{tabular}
++\end{adjustbox}\par\medskip
++\begin{adjustbox}{max width=\textwidth}
++\begin{tabular}{@{}llcccccc@{}}
++\toprule
++\multicolumn{8}{l}{\emph{(c) Individual feature sets}} \\
++& & \multicolumn{3}{c}{LR} & \multicolumn{3}{c}{HGB} \\
++\cmidrule(lr){3-5}\cmidrule(l){6-8}
++Set & Rule & Alarm & Recall & Exact & Alarm & Recall & Exact \\
+ \midrule
+-TSFresh-771 & LR & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.416} & \multicolumn{2}{c}{0.872} & \multicolumn{2}{c}{0.335} \\
+- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.238} & \multicolumn{2}{c}{0.782} & \multicolumn{2}{c}{0.369} \\
+- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.238} & \multicolumn{2}{c}{0.785} & \multicolumn{2}{c}{0.368} \\
+- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.708} & \multicolumn{2}{c}{0.869} & \multicolumn{2}{c}{0.213} \\
+- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.396} & \multicolumn{2}{c}{0.766} & \multicolumn{2}{c}{0.331} \\
+- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.252} & \multicolumn{2}{c}{0.696} & \multicolumn{2}{c}{0.343} \\
+- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.040} & \multicolumn{2}{c}{0.555} & \multicolumn{2}{c}{0.268} \\
+- & HGB & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.248} & \multicolumn{2}{c}{0.900} & \multicolumn{2}{c}{0.445} \\
+- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.186} & \multicolumn{2}{c}{0.832} & \multicolumn{2}{c}{0.480} \\
+- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.206} & \multicolumn{2}{c}{0.851} & \multicolumn{2}{c}{0.478} \\
+- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.522} & \multicolumn{2}{c}{0.899} & \multicolumn{2}{c}{0.281} \\
+- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.370} & \multicolumn{2}{c}{0.837} & \multicolumn{2}{c}{0.388} \\
+- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.198} & \multicolumn{2}{c}{0.777} & \multicolumn{2}{c}{0.438} \\
+- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.056} & \multicolumn{2}{c}{0.662} & \multicolumn{2}{c}{0.378} \\
+-TDA-90 & LR & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.696} & \multicolumn{2}{c}{0.857} & \multicolumn{2}{c}{0.264} \\
+- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.306} & \multicolumn{2}{c}{0.751} & \multicolumn{2}{c}{0.321} \\
+- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.286} & \multicolumn{2}{c}{0.754} & \multicolumn{2}{c}{0.321} \\
+- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.640} & \multicolumn{2}{c}{0.857} & \multicolumn{2}{c}{0.183} \\
+- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.320} & \multicolumn{2}{c}{0.752} & \multicolumn{2}{c}{0.284} \\
+- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.172} & \multicolumn{2}{c}{0.666} & \multicolumn{2}{c}{0.286} \\
+- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.030} & \multicolumn{2}{c}{0.491} & \multicolumn{2}{c}{0.197} \\
+- & HGB & \multicolumn{2}{l}{$p>0.5$} & \multicolumn{2}{c}{0.356} & \multicolumn{2}{c}{0.871} & \multicolumn{2}{c}{0.365} \\
+- &  & \multicolumn{2}{l}{isotonic calibration, $p>0.5$} & \multicolumn{2}{c}{0.222} & \multicolumn{2}{c}{0.792} & \multicolumn{2}{c}{0.407} \\
+- &  & \multicolumn{2}{l}{Platt calibration, $p>0.5$} & \multicolumn{2}{c}{0.248} & \multicolumn{2}{c}{0.808} & \multicolumn{2}{c}{0.407} \\
+- &  & \multicolumn{2}{l}{threshold matched to the recall of $p>0.5$} & \multicolumn{2}{c}{0.488} & \multicolumn{2}{c}{0.869} & \multicolumn{2}{c}{0.242} \\
+- &  & \multicolumn{2}{l}{threshold at 0.90 specificity} & \multicolumn{2}{c}{0.256} & \multicolumn{2}{c}{0.808} & \multicolumn{2}{c}{0.351} \\
+- &  & \multicolumn{2}{l}{threshold at 0.95 specificity} & \multicolumn{2}{c}{0.156} & \multicolumn{2}{c}{0.735} & \multicolumn{2}{c}{0.374} \\
+- &  & \multicolumn{2}{l}{threshold at 0.99 specificity} & \multicolumn{2}{c}{0.052} & \multicolumn{2}{c}{0.583} & \multicolumn{2}{c}{0.282} \\
++TSFresh-771 & Raw, 0.5 & 0.416 & 0.872 & 0.335 & 0.248 & 0.900 & 0.445 \\
++ & Isotonic, 0.5 & 0.238 & 0.782 & 0.369 & 0.186 & 0.832 & 0.480 \\
++ & Platt, 0.5 & 0.238 & 0.785 & 0.368 & 0.206 & 0.851 & 0.478 \\
++ & Recall matched & 0.708 & 0.869 & 0.213 & 0.522 & 0.899 & 0.281 \\
++ & Spec. 0.90 & 0.396 & 0.766 & 0.331 & 0.370 & 0.837 & 0.388 \\
++ & Spec. 0.95 & 0.252 & 0.696 & 0.343 & 0.198 & 0.777 & 0.438 \\
++ & Spec. 0.99 & 0.040 & 0.555 & 0.268 & 0.056 & 0.662 & 0.378 \\
++\midrule
++TDA-90 & Raw, 0.5 & 0.696 & 0.857 & 0.264 & 0.356 & 0.871 & 0.365 \\
++ & Isotonic, 0.5 & 0.306 & 0.751 & 0.321 & 0.222 & 0.792 & 0.407 \\
++ & Platt, 0.5 & 0.286 & 0.754 & 0.321 & 0.248 & 0.808 & 0.407 \\
++ & Recall matched & 0.640 & 0.857 & 0.183 & 0.488 & 0.869 & 0.242 \\
++ & Spec. 0.90 & 0.320 & 0.752 & 0.284 & 0.256 & 0.808 & 0.351 \\
++ & Spec. 0.95 & 0.172 & 0.666 & 0.286 & 0.156 & 0.735 & 0.374 \\
++ & Spec. 0.99 & 0.030 & 0.491 & 0.197 & 0.052 & 0.583 & 0.282 \\
++\bottomrule
++\end{tabular}
++\end{adjustbox}\par\medskip
++\begin{adjustbox}{max width=\textwidth}
++\begin{tabular}{@{}llcccccc@{}}
++\toprule
++\multicolumn{8}{l}{\emph{(d) Fixed specificity targets, TSFresh + TDA}} \\
++& & \multicolumn{3}{c}{Value} & \multicolumn{3}{c}{Change from raw, 0.5} \\
++\cmidrule(lr){3-5}\cmidrule(l){6-8}
++Clf. & Target & Alarm & Recall & Exact & Alarm & Recall & Exact \\
++\midrule
++HGB & 0.90 & 0.316 & 0.878 & 0.421 & +0.080 (0.022)$^{*}$ & $-$0.028 (0.001)$^{**}$ & $-$0.078 (0.008)$^{**}$ \\
++ & 0.95 & 0.190 & 0.825 & 0.490 & $-$0.046 (0.039) & $-$0.081 (0.001)$^{**}$ & $-$0.009 (0.006) \\
++ & 0.99 & 0.048 & 0.711 & 0.432 & $-$0.188 (0.043)$^{*}$ & $-$0.195 (0.001)$^{**}$ & $-$0.067 (0.004)$^{**}$ \\
++LR & 0.90 & 0.430 & 0.838 & 0.396 & +0.128 (0.038)$^{*}$ & $-$0.055 (0.001)$^{**}$ & $-$0.022 (0.003)$^{**}$ \\
++ & 0.95 & 0.228 & 0.772 & 0.422 & $-$0.074 (0.028) & $-$0.121 (0.002)$^{**}$ & +0.004 (0.003) \\
++ & 0.99 & 0.070 & 0.633 & 0.339 & $-$0.232 (0.015)$^{**}$ & $-$0.260 (0.001)$^{**}$ & $-$0.079 (0.002)$^{**}$ \\
+ \bottomrule
+ \end{tabular}
+ \end{adjustbox}
 --- a/tables/tableA12_position_full.tex
 +++ b/tables/tableA12_position_full.tex
 @@ -2,7 +2,7 @@
@@ -16,7 +173,7 @@
  \scriptsize
  \setlength{\tabcolsep}{2.5pt}
 -\caption{Exploratory. Event position: balanced accuracy at level~4 of detectors fitted on the seed-42 sample (events in the middle) and applied unchanged to three versions of a new sample that differ only in where the events lie: beginning [0.1, 0.3), middle [0.4, 0.6) or end [0.7, 0.9) of the length. Detectors S, V and T have no positional event; their accuracy changes because the negatives contain positional events.}
-+\caption{Exploratory. Event position: balanced accuracy at level~4 of detectors fitted on the seed-42 sample (events in the middle) and applied unchanged to three versions of a new sample that differ only in where the events lie: beginning [0.1, 0.3), middle [0.4, 0.6) or end [0.7, 0.9) of the length. Detectors S, V and T have no positional event; their positive and negative series can contain other events whose positions change.}
++\caption{Exploratory. Event position: balanced accuracy at level~4 of detectors fitted on the seed-42 sample (events in the middle) and applied unchanged to three versions of a new sample with events at the beginning [0.1, 0.3), middle [0.4, 0.6) or end [0.7, 0.9) of the length. Detectors S, V and T have no positional event; their positive and negative series can contain other events whose positions change.}
  \label{tab:position-full}
  \begin{adjustbox}{max width=\textwidth}
  \begin{tabular}{ll ccc ccc ccc }
@@ -30,7 +187,7 @@
 -\caption{Outcome of every registered hypothesis on the mean of the eight detectors. L1, L4: difference at that level; drop: difference of the changes from level~1 to level~4 (positive: the first set loses less); for H6, the change of the gain. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds, unadjusted. Main sample: balanced accuracy and AUC; seed-42 sample: balanced accuracy. Per-detector hypotheses (H4, H8, H15): Fig.~\ref{fig:per-cause}; H11: Section~\ref{sec:res-budget}; C1--C6: Table~\ref{tab:replication}.}
 +\footnotesize
 +\setlength{\tabcolsep}{3pt}
-+\caption{Exploratory comparisons of eight-detector means. TS denotes TSFresh-771 and D denotes TDA-90. The drop is the change from L1 to L4, with a positive contrast favoring the first set. H6 compares gains. Corrected standard errors are in parentheses. Stars denote unadjusted tests ($^{*}p<0.05$, $^{**}p<0.01$). See Fig.~\ref{fig:per-cause} for H4, H8 and H15, Section~\ref{sec:res-cause} for H15$'$, Section~\ref{sec:res-budget} for H11 and Table~\ref{tab:replication} for the replication.}
++\caption{Exploratory comparisons of eight-detector means. TS denotes TSFresh-771 and TDA denotes TDA-90. Plus signs join feature sets. Differences are reported as the first value minus the second. The drop is the change from L1 to L4, with a positive contrast favoring the first set. H6 compares gains. Corrected standard errors are in parentheses. Stars denote unadjusted tests ($^{*}p<0.05$, $^{**}p<0.01$). See Fig.~\ref{fig:per-cause} for H4, H8 and H15, Section~\ref{sec:res-cause} for H15$'$, Section~\ref{sec:res-budget} for H11 and Table~\ref{tab:replication} for the replication.}
  \label{tab:hypotheses}
  \begin{adjustbox}{max width=\textwidth}
 -\begin{tabular}{ll l cc cc cc}
@@ -64,66 +221,256 @@
 -H14$'$ & TDA-90 $-$ WS-48 & L1 & $-$0.015 (0.002)$^{**}$ & $-$0.017 (0.004)$^{**}$ & $-$0.012 (0.003)$^{*}$ & $-$0.009 (0.002)$^{**}$ & $-$0.014 (0.002)$^{**}$ & $-$0.021 (0.006)$^{*}$ \\
 -H14$'$ & TDA-90 $-$ WS-48 & L4 & +0.012 (0.002)$^{**}$ & $-$0.011 (0.001)$^{**}$ & +0.022 (0.002)$^{**}$ & $-$0.003 (0.001)$^{*}$ & +0.021 (0.003)$^{**}$ & $-$0.004 (0.003) \\
 -H14$'$ & TDA-90 $-$ WS-48 & drop & +0.026 (0.004)$^{**}$ & +0.007 (0.003) & +0.035 (0.005)$^{**}$ & +0.006 (0.002)$^{*}$ & +0.035 (0.003)$^{**}$ & +0.017 (0.004)$^{**}$ \\
-+H1 & D$-$TS & drop & +0.044 (0.005)$^{**}$ & +0.012 (0.003)$^{*}$ & +0.048 (0.006)$^{**}$ & +0.020 (0.004)$^{**}$ \\
-+H2 & D$-$TS & L4 & $-$0.003 (0.002) & $-$0.017 (0.002)$^{**}$ & +0.002 (0.002) & $-$0.010 (0.003)$^{*}$ \\
-+H3 & D$-$catch22 & drop & $-$0.014 (0.007) & $-$0.001 (0.006) & $-$0.011 (0.009) & +0.002 (0.005) \\
-+H3 & D$-$catch22 & L4 & +0.101 (0.005)$^{**}$ & +0.023 (0.004)$^{**}$ & +0.106 (0.004)$^{**}$ & +0.026 (0.002)$^{**}$ \\
-+H3 & D$-$MiniRocket & drop & +0.059 (0.008)$^{**}$ & +0.026 (0.010) & +0.061 (0.006)$^{**}$ & +0.032 (0.005)$^{**}$ \\
-+H3 & D$-$MiniRocket & L4 & +0.036 (0.002)$^{**}$ & +0.050 (0.003)$^{**}$ & +0.040 (0.002)$^{**}$ & +0.054 (0.002)$^{**}$ \\
-+H5 & TS+D$-$TS & L4 & +0.029 (0.002)$^{**}$ & +0.012 (0.002)$^{**}$ & +0.029 (0.002)$^{**}$ & +0.013 (0.001)$^{**}$ \\
-+H6 & gain of D, L4$-$L1 & drop & +0.014 (0.005)$^{*}$ & +0.004 (0.004) & +0.011 (0.004)$^{*}$ & $-$0.002 (0.003) \\
-+H7 & TS+D$-$TS+catch22 & L4 & +0.026 (0.001)$^{**}$ & +0.009 (0.001)$^{**}$ & +0.027 (0.002)$^{**}$ & +0.008 ($<$0.001)$^{**}$ \\
-+H9 & Union100$-$TS100 & L4 & +0.024 (0.002)$^{**}$ & +0.012 (0.002)$^{**}$ & +0.025 (0.004)$^{**}$ & +0.013 (0.003)$^{**}$ \\
-+H10 & Union100$-$TS100 & drop & +0.001 (0.003) & +0.005 (0.002) & +0.001 (0.004) & +0.002 (0.002) \\
-+H12 & Add D to TS+WS-24 & L4 & +0.024 (0.002)$^{**}$ & +0.012 (0.003)$^{*}$ & +0.024 (0.002)$^{**}$ & +0.010 (0.003)$^{*}$ \\
-+H13 & TS+D$-$TS+WS-24 & L4 & +0.021 (0.002)$^{**}$ & +0.010 (0.003)$^{*}$ & +0.022 (0.002)$^{**}$ & +0.009 (0.001)$^{**}$ \\
-+H14 & D$-$WS-24 & L1 & +0.008 (0.004) & $-$0.002 (0.003) & +0.008 (0.003)$^{*}$ & $-$0.004 (0.006) \\
-+H14 & D$-$WS-24 & L4 & +0.038 (0.001)$^{**}$ & +0.017 (0.003)$^{**}$ & +0.045 (0.004)$^{**}$ & +0.022 (0.001)$^{**}$ \\
-+H14 & D$-$WS-24 & drop & +0.030 (0.004)$^{**}$ & +0.019 (0.005)$^{*}$ & +0.037 (0.006)$^{**}$ & +0.026 (0.005)$^{**}$ \\
-+H12$'$ & Add D to TS+WS-48 & L4 & +0.016 (0.002)$^{**}$ & +0.008 (0.002)$^{*}$ & +0.015 (0.002)$^{**}$ & +0.006 (0.002)$^{*}$ \\
-+H13$'$ & TS+D$-$TS+WS-48 & L4 & +0.011 (0.002)$^{**}$ & +0.004 (0.003) & +0.012 (0.001)$^{**}$ & +0.004 (0.002) \\
-+H14$'$ & D$-$WS-48 & L1 & $-$0.015 (0.002)$^{**}$ & $-$0.017 (0.004)$^{**}$ & $-$0.014 (0.002)$^{**}$ & $-$0.021 (0.006)$^{*}$ \\
-+H14$'$ & D$-$WS-48 & L4 & +0.012 (0.002)$^{**}$ & $-$0.011 (0.001)$^{**}$ & +0.021 (0.003)$^{**}$ & $-$0.004 (0.003) \\
-+H14$'$ & D$-$WS-48 & drop & +0.026 (0.004)$^{**}$ & +0.007 (0.003) & +0.035 (0.003)$^{**}$ & +0.017 (0.004)$^{**}$ \\
++H1 & TDA $-$ TS & drop & +0.044 (0.005)$^{**}$ & +0.012 (0.003)$^{*}$ & +0.048 (0.006)$^{**}$ & +0.020 (0.004)$^{**}$ \\
++H2 & TDA $-$ TS & L4 & $-$0.003 (0.002) & $-$0.017 (0.002)$^{**}$ & +0.002 (0.002) & $-$0.010 (0.003)$^{*}$ \\
++H3 & TDA $-$ catch22 & drop & $-$0.014 (0.007) & $-$0.001 (0.006) & $-$0.011 (0.009) & +0.002 (0.005) \\
++H3 & TDA $-$ catch22 & L4 & +0.101 (0.005)$^{**}$ & +0.023 (0.004)$^{**}$ & +0.106 (0.004)$^{**}$ & +0.026 (0.002)$^{**}$ \\
++H3 & TDA $-$ MiniRocket & drop & +0.059 (0.008)$^{**}$ & +0.026 (0.010) & +0.061 (0.006)$^{**}$ & +0.032 (0.005)$^{**}$ \\
++H3 & TDA $-$ MiniRocket & L4 & +0.036 (0.002)$^{**}$ & +0.050 (0.003)$^{**}$ & +0.040 (0.002)$^{**}$ & +0.054 (0.002)$^{**}$ \\
++H5 & (TS + TDA) $-$ TS & L4 & +0.029 (0.002)$^{**}$ & +0.012 (0.002)$^{**}$ & +0.029 (0.002)$^{**}$ & +0.013 (0.001)$^{**}$ \\
++H6 & TDA gain, L4 $-$ L1 & drop & +0.014 (0.005)$^{*}$ & +0.004 (0.004) & +0.011 (0.004)$^{*}$ & $-$0.002 (0.003) \\
++H7 & (TS + TDA) $-$ (TS + catch22) & L4 & +0.026 (0.001)$^{**}$ & +0.009 (0.001)$^{**}$ & +0.027 (0.002)$^{**}$ & +0.008 ($<$0.001)$^{**}$ \\
++H9 & Union top-100 $-$ TSFresh top-100 & L4 & +0.024 (0.002)$^{**}$ & +0.012 (0.002)$^{**}$ & +0.025 (0.004)$^{**}$ & +0.013 (0.003)$^{**}$ \\
++H10 & Union top-100 $-$ TSFresh top-100 & drop & +0.001 (0.003) & +0.005 (0.002) & +0.001 (0.004) & +0.002 (0.002) \\
++H12 & Add TDA to (TS + WS-24) & L4 & +0.024 (0.002)$^{**}$ & +0.012 (0.003)$^{*}$ & +0.024 (0.002)$^{**}$ & +0.010 (0.003)$^{*}$ \\
++H13 & (TS + TDA) $-$ (TS + WS-24) & L4 & +0.021 (0.002)$^{**}$ & +0.010 (0.003)$^{*}$ & +0.022 (0.002)$^{**}$ & +0.009 (0.001)$^{**}$ \\
++H14 & TDA $-$ WS-24 & L1 & +0.008 (0.004) & $-$0.002 (0.003) & +0.008 (0.003)$^{*}$ & $-$0.004 (0.006) \\
++H14 & TDA $-$ WS-24 & L4 & +0.038 (0.001)$^{**}$ & +0.017 (0.003)$^{**}$ & +0.045 (0.004)$^{**}$ & +0.022 (0.001)$^{**}$ \\
++H14 & TDA $-$ WS-24 & drop & +0.030 (0.004)$^{**}$ & +0.019 (0.005)$^{*}$ & +0.037 (0.006)$^{**}$ & +0.026 (0.005)$^{**}$ \\
++H12$'$ & Add TDA to (TS + WS-48) & L4 & +0.016 (0.002)$^{**}$ & +0.008 (0.002)$^{*}$ & +0.015 (0.002)$^{**}$ & +0.006 (0.002)$^{*}$ \\
++H13$'$ & (TS + TDA) $-$ (TS + WS-48) & L4 & +0.011 (0.002)$^{**}$ & +0.004 (0.003) & +0.012 (0.001)$^{**}$ & +0.004 (0.002) \\
++H14$'$ & TDA $-$ WS-48 & L1 & $-$0.015 (0.002)$^{**}$ & $-$0.017 (0.004)$^{**}$ & $-$0.014 (0.002)$^{**}$ & $-$0.021 (0.006)$^{*}$ \\
++H14$'$ & TDA $-$ WS-48 & L4 & +0.012 (0.002)$^{**}$ & $-$0.011 (0.001)$^{**}$ & +0.021 (0.003)$^{**}$ & $-$0.004 (0.003) \\
++H14$'$ & TDA $-$ WS-48 & drop & +0.026 (0.004)$^{**}$ & +0.007 (0.003) & +0.035 (0.003)$^{**}$ & +0.017 (0.004)$^{**}$ \\
 +\midrule
 +H & Contrast & Level & \multicolumn{2}{c}{Main, AUC} & \multicolumn{2}{c}{} \\
 + & & & LR & HGB & \multicolumn{2}{c}{} \\
 +\midrule
-+H1 & D$-$TS & drop & +0.032 (0.005)$^{**}$ & +0.003 (0.004) & \multicolumn{2}{c}{} \\
-+H2 & D$-$TS & L4 & $-$0.002 (0.002) & $-$0.010 (0.002)$^{*}$ & \multicolumn{2}{c}{} \\
-+H3 & D$-$catch22 & drop & $-$0.014 (0.005)$^{*}$ & +0.003 (0.003) & \multicolumn{2}{c}{} \\
-+H3 & D$-$catch22 & L4 & +0.102 (0.003)$^{**}$ & +0.022 (0.002)$^{**}$ & \multicolumn{2}{c}{} \\
-+H3 & D$-$MiniRocket & drop & +0.035 (0.008)$^{*}$ & +0.014 (0.008) & \multicolumn{2}{c}{} \\
-+H3 & D$-$MiniRocket & L4 & +0.035 (0.003)$^{**}$ & +0.050 (0.004)$^{**}$ & \multicolumn{2}{c}{} \\
-+H5 & TS+D$-$TS & L4 & +0.024 (0.001)$^{**}$ & +0.011 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
-+H6 & gain of D, L4$-$L1 & drop & +0.013 (0.003)$^{*}$ & +0.006 (0.002) & \multicolumn{2}{c}{} \\
-+H7 & TS+D$-$TS+catch22 & L4 & +0.022 (0.001)$^{**}$ & +0.008 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
-+H9 & Union100$-$TS100 & L4 & +0.025 (0.001)$^{**}$ & +0.013 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
-+H10 & Union100$-$TS100 & drop & +0.010 (0.002)$^{**}$ & +0.007 (0.002)$^{*}$ & \multicolumn{2}{c}{} \\
-+H12 & Add D to TS+WS-24 & L4 & +0.020 (0.001)$^{**}$ & +0.010 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
-+H13 & TS+D$-$TS+WS-24 & L4 & +0.018 (0.001)$^{**}$ & +0.009 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
-+H14 & D$-$WS-24 & L1 & +0.006 (0.002) & $-$0.001 (0.002) & \multicolumn{2}{c}{} \\
-+H14 & D$-$WS-24 & L4 & +0.049 (0.003)$^{**}$ & +0.021 (0.003)$^{**}$ & \multicolumn{2}{c}{} \\
-+H14 & D$-$WS-24 & drop & +0.042 (0.004)$^{**}$ & +0.022 (0.004)$^{**}$ & \multicolumn{2}{c}{} \\
-+H12$'$ & Add D to TS+WS-48 & L4 & +0.014 (0.001)$^{**}$ & +0.006 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
-+H13$'$ & TS+D$-$TS+WS-48 & L4 & +0.011 (0.001)$^{**}$ & +0.004 (0.001)$^{*}$ & \multicolumn{2}{c}{} \\
-+H14$'$ & D$-$WS-48 & L1 & $-$0.012 (0.003)$^{*}$ & $-$0.009 (0.002)$^{**}$ & \multicolumn{2}{c}{} \\
-+H14$'$ & D$-$WS-48 & L4 & +0.022 (0.002)$^{**}$ & $-$0.003 (0.001)$^{*}$ & \multicolumn{2}{c}{} \\
-+H14$'$ & D$-$WS-48 & drop & +0.035 (0.005)$^{**}$ & +0.006 (0.002)$^{*}$ & \multicolumn{2}{c}{} \\
++H1 & TDA $-$ TS & drop & +0.032 (0.005)$^{**}$ & +0.003 (0.004) & \multicolumn{2}{c}{} \\
++H2 & TDA $-$ TS & L4 & $-$0.002 (0.002) & $-$0.010 (0.002)$^{*}$ & \multicolumn{2}{c}{} \\
++H3 & TDA $-$ catch22 & drop & $-$0.014 (0.005)$^{*}$ & +0.003 (0.003) & \multicolumn{2}{c}{} \\
++H3 & TDA $-$ catch22 & L4 & +0.102 (0.003)$^{**}$ & +0.022 (0.002)$^{**}$ & \multicolumn{2}{c}{} \\
++H3 & TDA $-$ MiniRocket & drop & +0.035 (0.008)$^{*}$ & +0.014 (0.008) & \multicolumn{2}{c}{} \\
++H3 & TDA $-$ MiniRocket & L4 & +0.035 (0.003)$^{**}$ & +0.050 (0.004)$^{**}$ & \multicolumn{2}{c}{} \\
++H5 & (TS + TDA) $-$ TS & L4 & +0.024 (0.001)$^{**}$ & +0.011 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
++H6 & TDA gain, L4 $-$ L1 & drop & +0.013 (0.003)$^{*}$ & +0.006 (0.002) & \multicolumn{2}{c}{} \\
++H7 & (TS + TDA) $-$ (TS + catch22) & L4 & +0.022 (0.001)$^{**}$ & +0.008 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
++H9 & Union top-100 $-$ TSFresh top-100 & L4 & +0.025 (0.001)$^{**}$ & +0.013 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
++H10 & Union top-100 $-$ TSFresh top-100 & drop & +0.010 (0.002)$^{**}$ & +0.007 (0.002)$^{*}$ & \multicolumn{2}{c}{} \\
++H12 & Add TDA to (TS + WS-24) & L4 & +0.020 (0.001)$^{**}$ & +0.010 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
++H13 & (TS + TDA) $-$ (TS + WS-24) & L4 & +0.018 (0.001)$^{**}$ & +0.009 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
++H14 & TDA $-$ WS-24 & L1 & +0.006 (0.002) & $-$0.001 (0.002) & \multicolumn{2}{c}{} \\
++H14 & TDA $-$ WS-24 & L4 & +0.049 (0.003)$^{**}$ & +0.021 (0.003)$^{**}$ & \multicolumn{2}{c}{} \\
++H14 & TDA $-$ WS-24 & drop & +0.042 (0.004)$^{**}$ & +0.022 (0.004)$^{**}$ & \multicolumn{2}{c}{} \\
++H12$'$ & Add TDA to (TS + WS-48) & L4 & +0.014 (0.001)$^{**}$ & +0.006 (0.001)$^{**}$ & \multicolumn{2}{c}{} \\
++H13$'$ & (TS + TDA) $-$ (TS + WS-48) & L4 & +0.011 (0.001)$^{**}$ & +0.004 (0.001)$^{*}$ & \multicolumn{2}{c}{} \\
++H14$'$ & TDA $-$ WS-48 & L1 & $-$0.012 (0.003)$^{*}$ & $-$0.009 (0.002)$^{**}$ & \multicolumn{2}{c}{} \\
++H14$'$ & TDA $-$ WS-48 & L4 & +0.022 (0.002)$^{**}$ & $-$0.003 (0.001)$^{*}$ & \multicolumn{2}{c}{} \\
++H14$'$ & TDA $-$ WS-48 & drop & +0.035 (0.005)$^{**}$ & +0.006 (0.002)$^{*}$ & \multicolumn{2}{c}{} \\
  \bottomrule
  \end{tabular}
  \end{adjustbox}
+--- a/tables/tableA3_levels_full.tex
++++ b/tables/tableA3_levels_full.tex
+@@ -2,7 +2,10 @@
+ \centering
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+-\caption{Full version of Table~\ref{tab:levels-results}: mean of the eight detectors at each level and its change from level~1 to level~4, for every feature set alone, in balanced accuracy and AUC. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$ for the change, Nadeau--Bengio test, 5 folds.}
++\caption{Eight-detector means for individual sets and their changes from L1 to L4.
++Corrected standard errors in parentheses (at most 0.009 for L1 and L4 balanced accuracy
++in Fig.~\ref{fig:levels}a,b). Stars test the change (Nadeau--Bengio, five folds,
++$^{*}p<0.05$, $^{**}p<0.01$). See Table~\ref{tab:hypotheses} for H1--H3.}
+ \label{tab:levels-full}
+ \begin{adjustbox}{max width=\textwidth}
+ \begin{tabular}{ll ccccc}
+--- a/tables/tableA4_complement_full.tex
++++ b/tables/tableA4_complement_full.tex
+@@ -1,29 +1,39 @@
+ \begin{table}[t]
+ \centering
+-\scriptsize
+-\setlength{\tabcolsep}{2.5pt}
+-\caption{Gains per detector at level~4 (balanced accuracy and AUC) from adding TDA-90 or catch22 to TSFresh-771, and at an equal budget of 100 features. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds, unadjusted (Holm-adjusted results for balanced accuracy: Fig.~\ref{fig:per-cause}). Mean of the eight detectors at every level: Tables~\ref{tab:complement} and \ref{tab:budget}.}
++\footnotesize
++\setlength{\tabcolsep}{2pt}
++\caption{Level~4 gains by detector (mean balanced accuracy gains in Table~\ref{tab:complement}).
++We add TDA or catch22 to TSFresh, or select 100 features from the union versus TSFresh alone.
++Corrected standard errors in parentheses (Nadeau--Bengio, five folds, unadjusted
++$^{*}p<0.05$, $^{**}p<0.01$). See Fig.~\ref{fig:per-cause} for Holm tests of the TDA
++and top-100 gains in balanced accuracy.}
+ \label{tab:complement-full}
+ \begin{adjustbox}{max width=\textwidth}
+-\begin{tabular}{l l cccccccc}
++\begin{tabular}{@{}lcccccc@{}}
+ \toprule
+-Contrast & Clf. & S & V & T & R & M & Q & P & C \\
++& \multicolumn{2}{c}{Add TDA} & \multicolumn{2}{c}{Add catch22} & \multicolumn{2}{c}{Top 100} \\
++\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
++Detector & LR & HGB & LR & HGB & LR & HGB \\
+ \midrule
+-\multicolumn{10}{l}{\emph{Balanced accuracy}} \\
+-TSFresh-771 + TDA-90 $-$ TSFresh-771 & LR & +0.002 (0.002) & +0.095 (0.009)$^{**}$ & +0.013 (0.006) & +0.034 (0.007)$^{*}$ & +0.043 (0.007)$^{**}$ & +0.025 (0.005)$^{**}$ & +0.003 (0.002) & +0.013 (0.010) \\
+- & HGB & $-$0.002 (0.005) & +0.049 (0.006)$^{**}$ & +0.005 (0.004) & +0.008 (0.006) & +0.026 (0.005)$^{**}$ & +0.009 (0.004) & +0.002 (0.001) & +0.002 (0.005) \\
+-TSFresh-771 + catch22 $-$ TSFresh-771 & LR & +0.002 (0.002) & +0.004 (0.005) & +0.005 (0.002) & 0.000 (0.007) & +0.011 (0.005) & +0.001 (0.003) & +0.002 (0.002) & $-$0.006 (0.007) \\
+- & HGB & +0.004 (0.004) & +0.003 (0.009) & 0.000 (0.004) & +0.010 (0.009) & +0.012 (0.006) & +0.002 (0.004) & +0.002 (0.002) & $-$0.001 (0.004) \\
+-Union top-100 $-$ TSFresh top-100 & LR & +0.006 (0.011) & +0.054 (0.005)$^{**}$ & +0.037 (0.009)$^{*}$ & +0.009 (0.005) & +0.034 (0.006)$^{**}$ & +0.043 (0.004)$^{**}$ & $-$0.004 (0.007) & +0.013 (0.006) \\
+- & HGB & $-$0.008 (0.006) & +0.054 (0.006)$^{**}$ & +0.009 (0.009) & +0.014 (0.010) & +0.023 (0.006)$^{*}$ & +0.009 (0.003)$^{*}$ & +0.001 (0.001) & $-$0.002 (0.003) \\
++\multicolumn{7}{l}{\emph{Balanced accuracy}} \\
++S & +0.002 (0.002) & $-$0.002 (0.005) & +0.002 (0.002) & +0.004 (0.004) & +0.006 (0.011) & $-$0.008 (0.006) \\
++V & +0.095 (0.009)$^{**}$ & +0.049 (0.006)$^{**}$ & +0.004 (0.005) & +0.003 (0.009) & +0.054 (0.005)$^{**}$ & +0.054 (0.006)$^{**}$ \\
++T & +0.013 (0.006) & +0.005 (0.004) & +0.005 (0.002) & 0.000 (0.004) & +0.037 (0.009)$^{*}$ & +0.009 (0.009) \\
++R & +0.034 (0.007)$^{*}$ & +0.008 (0.006) & 0.000 (0.007) & +0.010 (0.009) & +0.009 (0.005) & +0.014 (0.010) \\
++M & +0.043 (0.007)$^{**}$ & +0.026 (0.005)$^{**}$ & +0.011 (0.005) & +0.012 (0.006) & +0.034 (0.006)$^{**}$ & +0.023 (0.006)$^{*}$ \\
++Q & +0.025 (0.005)$^{**}$ & +0.009 (0.004) & +0.001 (0.003) & +0.002 (0.004) & +0.043 (0.004)$^{**}$ & +0.009 (0.003)$^{*}$ \\
++P & +0.003 (0.002) & +0.002 (0.001) & +0.002 (0.002) & +0.002 (0.002) & $-$0.004 (0.007) & +0.001 (0.001) \\
++C & +0.013 (0.010) & +0.002 (0.005) & $-$0.006 (0.007) & $-$0.001 (0.004) & +0.013 (0.006) & $-$0.002 (0.003) \\
+ \midrule
+-\multicolumn{10}{l}{\emph{ROC AUC}} \\
+-TSFresh-771 + TDA-90 $-$ TSFresh-771 & LR & +0.001 (0.001) & +0.097 (0.004)$^{**}$ & +0.016 (0.005)$^{*}$ & +0.023 (0.003)$^{**}$ & +0.029 (0.003)$^{**}$ & +0.008 (0.001)$^{**}$ & 0.000 ($<$0.001) & +0.014 (0.002)$^{**}$ \\
+- & HGB & 0.000 ($<$0.001) & +0.048 (0.004)$^{**}$ & +0.002 (0.003) & +0.014 (0.003)$^{*}$ & +0.013 (0.003)$^{**}$ & 0.000 ($<$0.001)$^{*}$ & 0.000 ($<$0.001) & +0.010 (0.002)$^{*}$ \\
+-TSFresh-771 + catch22 $-$ TSFresh-771 & LR & 0.000 ($<$0.001) & +0.002 (0.001) & +0.004 (0.001)$^{*}$ & +0.004 (0.002) & +0.009 (0.002)$^{*}$ & 0.000 ($<$0.001) & 0.000 ($<$0.001) & $-$0.005 (0.001)$^{**}$ \\
+- & HGB & +0.001 ($<$0.001) & +0.010 (0.005) & $-$0.003 (0.003) & +0.009 (0.003)$^{*}$ & +0.008 (0.002)$^{*}$ & 0.000 ($<$0.001) & 0.000 ($<$0.001) & +0.002 (0.001) \\
+-Union top-100 $-$ TSFresh top-100 & LR & +0.003 (0.003) & +0.069 (0.005)$^{**}$ & +0.040 (0.007)$^{**}$ & +0.021 (0.002)$^{**}$ & +0.033 (0.003)$^{**}$ & +0.016 (0.002)$^{**}$ & $-$0.001 (0.001) & +0.020 (0.004)$^{**}$ \\
+- & HGB & $-$0.005 (0.002)$^{*}$ & +0.057 (0.005)$^{**}$ & +0.017 (0.004)$^{*}$ & +0.016 (0.005)$^{*}$ & +0.014 (0.002)$^{**}$ & 0.000 ($<$0.001) & 0.000 ($<$0.001) & +0.006 (0.002) \\
++\multicolumn{7}{l}{\emph{ROC AUC}} \\
++S & +0.001 (0.001) & 0.000 ($<$0.001) & 0.000 ($<$0.001) & +0.001 ($<$0.001) & +0.003 (0.003) & $-$0.005 (0.002)$^{*}$ \\
++V & +0.097 (0.004)$^{**}$ & +0.048 (0.004)$^{**}$ & +0.002 (0.001) & +0.010 (0.005) & +0.069 (0.005)$^{**}$ & +0.057 (0.005)$^{**}$ \\
++T & +0.016 (0.005)$^{*}$ & +0.002 (0.003) & +0.004 (0.001)$^{*}$ & $-$0.003 (0.003) & +0.040 (0.007)$^{**}$ & +0.017 (0.004)$^{*}$ \\
++R & +0.023 (0.003)$^{**}$ & +0.014 (0.003)$^{*}$ & +0.004 (0.002) & +0.009 (0.003)$^{*}$ & +0.021 (0.002)$^{**}$ & +0.016 (0.005)$^{*}$ \\
++M & +0.029 (0.003)$^{**}$ & +0.013 (0.003)$^{**}$ & +0.009 (0.002)$^{*}$ & +0.008 (0.002)$^{*}$ & +0.033 (0.003)$^{**}$ & +0.014 (0.002)$^{**}$ \\
++Q & +0.008 (0.001)$^{**}$ & 0.000 ($<$0.001)$^{*}$ & 0.000 ($<$0.001) & 0.000 ($<$0.001) & +0.016 (0.002)$^{**}$ & 0.000 ($<$0.001) \\
++P & 0.000 ($<$0.001) & 0.000 ($<$0.001) & 0.000 ($<$0.001) & 0.000 ($<$0.001) & $-$0.001 (0.001) & 0.000 ($<$0.001) \\
++C & +0.014 (0.002)$^{**}$ & +0.010 (0.002)$^{*}$ & $-$0.005 (0.001)$^{**}$ & +0.002 (0.001) & +0.020 (0.004)$^{**}$ & +0.006 (0.002) \\
+ \bottomrule
+ \end{tabular}
+ \end{adjustbox}
+--- a/tables/tableA5_budget_full.tex
++++ b/tables/tableA5_budget_full.tex
+@@ -2,7 +2,11 @@
+ \centering
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+-\caption{Full version of Table~\ref{tab:budget}: mean of the eight detectors at each level at an equal budget of 100 features, and the difference union top-100 minus TSFresh top-100. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds.}
++\caption{Mean performance at a fixed budget of 100 features per detector
++(Table~\ref{tab:complement}). $\Delta$ compares the union with TSFresh alone.
++The last panel gives balanced accuracy with all features for reference.
++Corrected standard errors for the L1 and L4 balanced accuracy means are at most 0.004.
++Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$.}
+ \label{tab:budget-full}
+ \begin{adjustbox}{max width=\textwidth}
+ \begin{tabular}{ll ccccc}
+@@ -27,4 +31,17 @@
+ \bottomrule
+ \end{tabular}
+ \end{adjustbox}
++\par\medskip
++\begin{adjustbox}{max width=\textwidth}
++\begin{tabular}{@{}lcccc@{}}
++\toprule
++& \multicolumn{2}{c}{Logistic regression} & \multicolumn{2}{c}{Gradient boosting} \\
++\cmidrule(lr){2-3} \cmidrule(l){4-5}
++Full set & L1 & L4 & L1 & L4 \\
++\midrule
++TSFresh-771 & 0.919 & 0.835 & 0.947 & 0.862 \\
++TSFresh-771 + TDA-90 & 0.933 & 0.863 & 0.955 & 0.874 \\
++\bottomrule
++\end{tabular}
++\end{adjustbox}
+ \end{table}
+--- a/tables/tableA6_generator.tex
++++ b/tables/tableA6_generator.tex
+@@ -1,11 +1,11 @@
+ \begin{table}[t]
+ \centering
+ \footnotesize
+-\caption{Generator settings (BeTiSe~0.6.0; series of length 500; point anomalies in BeTiSe's spike mode, the other causes at the defaults). Each scenario of each class has its own seed, derived from the sample's master seed and the class and scenario names, so that no two classes share a seed. Rule: how each cause is drawn. Realised: 5th--95th percentiles across the series of the main sample that have the cause, from the series metadata. Positions are fractions of the series length. $u$ and $s$ are independent uniform draws; sd is a standard deviation of the series at the stage the overlay is applied.}
++\caption{Generator settings (BeTiSe~0.6.0; series of length 500; point anomalies in BeTiSe's spike mode, the other causes at the defaults). Each scenario has a distinct seed derived from the sample's master seed, the class name and the zero-based scenario index within that class. Rule: how each cause is drawn. Realized: 5th--95th percentiles across the series of the main sample that have the cause, from the series metadata. Positions are fractions of the series length. $u$ and $s$ are independent uniform draws; sd is a standard deviation of the series at the stage the overlay is applied.}
+ \label{tab:generator}
+ \begin{tabular}{l >{\raggedright\arraybackslash}p{0.52\linewidth} >{\raggedright\arraybackslash}p{0.30\linewidth}}
+ \toprule
+-Cause & Rule & Realised \\
++Cause & Rule & Realized \\
+ \midrule
+ Base & AR($p$) or ARMA($p,q$), $p,q \in \{1,\dots,5\}$, coefficients drawn from $[-0.9, 0.9]$ and redrawn until the process is stationary (ARMA: also invertible) & AR coefficients $-0.74$ to $0.68$; $p=1$ in 36\,\% \\
+ S & random walk ($\sigma = 1$) or ARI($p$,1), $p$ and coefficients as for the base & 9\,000 random walk, 9\,000 ARI \\
+--- a/tables/tableA7_ws24_full.tex
++++ b/tables/tableA7_ws24_full.tex
+@@ -2,7 +2,12 @@
+ \centering
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+-\caption{Full version of Table~\ref{tab:ws24}. Mean of the eight detectors at each level, and the gain from adding TDA-90 to TSFresh-771 + WS-24 (H12) or to TSFresh-771 + WS-48 (H12$'$) with the change of this gain from level~1 to level~4. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds. Per detector at level~4 (H15, H15$'$): Fig.~\ref{fig:per-cause} and Section~\ref{sec:res-cause}.}
++\caption{Mean performance with window controls. $\Delta$ is the gain from adding TDA to
++TSFresh plus WS-24 (H12) or WS-48 (H12$'$). The last column gives the change in gain.
++See Tables~\ref{tab:levels-full} and~\ref{tab:budget-full} for individual sets and the full union.
++Corrected standard errors of the L1 and L4 balanced accuracy means underlying
++Table~\ref{tab:ws24} are at most 0.005. Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$. See Fig.~\ref{fig:per-cause}
++and Section~\ref{sec:res-cause} for H15 and H15$'$.}
+ \label{tab:ws24-full}
+ \begin{adjustbox}{max width=\textwidth}
+ \begin{tabular}{ll ccccc}
+@@ -10,40 +15,32 @@
+ Clf. & Features & L1 & L2 & L3 & L4 & L4 $-$ L1 \\
+ \midrule
+ \multicolumn{7}{l}{\emph{Balanced accuracy}} \\
+-LR & WS-24 & 0.864 (0.002) & 0.838 (0.001) & 0.808 (0.001) & 0.793 (0.003) &  \\
+- & TSFresh-771 + WS-24 & 0.925 (0.001) & 0.891 (0.001) & 0.866 (0.001) & 0.842 (0.002) &  \\
++LR & TSFresh-771 + WS-24 & 0.925 (0.001) & 0.891 (0.001) & 0.866 (0.001) & 0.842 (0.002) &  \\
+  & TSFresh-771 + WS-24 + TDA-90 & 0.936 (0.003) & 0.912 (0.001) & 0.887 (0.002) & 0.866 (0.002) &  \\
+  & $\Delta$ H12 & +0.011 (0.003)$^{*}$ & +0.020 (0.001)$^{**}$ & +0.022 (0.002)$^{**}$ & +0.024 (0.002)$^{**}$ & +0.013 (0.003)$^{*}$ \\
+- & WS-48 & 0.886 (0.003) & 0.863 (0.001) & 0.836 (0.002) & 0.820 (0.002) &  \\
+  & TSFresh-771 + WS-48 & 0.931 (0.003) & 0.902 (0.001) & 0.875 (0.002) & 0.852 (0.003) &  \\
+  & TSFresh-771 + WS-48 + TDA-90 & 0.938 (0.003) & 0.915 (0.001) & 0.890 (0.001) & 0.868 (0.002) &  \\
+  & $\Delta$ H12$'$ & +0.007 (0.001)$^{**}$ & +0.013 (0.001)$^{**}$ & +0.015 (0.002)$^{**}$ & +0.016 (0.002)$^{**}$ & +0.009 (0.001)$^{**}$ \\
+ \addlinespace
+-HGB & WS-24 & 0.920 (0.003) & 0.883 (0.001) & 0.853 (0.002) & 0.828 (0.003) &  \\
+- & TSFresh-771 + WS-24 & 0.947 (0.002) & 0.916 (0.001) & 0.890 (0.001) & 0.865 (0.003) &  \\
++HGB & TSFresh-771 + WS-24 & 0.947 (0.002) & 0.916 (0.001) & 0.890 (0.001) & 0.865 (0.003) &  \\
+  & TSFresh-771 + WS-24 + TDA-90 & 0.958 (0.001) & 0.930 (0.001) & 0.903 (0.002) & 0.876 (0.001) &  \\
+  & $\Delta$ H12 & +0.011 (0.002)$^{**}$ & +0.014 (0.002)$^{**}$ & +0.013 (0.001)$^{**}$ & +0.012 (0.003)$^{*}$ & +0.001 (0.002) \\
+- & WS-48 & 0.935 (0.004) & 0.908 (0.001) & 0.878 (0.001) & 0.855 (0.001) &  \\
+  & TSFresh-771 + WS-48 & 0.954 (0.003) & 0.924 (0.001) & 0.896 (0.001) & 0.870 (0.003) &  \\
+  & TSFresh-771 + WS-48 + TDA-90 & 0.959 (0.002) & 0.933 (0.001) & 0.905 (0.001) & 0.879 (0.002) &  \\
+  & $\Delta$ H12$'$ & +0.006 (0.002)$^{*}$ & +0.009 (0.001)$^{**}$ & +0.010 (0.002)$^{**}$ & +0.008 (0.002)$^{*}$ & +0.003 (0.003) \\
+ \addlinespace
+ \midrule
+ \multicolumn{7}{l}{\emph{ROC AUC}} \\
+-LR & WS-24 & 0.929 (0.002) & 0.902 (0.001) & 0.873 (0.001) & 0.852 (0.004) &  \\
+- & TSFresh-771 + WS-24 & 0.975 (0.001) & 0.948 (0.001) & 0.928 (0.001) & 0.909 (0.002) &  \\
++LR & TSFresh-771 + WS-24 & 0.975 (0.001) & 0.948 (0.001) & 0.928 (0.001) & 0.909 (0.002) &  \\
+  & TSFresh-771 + WS-24 + TDA-90 & 0.981 (0.001) & 0.963 (0.001) & 0.946 (0.001) & 0.929 (0.002) &  \\
+  & $\Delta$ H12 & +0.007 (0.001)$^{**}$ & +0.015 ($<$0.001)$^{**}$ & +0.018 (0.001)$^{**}$ & +0.020 (0.001)$^{**}$ & +0.013 (0.001)$^{**}$ \\
+- & WS-48 & 0.947 (0.002) & 0.925 (0.001) & 0.899 (0.002) & 0.879 (0.003) &  \\
+  & TSFresh-771 + WS-48 & 0.977 (0.001) & 0.956 (0.001) & 0.936 (0.001) & 0.916 (0.002) &  \\
+  & TSFresh-771 + WS-48 + TDA-90 & 0.981 (0.001) & 0.965 (0.001) & 0.948 (0.001) & 0.931 (0.002) &  \\
+  & $\Delta$ H12$'$ & +0.004 (0.001)$^{**}$ & +0.009 (0.001)$^{**}$ & +0.012 (0.001)$^{**}$ & +0.014 (0.001)$^{**}$ & +0.010 (0.001)$^{**}$ \\
+ \addlinespace
+-HGB & WS-24 & 0.972 (0.002) & 0.949 ($<$0.001) & 0.923 (0.001) & 0.896 (0.003) &  \\
+- & TSFresh-771 + WS-24 & 0.985 (0.002) & 0.968 (0.001) & 0.949 (0.001) & 0.928 (0.002) &  \\
++HGB & TSFresh-771 + WS-24 & 0.985 (0.002) & 0.968 (0.001) & 0.949 (0.001) & 0.928 (0.002) &  \\
+  & TSFresh-771 + WS-24 + TDA-90 & 0.990 (0.001) & 0.977 (0.001) & 0.957 (0.001) & 0.939 (0.001) &  \\
+  & $\Delta$ H12 & +0.005 (0.001)$^{*}$ & +0.008 (0.001)$^{**}$ & +0.009 (0.001)$^{**}$ & +0.010 (0.001)$^{**}$ & +0.005 (0.002) \\
+- & WS-48 & 0.981 (0.002) & 0.966 (0.001) & 0.943 (0.001) & 0.919 (0.001) &  \\
+  & TSFresh-771 + WS-48 & 0.987 (0.002) & 0.974 (0.001) & 0.954 ($<$0.001) & 0.934 (0.002) &  \\
+  & TSFresh-771 + WS-48 + TDA-90 & 0.990 (0.001) & 0.979 (0.001) & 0.960 (0.001) & 0.940 (0.002) &  \\
+  & $\Delta$ H12$'$ & +0.003 (0.002) & +0.005 (0.001)$^{**}$ & +0.006 (0.001)$^{**}$ & +0.006 (0.001)$^{**}$ & +0.003 (0.002) \\
 --- a/tables/tableA8_ablation_full.tex
 +++ b/tables/tableA8_ablation_full.tex
-@@ -1,58 +1,62 @@
+@@ -1,60 +1,90 @@
  \begin{table}[t]
  \centering
 -\scriptsize
 -\setlength{\tabcolsep}{2pt}
 -\caption{Full version of Table~\ref{tab:ablation}: block ablation on TSFresh-771 + WS-24, mean of the eight detectors at levels 1 and 4 and every detector at level~4, in both samples. Differences in balanced accuracy; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds, unadjusted. A difference of 0.000 without a mark can be exactly zero in all five folds (the Q detector at level~1 is often perfect).}
-+\footnotesize
-+\setlength{\tabcolsep}{1.7pt}
-+\caption{Full version of Table~\ref{tab:ablation}: block ablation on TSFresh-771 + WS-24, mean of the eight detectors at levels 1 and 4 and every detector at level~4, in both samples. Differences in balanced accuracy; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds, unadjusted. A displayed zero may be exact or reflect rounding.}
++\fontsize{9}{9.5}\selectfont
++\setlength{\tabcolsep}{3pt}
++\caption{Changes in balanced accuracy after adding or removing a block
++(Table~\ref{tab:ablation}). The first two columns of estimates give eight-detector means.
++Individual detectors refer to level~4. A displayed zero may reflect rounding.
++Stars denote unadjusted five-fold Nadeau--Bengio tests ($^{*}p<0.05$, $^{**}p<0.01$).
++The lower panel gives corrected standard errors for the main sample. Table~\ref{tab:ablation}
++reports those for the level~4 means.}
  \label{tab:ablation-full}
  \begin{adjustbox}{max width=\textwidth}
 -\begin{tabular}{lll cc cccccccc}
@@ -223,6 +570,29 @@
  \addlinespace
  \bottomrule
  \end{tabular}
+ \end{adjustbox}
++\par\medskip
++\begin{adjustbox}{max width=\textwidth}
++\begin{tabular}{@{}lcccccc@{}}
++\toprule
++& \multicolumn{3}{c}{Main, LR} & \multicolumn{3}{c}{Main, HGB} \\
++\cmidrule(lr){2-4}\cmidrule(l){5-7}
++Standard errors & Mean L1 & V L4 & M L4 & Mean L1 & V L4 & M L4 \\
++\midrule
++B1 add & 0.003 & 0.009 & 0.007 & 0.001 & 0.006 & 0.004 \\
++B1 out & 0.001 & 0.004 & 0.005 & 0.002 & 0.007 & 0.010 \\
++B2 add & 0.003 & 0.004 & 0.003 & 0.001 & 0.009 & 0.002 \\
++B2 out & 0.001 & 0.007 & 0.002 & 0.001 & 0.004 & 0.002 \\
++B3 add & 0.002 & 0.008 & 0.001 & 0.002 & 0.010 & 0.004 \\
++B3 out & 0.001 & 0.004 & 0.002 & 0.001 & 0.006 & 0.004 \\
++B4 add & 0.002 & 0.003 & 0.004 & 0.001 & 0.002 & 0.005 \\
++B4 out & 0.002 & 0.005 & 0.002 & 0.001 & 0.007 & 0.004 \\
++B5 add & 0.002 & 0.002 & 0.002 & 0.001 & 0.005 & 0.002 \\
++B5 out & 0.001 & 0.005 & 0.003 & 0.002 & 0.006 & 0.002 \\
++\bottomrule
++\end{tabular}
++\end{adjustbox}
+ \end{table}
 --- a/tables/tableA9_single_auc.tex
 +++ b/tables/tableA9_single_auc.tex
 @@ -1,22 +1,22 @@
@@ -258,16 +628,66 @@
  \bottomrule
  \end{tabular}
  \end{adjustbox}
+--- a/tables/table_ablation.tex
++++ b/tables/table_ablation.tex
+@@ -1,30 +1,25 @@
+-\begin{table}[t]
++\begin{table}[!ht]
+ \centering
+ \footnotesize
+-\setlength{\tabcolsep}{3pt}
+-\caption{Where the topological gain comes from: block ablation of TDA-90 on the base TSFresh-771 + WS-24. Add: base + block minus base. Leave out: base + TDA-90 without the block minus base + TDA-90. Mean balanced accuracy of the eight detectors at levels 1 and 4, and the volatility (V) and mean-shift (M) detectors at level~4. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds, unadjusted (descriptive). Every detector and the second sample: Table~\ref{tab:ablation-full}.}
++\setlength{\tabcolsep}{3.4pt}
++\caption{Change in mean balanced accuracy across eight detectors at level~4.
++We add each block to TSFresh + WS-24 or remove it from TSFresh + WS-24 + TDA.
++A negative change after removal indicates a loss. Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$. Tests are exploratory and
++unadjusted. Table~\ref{tab:ablation-full} gives level~1 means, level~4 detector results
++and the seed-42 comparisons.}
+ \label{tab:ablation}
+ \begin{adjustbox}{max width=\textwidth}
+-\begin{tabular}{ll cccc cccc}
++\begin{tabular}{@{}lcccc@{}}
+ \toprule
+-& & \multicolumn{4}{c}{Logistic regression} & \multicolumn{4}{c}{Gradient boosting} \\
+-\cmidrule(lr){3-6} \cmidrule(l){7-10}
+-Block & & Mean L1 & Mean L4 & V L4 & M L4 & Mean L1 & Mean L4 & V L4 & M L4 \\
++& \multicolumn{2}{c}{Logistic regression} & \multicolumn{2}{c}{Gradient boosting} \\
++\cmidrule(lr){2-3} \cmidrule(l){4-5}
++Block & Add & Remove & Add & Remove \\
+ \midrule
+-B1 Rips H0 amplitude summaries (10) & Add & +0.008 (0.003)$^{*}$ & +0.017 (0.001)$^{**}$ & +0.062 (0.009)$^{**}$ & +0.025 (0.007)$^{*}$ & +0.006 (0.001)$^{*}$ & +0.006 (0.002) & +0.007 (0.006) & +0.024 (0.004)$^{**}$ \\
+- & Leave out & $-$0.003 (0.001) & $-$0.008 (0.002)$^{*}$ & $-$0.020 (0.004)$^{**}$ & $-$0.021 (0.005)$^{*}$ & $-$0.003 (0.002) & $-$0.003 (0.002) & +0.004 (0.007) & $-$0.015 (0.010) \\
+-\addlinespace
+-B2 Rips H0 entropy (2) & Add & +0.005 (0.003) & +0.008 (0.001)$^{**}$ & +0.034 (0.004)$^{**}$ & +0.005 (0.003) & +0.007 (0.001)$^{**}$ & +0.003 (0.002) & +0.021 (0.009) & +0.008 (0.002)$^{*}$ \\
+- & Leave out & 0.000 (0.001) & $-$0.001 (0.001) & $-$0.004 (0.007) & $-$0.001 (0.002) & $-$0.004 (0.001) & $-$0.002 (0.002) & $-$0.011 (0.004)$^{*}$ & +0.003 (0.002) \\
+-\addlinespace
+-B3 Rips H1 (16) & Add & +0.004 (0.002) & +0.010 (0.002)$^{**}$ & +0.044 (0.008)$^{**}$ & +0.010 (0.001)$^{**}$ & 0.000 (0.002) & +0.004 (0.002) & +0.026 (0.010) & +0.006 (0.004) \\
+- & Leave out & $-$0.001 (0.001) & $-$0.001 (0.001) & $-$0.006 (0.004) & 0.000 (0.002) & $-$0.002 (0.001)$^{*}$ & 0.000 (0.002) & +0.001 (0.006) & +0.001 (0.004) \\
+-\addlinespace
+-B4 windowed sublevel H0 (36) & Add & +0.002 (0.002) & +0.008 (0.002)$^{**}$ & +0.031 (0.003)$^{**}$ & +0.011 (0.004)$^{*}$ & +0.001 (0.001) & +0.002 (0.001) & +0.024 (0.002)$^{**}$ & +0.002 (0.005) \\
+- & Leave out & $-$0.001 (0.002) & $-$0.002 (0.001) & $-$0.011 (0.005) & $-$0.004 (0.002) & $-$0.001 (0.001) & $-$0.001 (0.002) & $-$0.013 (0.007) & +0.001 (0.004) \\
+-\addlinespace
+-B5 whole-series sublevel H0 (26) & Add & 0.000 (0.002) & +0.001 (0.001) & +0.001 (0.002) & +0.005 (0.002)$^{*}$ & 0.000 (0.001) & 0.000 (0.002) & +0.002 (0.005) & +0.003 (0.002) \\
+- & Leave out & 0.000 (0.001) & 0.000 (0.001) & $-$0.002 (0.005) & 0.000 (0.003) & $-$0.002 (0.002) & 0.000 (0.001) & +0.003 (0.006) & +0.002 (0.002) \\
++B1 Rips $H_0$ amplitude & +0.017 (0.001)$^{**}$ & $-$0.008 (0.002)$^{*}$ & +0.006 (0.002) & $-$0.003 (0.002) \\
++B2 Rips $H_0$ entropy & +0.008 (0.001)$^{**}$ & $-$0.001 (0.001) & +0.003 (0.002) & $-$0.002 (0.002) \\
++B3 Rips $H_1$ & +0.010 (0.002)$^{**}$ & $-$0.001 (0.001) & +0.004 (0.002) & 0.000 (0.002) \\
++B4 Windowed sublevel & +0.008 (0.002)$^{**}$ & $-$0.002 (0.001) & +0.002 (0.001) & $-$0.001 (0.002) \\
++B5 Whole-series sublevel & +0.001 (0.001) & 0.000 (0.001) & 0.000 (0.002) & 0.000 (0.001) \\
+ \bottomrule
+ \end{tabular}
+ \end{adjustbox}
 --- a/tables/table_calib.tex
 +++ b/tables/table_calib.tex
-@@ -1,31 +1,31 @@
- \begin{table}[t]
+@@ -1,31 +1,25 @@
+-\begin{table}[t]
++\begin{table}[!ht]
  \centering
  \footnotesize
 -\setlength{\tabcolsep}{3pt}
 -\caption{Calibration and thresholds fitted on the training folds only (inner out-of-fold probabilities), TSFresh-771 + TDA-90, direct rule. Stationary false alarm at level~0; micro-recall and exact match over levels 1--4. Specificity thresholds: the quantile of the inner probabilities of the negatives of each detector. $\Delta$: difference to $p>0.5$, corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test over the five outer folds (descriptive). Brier and ECE over all series. Every rule and set: Table~\ref{tab:setlevel-full}.}
 +\setlength{\tabcolsep}{2.5pt}
-+\caption{TSFresh-771 + TDA-90, direct rule. We fitted calibrators and thresholds on inner out-of-fold predictions. Alarms refer to level~0, micro-recall and exact match to levels 1--4, Brier and ECE to all levels. Changes are relative to the raw 0.5 rule, with corrected standard errors. $^{*}p<0.05$, $^{**}p<0.01$ (exploratory). Thresholds use quantiles of each detector's negative scores. Table~\ref{tab:setlevel-full} gives the individual feature sets.}
++\caption{TSFresh-771 + TDA-90, direct rule. We fitted calibrators and thresholds on inner out-of-fold predictions. Alarms refer to level~0, micro-recall and exact match to levels 1--4, Brier and ECE to all levels. Changes are relative to the raw 0.5 rule, with corrected standard errors. $^{*}p<0.05$, $^{**}p<0.01$ (exploratory). The recall-matched rule uses raw scores. Table~\ref{tab:setlevel-full} gives results for fixed specificity targets and individual feature sets.}
  \label{tab:calib}
  \begin{adjustbox}{max width=\textwidth}
  \begin{tabular}{ll ccc ccc cc}
@@ -288,9 +708,6 @@
 + & Isotonic, 0.5 & 0.162 & 0.854 & 0.536 & $-$0.074 (0.019)$^{*}$ & $-$0.052 (0.003)$^{**}$ & +0.037 (0.005)$^{**}$ & 0.055 & 0.003 \\
 + & Platt, 0.5 & 0.178 & 0.870 & 0.534 & $-$0.058 (0.011)$^{**}$ & $-$0.036 (0.001)$^{**}$ & +0.035 (0.003)$^{**}$ & 0.055 & 0.007 \\
 + & Recall matched & 0.416 & 0.905 & 0.358 & +0.180 (0.032)$^{**}$ & $-$0.001 (0.001) & $-$0.141 (0.010)$^{**}$ & --- & --- \\
-+ & Spec. 0.90 & 0.316 & 0.878 & 0.421 & +0.080 (0.022)$^{*}$ & $-$0.028 (0.001)$^{**}$ & $-$0.078 (0.008)$^{**}$ & --- & --- \\
-+ & Spec. 0.95 & 0.190 & 0.825 & 0.490 & $-$0.046 (0.039) & $-$0.081 (0.001)$^{**}$ & $-$0.009 (0.006) & --- & --- \\
-+ & Spec. 0.99 & 0.048 & 0.711 & 0.432 & $-$0.188 (0.043)$^{*}$ & $-$0.195 (0.001)$^{**}$ & $-$0.067 (0.004)$^{**}$ & --- & --- \\
  \addlinespace
 -LR & $p>0.5$ (as Table~\ref{tab:setlevel}) & 0.302 & 0.893 & 0.418 & --- & --- & --- & 0.073 & 0.038 \\
 - & isotonic calibration, $p>0.5$ & 0.212 & 0.816 & 0.458 & $-$0.090 (0.021)$^{*}$ & $-$0.076 (0.004)$^{**}$ & +0.040 (0.004)$^{**}$ & 0.066 & 0.004 \\
@@ -303,9 +720,6 @@
 + & Isotonic, 0.5 & 0.212 & 0.816 & 0.458 & $-$0.090 (0.021)$^{*}$ & $-$0.076 (0.004)$^{**}$ & +0.040 (0.004)$^{**}$ & 0.066 & 0.004 \\
 + & Platt, 0.5 & 0.220 & 0.830 & 0.458 & $-$0.082 (0.019)$^{*}$ & $-$0.063 (0.001)$^{**}$ & +0.040 (0.003)$^{**}$ & 0.067 & 0.005 \\
 + & Recall matched & 0.600 & 0.890 & 0.307 & +0.298 (0.031)$^{**}$ & $-$0.002 (0.001) & $-$0.111 (0.003)$^{**}$ & --- & --- \\
-+ & Spec. 0.90 & 0.430 & 0.838 & 0.396 & +0.128 (0.038)$^{*}$ & $-$0.055 (0.001)$^{**}$ & $-$0.022 (0.003)$^{**}$ & --- & --- \\
-+ & Spec. 0.95 & 0.228 & 0.772 & 0.422 & $-$0.074 (0.028) & $-$0.121 (0.002)$^{**}$ & +0.004 (0.003) & --- & --- \\
-+ & Spec. 0.99 & 0.070 & 0.633 & 0.339 & $-$0.232 (0.015)$^{**}$ & $-$0.260 (0.001)$^{**}$ & $-$0.079 (0.002)$^{**}$ & --- & --- \\
  \bottomrule
  \end{tabular}
  \end{adjustbox}
@@ -363,15 +777,111 @@
  \end{adjustbox}
 --- a/tables/table_setlevel.tex
 +++ b/tables/table_setlevel.tex
-@@ -2,7 +2,7 @@
+@@ -1,29 +1,34 @@
+-\begin{table}[t]
++\begin{table}[!t]
  \centering
  \footnotesize
- \setlength{\tabcolsep}{3pt}
+-\setlength{\tabcolsep}{3pt}
 -\caption{Set-level diagnosis with TSFresh-771 + TDA-90 (exploratory). Direct rule: a cause is reported when its probability exceeds 0.5. Constrained rule: the most probable of the cause combinations that exist in the design (eq.~\ref{eq:decode}). Exact: share of series whose whole set of causes is right; Hamming: share of the eight decisions that are right; micro-F1 over the eight labels; at level~0, the stationary false-alarm rate (share of stationary series reported with at least one cause). Brier score and expected calibration error (ECE, ten bins) of the eight probabilities, which are the same for both rules. All: levels 0--5. TSFresh-771 and TDA-90 alone: Table~\ref{tab:setlevel-full}.}
-+\caption{Set-level diagnosis with TSFresh-771 + TDA-90 (exploratory). Direct rule: a cause is reported when its probability exceeds 0.5. Constrained rule: the highest-scoring admissible combination (eq.~\ref{eq:decode}). Exact: share of series whose whole set of causes is right; Hamming: share of the eight decisions that are right; micro-F1 over the eight labels; at level~0, the stationary false-alarm rate (share of stationary series reported with at least one cause). Brier score and expected calibration error (ECE, ten bins) of the eight probabilities, which are the same for both rules. All: levels 0--5. TSFresh-771 and TDA-90 alone: Table~\ref{tab:setlevel-full}.}
++\setlength{\tabcolsep}{6pt}
++\caption{Set-level diagnosis with TSFresh + TDA. The direct rule uses a threshold of 0.5.
++The constrained rule selects the highest-scoring admissible set (Eq.~\ref{eq:decode}).
++Exact match requires all eight decisions to be correct. Micro-F1 pools the eight labels.
++\emph{All} covers levels 0--5. False alarms refer to stationary series (level~0). Both rules share
++the same probabilities, Brier score and ten-bin ECE. Table~\ref{tab:setlevel-full} gives
++Hamming accuracy and results for the individual sets.}
  \label{tab:setlevel}
  \begin{adjustbox}{max width=\textwidth}
- \begin{tabular}{ll cc cc cc}
+-\begin{tabular}{ll cc cc cc}
++\begin{tabular}{@{}llcccc@{}}
+ \toprule
+-& & \multicolumn{2}{c}{Exact} & \multicolumn{2}{c}{Hamming} & \multicolumn{2}{c}{Micro-F1} \\
+-\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(l){7-8}
+-Classifier & Level & Direct & Constr. & Direct & Constr. & Direct & Constr. \\
++& & \multicolumn{2}{c}{Exact match} & \multicolumn{2}{c}{Micro-F1} \\
++\cmidrule(lr){3-4}\cmidrule(l){5-6}
++Classifier & Level & Direct & Constrained & Direct & Constrained \\
+ \midrule
+-HGB & 1 & 0.672 & 0.673 & 0.948 & 0.949 & 0.823 & 0.825 \\
+- & 2 & 0.532 & 0.541 & 0.922 & 0.924 & 0.858 & 0.860 \\
+- & 3 & 0.467 & 0.487 & 0.902 & 0.905 & 0.874 & 0.876 \\
+- & 4 & 0.400 & 0.433 & 0.891 & 0.893 & 0.888 & 0.889 \\
+- & All & 0.500 & 0.517 & 0.912 & 0.914 & 0.873 & 0.874 \\
+- & \multicolumn{7}{l}{Stationary false alarm: direct 0.236, constrained 0.236; Brier 0.059, ECE 0.030} \\
++HGB & 1 & 0.672 & 0.673 & 0.823 & 0.825 \\
++ & 2 & 0.532 & 0.541 & 0.858 & 0.860 \\
++ & 3 & 0.467 & 0.487 & 0.874 & 0.876 \\
++ & 4 & 0.400 & 0.433 & 0.888 & 0.889 \\
++ & All & 0.500 & 0.517 & 0.873 & 0.874 \\
++\multicolumn{6}{l}{Stationary false alarms (direct 0.236, constrained 0.236). Brier 0.059, ECE 0.030} \\
+ \addlinespace
+-LR & 1 & 0.533 & 0.535 & 0.920 & 0.922 & 0.748 & 0.754 \\
+- & 2 & 0.440 & 0.447 & 0.899 & 0.903 & 0.821 & 0.825 \\
+- & 3 & 0.397 & 0.420 & 0.884 & 0.888 & 0.853 & 0.856 \\
+- & 4 & 0.353 & 0.390 & 0.876 & 0.881 & 0.874 & 0.877 \\
+- & All & 0.420 & 0.438 & 0.892 & 0.896 & 0.846 & 0.850 \\
+- & \multicolumn{7}{l}{Stationary false alarm: direct 0.302, constrained 0.302; Brier 0.073, ECE 0.038} \\
++LR & 1 & 0.533 & 0.535 & 0.748 & 0.754 \\
++ & 2 & 0.440 & 0.447 & 0.821 & 0.825 \\
++ & 3 & 0.397 & 0.420 & 0.853 & 0.856 \\
++ & 4 & 0.353 & 0.390 & 0.874 & 0.877 \\
++ & All & 0.420 & 0.438 & 0.846 & 0.850 \\
++\multicolumn{6}{l}{Stationary false alarms (direct 0.302, constrained 0.302). Brier 0.073, ECE 0.038} \\
+ \bottomrule
+ \end{tabular}
+ \end{adjustbox}
+--- a/tables/table_ws24.tex
++++ b/tables/table_ws24.tex
+@@ -1,32 +1,29 @@
+ \begin{table}[t]
+ \centering
+ \footnotesize
+-\setlength{\tabcolsep}{4pt}
+-\caption{Windowed statistical controls: mean balanced accuracy of the eight detectors with one cause (L1) and four (L4) for WS-24 (level dispersion on the nine TDA-90 windows) and WS-48 (WS-24 plus dispersion of first differences and AR residuals on the same windows), alone and combined, with TDA-90 and TSFresh-771 + TDA-90 for reference. $\Delta$: differences between sets, corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds. Corrected standard errors of the means are at most 0.005. All levels and AUC: Table~\ref{tab:ws24-full}.}
++\setlength{\tabcolsep}{2.8pt}
++\caption{Differences in mean balanced accuracy with one (L1) and four (L4) causes.
++For each window control (W), H12 tests adding TDA to TSFresh (TS) + W, H13 compares
++TS + TDA with TS + W, and H14 compares TDA with W. Primes indicate WS-48.
++Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$. Tables~\ref{tab:levels-full}, \ref{tab:budget-full}
++and~\ref{tab:ws24-full} give the means.}
+ \label{tab:ws24}
+ \begin{adjustbox}{max width=\textwidth}
+-\begin{tabular}{l cc cc}
++\begin{tabular}{@{}lcccc@{}}
+ \toprule
+ & \multicolumn{2}{c}{Logistic regression} & \multicolumn{2}{c}{Gradient boosting} \\
+ \cmidrule(lr){2-3} \cmidrule(l){4-5}
+-Features & L1 & L4 & L1 & L4 \\
++Contrast & L1 & L4 & L1 & L4 \\
+ \midrule
+-WS-24 & 0.864 & 0.793 & 0.920 & 0.828 \\
+-WS-48 & 0.886 & 0.820 & 0.935 & 0.855 \\
+-TDA-90 & 0.872 & 0.831 & 0.918 & 0.845 \\
+-TSFresh-771 + WS-24 & 0.925 & 0.842 & 0.947 & 0.865 \\
+-TSFresh-771 + WS-48 & 0.931 & 0.852 & 0.954 & 0.870 \\
+-TSFresh-771 + TDA-90 & 0.933 & 0.863 & 0.955 & 0.874 \\
+-TSFresh-771 + WS-24 + TDA-90 & 0.936 & 0.866 & 0.958 & 0.876 \\
+-TSFresh-771 + WS-48 + TDA-90 & 0.938 & 0.868 & 0.959 & 0.879 \\
++\multicolumn{5}{l}{\emph{WS-24}} \\
++Add TDA (H12) & +0.011 (0.003)$^{*}$ & +0.024 (0.002)$^{**}$ & +0.011 (0.002)$^{**}$ & +0.012 (0.003)$^{*}$ \\
++TS + TDA vs. TS + W (H13) & --- & +0.021 (0.002)$^{**}$ & --- & +0.010 (0.003)$^{*}$ \\
++TDA vs. W (H14) & +0.008 (0.004) & +0.038 (0.001)$^{**}$ & $-$0.002 (0.003) & +0.017 (0.003)$^{**}$ \\
+ \midrule
+-$\Delta$ adding TDA-90 to TSFresh-771 + WS-24 (H12) & +0.011 (0.003)$^{*}$ & +0.024 (0.002)$^{**}$ & +0.011 (0.002)$^{**}$ & +0.012 (0.003)$^{*}$ \\
+-$\Delta$ TSFresh-771 + TDA-90 $-$ TSFresh-771 + WS-24 (H13) & & +0.021 (0.002)$^{**}$ & & +0.010 (0.003)$^{*}$ \\
+-$\Delta$ TDA-90 $-$ WS-24 (H14) & +0.008 (0.004) & +0.038 (0.001)$^{**}$ & $-$0.002 (0.003) & +0.017 (0.003)$^{**}$ \\
+-\midrule
+-$\Delta$ adding TDA-90 to TSFresh-771 + WS-48 (H12$'$) & +0.007 (0.001)$^{**}$ & +0.016 (0.002)$^{**}$ & +0.006 (0.002)$^{*}$ & +0.008 (0.002)$^{*}$ \\
+-$\Delta$ TSFresh-771 + TDA-90 $-$ TSFresh-771 + WS-48 (H13$'$) & & +0.011 (0.002)$^{**}$ & & +0.004 (0.003) \\
+-$\Delta$ TDA-90 $-$ WS-48 (H14$'$) & $-$0.015 (0.002)$^{**}$ & +0.012 (0.002)$^{**}$ & $-$0.017 (0.004)$^{**}$ & $-$0.011 (0.001)$^{**}$ \\
++\multicolumn{5}{l}{\emph{WS-48}} \\
++Add TDA (H12$'$) & +0.007 (0.001)$^{**}$ & +0.016 (0.002)$^{**}$ & +0.006 (0.002)$^{*}$ & +0.008 (0.002)$^{*}$ \\
++TS + TDA vs. TS + W (H13$'$) & --- & +0.011 (0.002)$^{**}$ & --- & +0.004 (0.003) \\
++TDA vs. W (H14$'$) & $-$0.015 (0.002)$^{**}$ & +0.012 (0.002)$^{**}$ & $-$0.017 (0.004)$^{**}$ & $-$0.011 (0.001)$^{**}$ \\
+ \bottomrule
+ \end{tabular}
+ \end{adjustbox}
 --- a/tables/table_xgen.tex
 +++ b/tables/table_xgen.tex
 @@ -2,7 +2,7 @@

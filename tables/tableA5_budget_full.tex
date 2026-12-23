@@ -2,7 +2,11 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Full version of Table~\ref{tab:budget}: mean of the eight detectors at each level at an equal budget of 100 features, and the difference union top-100 minus TSFresh top-100. Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds.}
+\caption{Mean performance at a fixed budget of 100 features per detector
+(Table~\ref{tab:complement}). $\Delta$ compares the union with TSFresh alone.
+The last panel gives balanced accuracy with all features for reference.
+Corrected standard errors for the L1 and L4 balanced accuracy means are at most 0.004.
+Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$.}
 \label{tab:budget-full}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{ll ccccc}
@@ -24,6 +28,19 @@ $\Delta$ & LR & +0.015 (0.001)$^{**}$ & +0.031 (0.002)$^{**}$ & +0.029 (0.001)$^
 TSFresh top-100 & HGB & 0.984 (0.003) & 0.964 (0.001) & 0.938 (0.001) & 0.914 (0.002) &  \\
 Union top-100 & HGB & 0.989 (0.001) & 0.974 (0.001) & 0.950 (0.001) & 0.927 (0.002) &  \\
 $\Delta$ & HGB & +0.006 (0.002)$^{*}$ & +0.010 (0.001)$^{**}$ & +0.012 (0.001)$^{**}$ & +0.013 (0.001)$^{**}$ & +0.007 (0.002)$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\medskip
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Logistic regression} & \multicolumn{2}{c}{Gradient boosting} \\
+\cmidrule(lr){2-3} \cmidrule(l){4-5}
+Full set & L1 & L4 & L1 & L4 \\
+\midrule
+TSFresh-771 & 0.919 & 0.835 & 0.947 & 0.862 \\
+TSFresh-771 + TDA-90 & 0.933 & 0.863 & 0.955 & 0.874 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

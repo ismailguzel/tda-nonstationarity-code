@@ -1,8 +1,13 @@
 \begin{table}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{1.7pt}
-\caption{Full version of Table~\ref{tab:ablation}: block ablation on TSFresh-771 + WS-24, mean of the eight detectors at levels 1 and 4 and every detector at level~4, in both samples. Differences in balanced accuracy; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds, unadjusted. A displayed zero may be exact or reflect rounding.}
+\fontsize{9}{9.5}\selectfont
+\setlength{\tabcolsep}{3pt}
+\caption{Changes in balanced accuracy after adding or removing a block
+(Table~\ref{tab:ablation}). The first two columns of estimates give eight-detector means.
+Individual detectors refer to level~4. A displayed zero may reflect rounding.
+Stars denote unadjusted five-fold Nadeau--Bengio tests ($^{*}p<0.05$, $^{**}p<0.01$).
+The lower panel gives corrected standard errors for the main sample. Table~\ref{tab:ablation}
+reports those for the level~4 means.}
 \label{tab:ablation-full}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l cc cccccccc}
@@ -58,6 +63,27 @@ B4 out & $-$0.001 & $-$0.001 & $-$0.002 & $-$0.010 & +0.003 & 0.000 & $-$0.002 &
 B5 add & +0.001 & 0.000 & 0.000 & $-$0.002 & $-$0.004 & +0.001 & +0.004 & 0.000 & +0.001 & +0.002 \\
 B5 out & $-$0.001 & +0.001 & +0.002 & +0.002 & +0.007 & $-$0.003 & $-$0.001 & +0.001 & 0.000 & +0.002 \\
 \addlinespace
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\medskip
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Main, LR} & \multicolumn{3}{c}{Main, HGB} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Standard errors & Mean L1 & V L4 & M L4 & Mean L1 & V L4 & M L4 \\
+\midrule
+B1 add & 0.003 & 0.009 & 0.007 & 0.001 & 0.006 & 0.004 \\
+B1 out & 0.001 & 0.004 & 0.005 & 0.002 & 0.007 & 0.010 \\
+B2 add & 0.003 & 0.004 & 0.003 & 0.001 & 0.009 & 0.002 \\
+B2 out & 0.001 & 0.007 & 0.002 & 0.001 & 0.004 & 0.002 \\
+B3 add & 0.002 & 0.008 & 0.001 & 0.002 & 0.010 & 0.004 \\
+B3 out & 0.001 & 0.004 & 0.002 & 0.001 & 0.006 & 0.004 \\
+B4 add & 0.002 & 0.003 & 0.004 & 0.001 & 0.002 & 0.005 \\
+B4 out & 0.002 & 0.005 & 0.002 & 0.001 & 0.007 & 0.004 \\
+B5 add & 0.002 & 0.002 & 0.002 & 0.001 & 0.005 & 0.002 \\
+B5 out & 0.001 & 0.005 & 0.003 & 0.002 & 0.006 & 0.002 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

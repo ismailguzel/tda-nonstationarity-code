@@ -1277,6 +1277,8 @@ JOBS.update({"tab_generator": tab_generator, "tab_hypotheses": tab_hypotheses, "
              "tab_position_full": tab_position_full, "tab_replication_full": tab_replication_full})
 
 if __name__ == "__main__":
-    for name in (sys.argv[1:] or JOBS):
+    # The standalone level and budget summaries are optional diagnostics.
+    manuscript = [name for name in JOBS if name not in {"tab_alone", "tab_budget"}]
+    for name in (sys.argv[1:] or manuscript):
         print(name)
         JOBS[name]()

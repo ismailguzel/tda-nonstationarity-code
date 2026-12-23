@@ -1,11 +1,11 @@
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Generator settings (BeTiSe~0.6.0; series of length 500; point anomalies in BeTiSe's spike mode, the other causes at the defaults). Each scenario of each class has its own seed, derived from the sample's master seed and the class and scenario names, so that no two classes share a seed. Rule: how each cause is drawn. Realised: 5th--95th percentiles across the series of the main sample that have the cause, from the series metadata. Positions are fractions of the series length. $u$ and $s$ are independent uniform draws; sd is a standard deviation of the series at the stage the overlay is applied.}
+\caption{Generator settings (BeTiSe~0.6.0; series of length 500; point anomalies in BeTiSe's spike mode, the other causes at the defaults). Each scenario has a distinct seed derived from the sample's master seed, the class name and the zero-based scenario index within that class. Rule: how each cause is drawn. Realized: 5th--95th percentiles across the series of the main sample that have the cause, from the series metadata. Positions are fractions of the series length. $u$ and $s$ are independent uniform draws; sd is a standard deviation of the series at the stage the overlay is applied.}
 \label{tab:generator}
 \begin{tabular}{l >{\raggedright\arraybackslash}p{0.52\linewidth} >{\raggedright\arraybackslash}p{0.30\linewidth}}
 \toprule
-Cause & Rule & Realised \\
+Cause & Rule & Realized \\
 \midrule
 Base & AR($p$) or ARMA($p,q$), $p,q \in \{1,\dots,5\}$, coefficients drawn from $[-0.9, 0.9]$ and redrawn until the process is stationary (ARMA: also invertible) & AR coefficients $-0.74$ to $0.68$; $p=1$ in 36\,\% \\
 S & random walk ($\sigma = 1$) or ARI($p$,1), $p$ and coefficients as for the base & 9\,000 random walk, 9\,000 ARI \\

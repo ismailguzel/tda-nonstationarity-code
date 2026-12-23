@@ -59,7 +59,7 @@ def fig1() -> None:
         ax.text((a_ + b_) / 2, y + (0.33 if i % 2 == 0 else -0.33), str(i + 1), ha="center", va="center", fontsize=5.5,
                 color=col if i in (iT, iC) else "0.45")
     ax.set_ylim(lo - 2.2, hi_ + 0.3); ax.set_xlim(0, len(z) - 1)
-    ax.set_xlabel("Time"); ax.set_ylabel("Standardised value")
+    ax.set_xlabel("Time"); ax.set_ylabel("Standardized value")
     ax.set_title(f"a  Volatility series (GARCH) and its 9 windows: window {iT + 1} turbulent, window {iC + 1} calm", loc="left")
     # (b) delay embedding of the two windows, projected on (z_t, z_t+1)
     ax = fig.add_subplot(gs[1, 0])

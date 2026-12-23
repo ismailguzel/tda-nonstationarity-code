@@ -1,5 +1,3 @@
-% Figure: the diagnosis framework (Section 3.1). TikZ, drawn in the document; colours are the
-% paper palette (TDA-90 #0072B2, TSFresh-771 #E69F00, catch22 #009E73).
 \begin{figure}[t]
   \centering
   \begin{adjustbox}{max width=\textwidth}
@@ -13,18 +11,15 @@
       lab/.style={font=\scriptsize\itshape, text=black!70}]
     \definecolor{ctda}{HTML}{0072B2}\definecolor{ctsf}{HTML}{E69F00}\definecolor{cc22}{HTML}{009E73}
 
-    % input
     \node[box, text width=20mm] (in) at (0, -6.5mm) {Series\\[1pt] standardized to $\mathbf{z}$};
 
-    % feature engineering
-    \node[fs, fill=ctda!15, draw=ctda, right=11mm of in, yshift=9mm]  (tda) {TDA-90 \,(90)};
-    \node[fs, fill=ctsf!18, draw=ctsf, below=1.2mm of tda]           (tsf) {\rev{TSFresh-771 \,(771)}};
-    \node[fs, fill=cc22!15, draw=cc22, below=1.2mm of tsf]           (c22) {catch22 \,(22)};
+    \node[fs, fill=ctda!15, draw=ctda, right=11mm of in, yshift=9mm]  (tda) {TDA (90)};
+    \node[fs, fill=ctsf!18, draw=ctsf, below=1.2mm of tda]           (tsf) {TSFresh (771)};
+    \node[fs, fill=cc22!15, draw=cc22, below=1.2mm of tsf]           (c22) {catch22};
     \node[fs, below=1.2mm of c22]                                     (cmb) {or a combined set};
     \node[draw, rounded corners=2pt, inner sep=3pt, fit=(tda)(tsf)(c22)(cmb)] (fe) {};
     \node[lab, above=0.5mm of fe] {feature engineering};
 
-    % detectors
     \foreach \c/\n [count=\i] in {S/stochastic trend, V/volatility, T/linear trend, R/trend shift,
                                    M/mean shift, Q/variance shift, P/point anomaly, C/collective anomaly} {
       \node[det, anchor=north west] (d\i) at ($(fe.north east) + (12mm, 4.5mm - \i*5.6mm)$)
@@ -33,7 +28,6 @@
     \node[draw, rounded corners=2pt, inner sep=3pt, fit=(d1)(d8)] (dets) {};
     \node[lab, above=0.5mm of dets] {eight binary detectors (LR or HGB)};
 
-    % decision rule and output
     \node[box, text width=27mm, right=20mm of dets] (rule)
          {Decision rule\\[2pt]{\scriptsize direct: $p_j(\mathbf{x}) > 0.5$}\\{\scriptsize constrained: eq.~\eqref{eq:decode}}};
     \node[box, text width=19mm, right=9mm of rule] (out) {Set of causes\\[1pt] e.g.\ $\{\mathrm{S}, \mathrm{V}, \mathrm{M}\}$};
@@ -46,6 +40,8 @@
 
   \end{tikzpicture}
   \end{adjustbox}
-  \caption{The diagnosis framework (Section~\ref{sec:data-task}).}
+  \caption{The diagnosis framework (Section~\ref{sec:data-task}).
+  Numbers in parentheses after feature names give the feature counts. LR denotes logistic regression and
+  HGB denotes histogram gradient boosting.}
   \label{fig:pipeline}
 \end{figure}

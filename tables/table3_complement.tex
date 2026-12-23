@@ -2,19 +2,27 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Gain in mean balanced accuracy from adding TDA-90, or catch22 as a control, to TSFresh-771, with one cause (L1) and four (L4), and the change of the gain (L4 $-$ L1). Corrected standard errors in parentheses; $^{*}p<0.05$, $^{**}p<0.01$, Nadeau--Bengio test, 5 folds. All levels and AUC: Fig.~\ref{fig:levels} and Table~\ref{tab:complement-full}.}
+\caption{Gains in mean balanced accuracy over TSFresh with one (L1) and four (L4) causes.
+H7 compares the two additions. At a fixed budget of 100 features per detector, H9 compares
+selection from the union with selection from TSFresh alone. H6 and H10 test the change in gain.
+Parentheses give corrected standard errors (Nadeau--Bengio test, five folds). $^{*}p<0.05$, $^{**}p<0.01$. See Fig.~\ref{fig:levels}c,d for trends and Tables~\ref{tab:complement-full}
+and~\ref{tab:budget-full} for detector and budget results.}
 \label{tab:complement}
-\begin{tabular}{ll ccc}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llccc@{}}
 \toprule
-Classifier & Added to TSFresh-771 & L1 & L4 & L4 $-$ L1 \\
+Classifier & Contrast & L1 & L4 & L4 $-$ L1 \\
 \midrule
-LR & TDA-90 (H5, H6) & +0.014 (0.004)$^{*}$ & +0.029 (0.002)$^{**}$ & +0.014 (0.005)$^{*}$ \\
- & catch22 & +0.002 (0.002) & +0.002 (0.001) & 0.000 (0.001) \\
- & TDA-90 $-$ catch22 (H7) & +0.012 (0.003)$^{*}$ & +0.026 (0.001)$^{**}$ &  \\
-\addlinespace
-HGB & TDA-90 (H5, H6) & +0.008 (0.004) & +0.012 (0.002)$^{**}$ & +0.004 (0.004) \\
- & catch22 & +0.002 (0.002) & +0.004 (0.003) & +0.002 (0.004) \\
- & TDA-90 $-$ catch22 (H7) & +0.006 (0.002) & +0.009 (0.001)$^{**}$ &  \\
+LR & Add TDA (H5, H6) & +0.014 (0.004)$^{*}$ & +0.029 (0.002)$^{**}$ & +0.014 (0.005)$^{*}$ \\
+ & Add catch22 & +0.002 (0.002) & +0.002 (0.001) & 0.000 (0.001) \\
+ & TDA vs. catch22 (H7) & +0.012 (0.003)$^{*}$ & +0.026 (0.001)$^{**}$ & --- \\
+ & Top 100 (H9, H10) & +0.023 (0.003)$^{**}$ & +0.024 (0.002)$^{**}$ & +0.001 (0.003) \\
+\midrule
+HGB & Add TDA (H5, H6) & +0.008 (0.004) & +0.012 (0.002)$^{**}$ & +0.004 (0.004) \\
+ & Add catch22 & +0.002 (0.002) & +0.004 (0.003) & +0.002 (0.004) \\
+ & TDA vs. catch22 (H7) & +0.006 (0.002) & +0.009 (0.001)$^{**}$ & --- \\
+ & Top 100 (H9, H10) & +0.007 (0.002)$^{*}$ & +0.012 (0.002)$^{**}$ & +0.005 (0.002) \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}

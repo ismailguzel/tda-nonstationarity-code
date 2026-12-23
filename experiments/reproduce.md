@@ -34,7 +34,7 @@ python figures/build.py
 patch -p1 < figures/layout.patch
 ```
 
-The replication check reconstructs the scores from predictions. The figure script uses the main raw series and saved summaries. Apply the patch once after rebuilding for the manuscript formatting and captions. The committed tables already include those edits. Figure 1 is a TikZ source and Figure 2 is a supplied illustration.
+The replication check reconstructs the scores from predictions. The figure script uses the main raw series and saved summaries. Apply the patch once after rebuilding for the manuscript formatting and captions. The committed tables already include those edits. The 25 tables follow the manuscript layout. The replication results are in [Table 5](../tables/table_replication.tex). Calibration results appear in [Table 9](../tables/table_calib.tex) and fixed specificity targets in [Table G.2, panel (d)](../tables/tableA11_setlevel_full.tex). Figure 1 is a TikZ source and Figure 2 is a supplied illustration.
 
 ## Refit in a separate working copy
 
